@@ -1,0 +1,2640 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://public-frontend-cos.metadl.com/mgx/img/favicon.png" type="image/png">
+    <title>Belajar CSS - Panduan Lengkap dari Dasar hingga Lanjutan</title>
+    <link rel="stylesheet" href="../css/materi.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-group">
+                <img src="../images/css.png" alt="logo css" class="logo-icon">
+                <h1 class="logo">Belajar CSS</h1>
+            </div>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+        </div>
+    </header>
+
+    <!-- Sidebar Navigation -->
+    <nav class="sidebar" id="sidebar">
+        <ul class="nav-list">
+            <li class="nav-section">Menu Utama</li>
+            <li><a href="./materi-html.html" class="nav-link">HTML</a></li>
+            <li><a href="./materi-css.html" class="nav-link open">CSS</a></li>
+            <li><a href="./materi-javascript.html" class="nav-link">JavaScript</a></li>
+            <li><a href="./materi-framework.html" class="nav-link">Framework</a></li>
+            <li><a href="./materi-tools.html" class="nav-link">Tools</a></li>
+            <li><a href="./materi-deployment.html" class="nav-link">Deployment</a></li>
+            <li class="nav-section">Materi</li>
+            <li><a href="#intro" class="nav-link active">Pengenalan</a></li>
+            <li class="nav-section">CSS Dasar</li>
+            <li><a href="#selectors" class="nav-link">Selector</a></li>
+            <li><a href="#properties" class="nav-link">Properties & Values</a></li>
+            <li><a href="#colors" class="nav-link">Colors</a></li>
+            <li><a href="#units" class="nav-link">Units</a></li>
+            <li><a href="#box-model" class="nav-link">Box Model</a></li>
+            <li class="nav-section">CSS Menengah</li>
+            <li><a href="#positioning" class="nav-link">Positioning</a></li>
+            <li><a href="#flexbox" class="nav-link">Flexbox</a></li>
+            <li><a href="#grid" class="nav-link">Grid</a></li>
+            <li><a href="#responsive" class="nav-link">Responsive Design</a></li>
+            <li><a href="#transitions" class="nav-link">Transitions</a></li>
+            <li><a href="#animations" class="nav-link">Animations</a></li>
+            <li class="nav-section">CSS Lanjutan</li>
+            <li><a href="#variables" class="nav-link">CSS Variables</a></li>
+            <li><a href="#advanced-selectors" class="nav-link">Advanced Selectors</a></li>
+            <li><a href="#transforms" class="nav-link">Transforms</a></li>
+            <li><a href="#media-queries" class="nav-link">Media Queries</a></li>
+            <li><a href="#best-practices" class="nav-link">Best Practices</a></li>
+            <li class="nav-section">Contoh Praktis</li>
+            <li><a href="#example1" class="nav-link">Contoh 1: Card Component</a></li>
+            <li><a href="#example2" class="nav-link">Contoh 2: Grid Gallery</a></li>
+            <li><a href="#example3" class="nav-link">Contoh 3: Animated Menu</a></li>
+        </ul>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Introduction -->
+        <section id="intro" class="content-section">
+            <h2>Selamat Datang di Panduan Lengkap CSS</h2>
+            <p>CSS (Cascading Style Sheets) adalah bahasa stylesheet yang digunakan untuk mengatur tampilan dan format dokumen HTML. Dengan CSS, Anda dapat mengontrol warna, font, layout, spacing, dan banyak aspek visual lainnya dari website Anda.</p>
+            <div class="info-box">
+                <h3>Apa yang Akan Anda Pelajari?</h3>
+                <ul>
+                    <li>Dasar-dasar CSS: selector, properties, colors, units, dan box model</li>
+                    <li>Teknik menengah: positioning, flexbox, grid, responsive design, transitions, dan animations</li>
+                    <li>Konsep lanjutan: CSS variables, advanced selectors, transforms, dan best practices</li>
+                    <li>3 contoh praktis dengan kode lengkap dan penjelasan detail</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- CSS Basics -->
+        <section id="selectors" class="content-section">
+            <h2>Selector CSS</h2>
+            <p>Selector adalah pola yang digunakan untuk memilih elemen HTML yang ingin Anda style. Ada beberapa jenis selector:</p>
+            
+            <h3>1. Element Selector</h3>
+            <p>Memilih semua elemen dengan tag tertentu.</p>
+            <div class="code-block">
+                <pre><code>/* Memilih semua elemen paragraf */
+p {
+    color: blue;
+    font-size: 16px;
+}</code></pre>
+            </div>
+
+            <h3>2. Class Selector</h3>
+            <p>Memilih elemen dengan class tertentu. Gunakan titik (.) sebelum nama class.</p>
+            <div class="code-block">
+                <pre><code>/* Memilih elemen dengan class="highlight" */
+.highlight {
+    background-color: yellow;
+    font-weight: bold;
+}</code></pre>
+            </div>
+
+            <h3>3. ID Selector</h3>
+            <p>Memilih elemen dengan ID tertentu. Gunakan tanda pagar (#) sebelum nama ID.</p>
+            <div class="code-block">
+                <pre><code>/* Memilih elemen dengan id="header" */
+#header {
+    background-color: navy;
+    color: white;
+}</code></pre>
+            </div>
+
+            <h3>4. Universal Selector</h3>
+            <p>Memilih semua elemen pada halaman.</p>
+            <div class="code-block">
+                <pre><code>/* Memilih semua elemen */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}</code></pre>
+            </div>
+
+            <h3>5. Attribute Selector</h3>
+            <p>Memilih elemen berdasarkan atribut atau nilai atribut.</p>
+            <div class="code-block">
+                <pre><code>/* Memilih input dengan type="text" */
+input[type="text"] {
+    border: 1px solid #ccc;
+    padding: 8px;
+}
+
+/* Memilih link yang dimulai dengan "https" */
+a[href^="https"] {
+    color: green;
+}</code></pre>
+            </div>
+        </section>
+
+        <section id="properties" class="content-section">
+            <h2>Properties dan Values</h2>
+            <p>Properties adalah karakteristik yang ingin Anda ubah (seperti color, font-size, margin), sedangkan values adalah nilai yang Anda tetapkan untuk property tersebut.</p>
+            
+            <h3>Struktur Dasar CSS</h3>
+            <div class="code-block">
+                <pre><code>selector {
+    property: value;
+    property: value;
+}
+
+/* Contoh */
+h1 {
+    color: #333;           /* Warna teks */
+    font-size: 32px;       /* Ukuran font */
+    font-weight: bold;     /* Ketebalan font */
+    margin-bottom: 20px;   /* Jarak bawah */
+    text-align: center;    /* Perataan teks */
+}</code></pre>
+            </div>
+
+            <h3>Properties Umum</h3>
+            <div class="info-box">
+                <ul>
+                    <li><strong>color:</strong> Mengatur warna teks</li>
+                    <li><strong>background-color:</strong> Mengatur warna latar belakang</li>
+                    <li><strong>font-size:</strong> Mengatur ukuran font</li>
+                    <li><strong>font-family:</strong> Mengatur jenis font</li>
+                    <li><strong>margin:</strong> Mengatur jarak luar elemen</li>
+                    <li><strong>padding:</strong> Mengatur jarak dalam elemen</li>
+                    <li><strong>border:</strong> Mengatur garis tepi elemen</li>
+                    <li><strong>width:</strong> Mengatur lebar elemen</li>
+                    <li><strong>height:</strong> Mengatur tinggi elemen</li>
+                    <li><strong>display:</strong> Mengatur cara elemen ditampilkan</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="colors" class="content-section">
+            <h2>Colors (Warna)</h2>
+            <p>CSS mendukung berbagai cara untuk menentukan warna:</p>
+
+            <h3>1. Named Colors</h3>
+            <p>CSS memiliki 140+ nama warna yang sudah ditentukan.</p>
+            <div class="code-block">
+                <pre><code>h1 {
+    color: red;
+    background-color: lightblue;
+}</code></pre>
+            </div>
+
+            <h3>2. Hexadecimal (HEX)</h3>
+            <p>Format: #RRGGBB atau #RGB. Setiap pasangan mewakili Red, Green, Blue.</p>
+            <div class="code-block">
+                <pre><code>h1 {
+    color: #ff0000;        /* Merah */
+    background-color: #00f; /* Biru (shorthand) */
+}</code></pre>
+            </div>
+
+            <h3>3. RGB</h3>
+            <p>Format: rgb(red, green, blue). Nilai 0-255 untuk setiap warna.</p>
+            <div class="code-block">
+                <pre><code>h1 {
+    color: rgb(255, 0, 0);           /* Merah */
+    background-color: rgb(0, 0, 255); /* Biru */
+}</code></pre>
+            </div>
+
+            <h3>4. RGBA (dengan transparansi)</h3>
+            <p>Format: rgba(red, green, blue, alpha). Alpha: 0 (transparan) - 1 (opaque).</p>
+            <div class="code-block">
+                <pre><code>h1 {
+    background-color: rgba(255, 0, 0, 0.5); /* Merah 50% transparan */
+}</code></pre>
+            </div>
+
+            <h3>5. HSL</h3>
+            <p>Format: hsl(hue, saturation, lightness). Hue: 0-360, Saturation & Lightness: 0-100%.</p>
+            <div class="code-block">
+                <pre><code>h1 {
+    color: hsl(0, 100%, 50%);    /* Merah */
+    background-color: hsl(240, 100%, 50%); /* Biru */
+}</code></pre>
+            </div>
+        </section>
+
+        <section id="units" class="content-section">
+            <h2>Units (Satuan)</h2>
+            <p>CSS menggunakan berbagai unit untuk mengukur ukuran, jarak, dan dimensi.</p>
+
+            <h3>Absolute Units (Satuan Absolut)</h3>
+            <div class="code-block">
+                <pre><code>/* px - Pixels (paling umum) */
+h1 {
+    font-size: 24px;
+    margin: 10px;
+}
+
+/* pt - Points (1pt = 1/72 inch) */
+p {
+    font-size: 12pt;
+}
+
+/* cm, mm, in - Centimeter, Millimeter, Inch */
+div {
+    width: 10cm;
+    height: 50mm;
+}</code></pre>
+            </div>
+
+            <h3>Relative Units (Satuan Relatif)</h3>
+            <div class="code-block">
+                <pre><code>/* em - Relatif terhadap font-size parent */
+p {
+    font-size: 16px;
+}
+p span {
+    font-size: 1.5em; /* 24px (1.5 × 16px) */
+}
+
+/* rem - Relatif terhadap font-size root (html) */
+html {
+    font-size: 16px;
+}
+h1 {
+    font-size: 2rem; /* 32px (2 × 16px) */
+}
+
+/* % - Persentase relatif terhadap parent */
+div {
+    width: 50%; /* 50% dari lebar parent */
+}
+
+/* vw, vh - Viewport Width/Height */
+header {
+    width: 100vw;  /* 100% lebar viewport */
+    height: 50vh;  /* 50% tinggi viewport */
+}
+
+/* vmin, vmax - Minimum/Maximum viewport dimension */
+.square {
+    width: 50vmin;  /* 50% dari dimensi viewport terkecil */
+    height: 50vmin;
+}</code></pre>
+            </div>
+
+            <div class="info-box">
+                <h3>Kapan Menggunakan Unit Apa?</h3>
+                <ul>
+                    <li><strong>px:</strong> Untuk border, shadow, detail kecil yang perlu presisi</li>
+                    <li><strong>rem:</strong> Untuk font-size (mudah di-scale)</li>
+                    <li><strong>em:</strong> Untuk spacing yang relatif terhadap font-size</li>
+                    <li><strong>%:</strong> Untuk width/height yang responsif</li>
+                    <li><strong>vw/vh:</strong> Untuk full-screen sections atau hero images</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="box-model" class="content-section">
+            <h2>Box Model</h2>
+            <p>Setiap elemen HTML adalah sebuah box yang terdiri dari: content, padding, border, dan margin.</p>
+
+            <div class="box-model-demo">
+                <div class="box-margin">
+                    <div class="box-label">Margin</div>
+                    <div class="box-border">
+                        <div class="box-label">Border</div>
+                        <div class="box-padding">
+                            <div class="box-label">Padding</div>
+                            <div class="box-content">
+                                <div class="box-label">Content</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>Penjelasan Box Model</h3>
+            <div class="code-block">
+                <pre><code>/* Box Model Properties */
+div {
+    /* Content - Area konten sebenarnya */
+    width: 300px;
+    height: 200px;
+    
+    /* Padding - Jarak antara content dan border */
+    padding: 20px;
+    /* atau */
+    padding-top: 10px;
+    padding-right: 15px;
+    padding-bottom: 10px;
+    padding-left: 15px;
+    /* shorthand: padding: top right bottom left; */
+    
+    /* Border - Garis tepi */
+    border: 2px solid #333;
+    /* atau */
+    border-width: 2px;
+    border-style: solid;
+    border-color: #333;
+    
+    /* Margin - Jarak luar elemen */
+    margin: 20px;
+    /* atau */
+    margin-top: 10px;
+    margin-right: 15px;
+    margin-bottom: 10px;
+    margin-left: 15px;
+}</code></pre>
+            </div>
+
+            <h3>box-sizing Property</h3>
+            <p>Mengontrol bagaimana width dan height dihitung.</p>
+            <div class="code-block">
+                <pre><code>/* content-box (default) */
+/* width/height hanya untuk content */
+.box1 {
+    box-sizing: content-box;
+    width: 300px;
+    padding: 20px;
+    border: 2px solid black;
+    /* Total width = 300 + 40 + 4 = 344px */
+}
+
+/* border-box (recommended) */
+/* width/height termasuk padding dan border */
+.box2 {
+    box-sizing: border-box;
+    width: 300px;
+    padding: 20px;
+    border: 2px solid black;
+    /* Total width = 300px */
+}
+
+/* Best practice: set untuk semua elemen */
+* {
+    box-sizing: border-box;
+}</code></pre>
+            </div>
+        </section>
+
+        <!-- CSS Intermediate -->
+        <section id="positioning" class="content-section">
+            <h2>Positioning</h2>
+            <p>Property position mengontrol bagaimana elemen diposisikan dalam dokumen.</p>
+
+            <h3>1. Static (Default)</h3>
+            <p>Posisi normal dalam document flow.</p>
+            <div class="code-block">
+                <pre><code>div {
+    position: static; /* default */
+}</code></pre>
+            </div>
+
+            <h3>2. Relative</h3>
+            <p>Diposisikan relatif terhadap posisi normalnya.</p>
+            <div class="code-block">
+                <pre><code>div {
+    position: relative;
+    top: 20px;    /* Bergeser 20px dari atas */
+    left: 30px;   /* Bergeser 30px dari kiri */
+    /* Ruang aslinya tetap dipertahankan */
+}</code></pre>
+            </div>
+
+            <h3>3. Absolute</h3>
+            <p>Diposisikan relatif terhadap parent terdekat yang memiliki position (bukan static).</p>
+            <div class="code-block">
+                <pre><code>.parent {
+    position: relative; /* Menjadi reference point */
+}
+
+.child {
+    position: absolute;
+    top: 0;
+    right: 0;
+    /* Diposisikan di pojok kanan atas parent */
+    /* Tidak memakan ruang dalam flow */
+}</code></pre>
+            </div>
+
+            <h3>4. Fixed</h3>
+            <p>Diposisikan relatif terhadap viewport, tetap di tempat saat scroll.</p>
+            <div class="code-block">
+                <pre><code>.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    /* Tetap di atas saat scroll */
+}</code></pre>
+            </div>
+
+            <h3>5. Sticky</h3>
+            <p>Kombinasi relative dan fixed. Menjadi fixed setelah scroll melewati threshold.</p>
+            <div class="code-block">
+                <pre><code>.sidebar {
+    position: sticky;
+    top: 20px;
+    /* Menjadi fixed setelah scroll 20px dari atas */
+}</code></pre>
+            </div>
+
+            <div class="info-box">
+                <h3>Tips Positioning</h3>
+                <ul>
+                    <li>Gunakan <strong>relative</strong> untuk parent container</li>
+                    <li>Gunakan <strong>absolute</strong> untuk positioning presisi dalam container</li>
+                    <li>Gunakan <strong>fixed</strong> untuk navbar atau floating buttons</li>
+                    <li>Gunakan <strong>sticky</strong> untuk table headers atau sidebar</li>
+                    <li>Jangan lupa set z-index untuk mengatur layer overlapping elements</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="flexbox" class="content-section">
+            <h2>Flexbox</h2>
+            <p>Flexbox adalah layout model yang powerful untuk mengatur elemen dalam satu dimensi (row atau column).</p>
+
+            <h3>Flex Container Properties</h3>
+            <div class="code-block">
+                <pre><code>.container {
+    display: flex; /* Aktifkan flexbox */
+    
+    /* Arah flex items */
+    flex-direction: row;        /* default: horizontal */
+    flex-direction: column;     /* vertikal */
+    flex-direction: row-reverse;
+    flex-direction: column-reverse;
+    
+    /* Wrapping */
+    flex-wrap: nowrap;  /* default: satu baris */
+    flex-wrap: wrap;    /* wrap ke baris baru */
+    
+    /* Alignment horizontal (main axis) */
+    justify-content: flex-start;   /* default */
+    justify-content: flex-end;
+    justify-content: center;
+    justify-content: space-between;
+    justify-content: space-around;
+    justify-content: space-evenly;
+    
+    /* Alignment vertikal (cross axis) */
+    align-items: stretch;    /* default */
+    align-items: flex-start;
+    align-items: flex-end;
+    align-items: center;
+    align-items: baseline;
+    
+    /* Gap antara items */
+    gap: 20px;
+    /* atau */
+    row-gap: 20px;
+    column-gap: 10px;
+}</code></pre>
+            </div>
+
+            <h3>Flex Item Properties</h3>
+            <div class="code-block">
+                <pre><code>.item {
+    /* Kemampuan untuk grow */
+    flex-grow: 1;    /* Ambil ruang tersisa */
+    
+    /* Kemampuan untuk shrink */
+    flex-shrink: 1;  /* default */
+    
+    /* Ukuran dasar */
+    flex-basis: 200px;  /* Ukuran awal sebelum grow/shrink */
+    
+    /* Shorthand */
+    flex: 1;  /* flex-grow: 1, flex-shrink: 1, flex-basis: 0 */
+    flex: 0 0 200px;  /* tidak grow/shrink, basis 200px */
+    
+    /* Override alignment untuk item tertentu */
+    align-self: flex-start;
+    align-self: center;
+}</code></pre>
+            </div>
+
+            <h3>Contoh Praktis: Centered Layout</h3>
+            <div class="code-block">
+                <pre><code>/* Perfect centering */
+.container {
+    display: flex;
+    justify-content: center;  /* horizontal center */
+    align-items: center;      /* vertical center */
+    min-height: 100vh;
+}
+
+/* Responsive navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem;
+}
+
+.nav-links {
+    display: flex;
+    gap: 2rem;
+}
+
+/* Card grid */
+.card-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+}
+
+.card {
+    flex: 1 1 300px;  /* grow, shrink, min-width 300px */
+}</code></pre>
+            </div>
+        </section>
+
+        <section id="grid" class="content-section">
+            <h2>CSS Grid</h2>
+            <p>Grid adalah layout system dua dimensi yang powerful untuk membuat layout kompleks.</p>
+
+            <h3>Grid Container Properties</h3>
+            <div class="code-block">
+                <pre><code>.container {
+    display: grid;
+    
+    /* Define columns */
+    grid-template-columns: 200px 200px 200px;  /* 3 kolom fixed */
+    grid-template-columns: 1fr 1fr 1fr;        /* 3 kolom equal */
+    grid-template-columns: 1fr 2fr 1fr;        /* kolom tengah 2x */
+    grid-template-columns: repeat(3, 1fr);     /* shorthand */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); /* responsive */
+    
+    /* Define rows */
+    grid-template-rows: 100px 200px;
+    grid-template-rows: auto 1fr auto;  /* header, content, footer */
+    
+    /* Gap */
+    gap: 20px;
+    /* atau */
+    row-gap: 20px;
+    column-gap: 10px;
+    
+    /* Alignment */
+    justify-items: start | end | center | stretch;
+    align-items: start | end | center | stretch;
+    justify-content: start | end | center | stretch | space-between | space-around;
+    align-content: start | end | center | stretch | space-between | space-around;
+}</code></pre>
+            </div>
+
+            <h3>Grid Item Properties</h3>
+            <div class="code-block">
+                <pre><code>.item {
+    /* Spanning columns */
+    grid-column: 1 / 3;      /* dari kolom 1 ke 3 */
+    grid-column: span 2;     /* span 2 kolom */
+    grid-column-start: 1;
+    grid-column-end: 3;
+    
+    /* Spanning rows */
+    grid-row: 1 / 3;
+    grid-row: span 2;
+    
+    /* Shorthand */
+    grid-area: 1 / 1 / 3 / 3;  /* row-start / col-start / row-end / col-end */
+}</code></pre>
+            </div>
+
+            <h3>Grid Template Areas</h3>
+            <div class="code-block">
+                <pre><code>/* Named grid areas untuk layout yang lebih readable */
+.container {
+    display: grid;
+    grid-template-columns: 200px 1fr 200px;
+    grid-template-rows: auto 1fr auto;
+    grid-template-areas:
+        "header header header"
+        "sidebar content ads"
+        "footer footer footer";
+    gap: 1rem;
+}
+
+.header  { grid-area: header; }
+.sidebar { grid-area: sidebar; }
+.content { grid-area: content; }
+.ads     { grid-area: ads; }
+.footer  { grid-area: footer; }</code></pre>
+            </div>
+
+            <h3>Responsive Grid</h3>
+            <div class="code-block">
+                <pre><code>/* Auto-responsive grid tanpa media queries */
+.gallery {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+/* auto-fit: kolom kosong di-collapse */
+/* auto-fill: kolom kosong tetap ada */
+/* minmax(250px, 1fr): min 250px, max 1fr */</code></pre>
+            </div>
+        </section>
+
+        <section id="responsive" class="content-section">
+            <h2>Responsive Design</h2>
+            <p>Responsive design memastikan website tampil baik di semua ukuran layar.</p>
+
+            <h3>1. Viewport Meta Tag</h3>
+            <div class="code-block">
+                <pre><code>&lt;!-- Wajib di HTML head --&gt;
+&lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;</code></pre>
+            </div>
+
+            <h3>2. Fluid Layouts</h3>
+            <div class="code-block">
+                <pre><code>/* Gunakan % atau vw/vh, bukan px fixed */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Responsive images */
+img {
+    max-width: 100%;
+    height: auto;
+}</code></pre>
+            </div>
+
+            <h3>3. Media Queries</h3>
+            <div class="code-block">
+                <pre><code>/* Mobile-first approach (recommended) */
+/* Base styles untuk mobile */
+.container {
+    padding: 1rem;
+}
+
+/* Tablet dan lebih besar */
+@media (min-width: 768px) {
+    .container {
+        padding: 2rem;
+    }
+}
+
+/* Desktop */
+@media (min-width: 1024px) {
+    .container {
+        padding: 3rem;
+    }
+}
+
+/* Common breakpoints */
+/* Mobile: &lt; 768px */
+/* Tablet: 768px - 1023px */
+/* Desktop: &gt;= 1024px */
+/* Large Desktop: &gt;= 1440px */</code></pre>
+            </div>
+
+            <h3>4. Responsive Typography</h3>
+            <div class="code-block">
+                <pre><code>/* Fluid typography dengan clamp() */
+h1 {
+    font-size: clamp(1.5rem, 5vw, 3rem);
+    /* min: 1.5rem, preferred: 5vw, max: 3rem */
+}
+
+/* Atau dengan media queries */
+body {
+    font-size: 16px;
+}
+
+@media (min-width: 768px) {
+    body {
+        font-size: 18px;
+    }
+}</code></pre>
+            </div>
+
+            <div class="info-box">
+                <h3>Best Practices Responsive Design</h3>
+                <ul>
+                    <li>Gunakan <strong>mobile-first</strong> approach</li>
+                    <li>Test di berbagai device dan browser</li>
+                    <li>Gunakan <strong>flexbox</strong> dan <strong>grid</strong> untuk layout</li>
+                    <li>Buat images responsive dengan max-width: 100%</li>
+                    <li>Gunakan relative units (rem, em, %) daripada px</li>
+                    <li>Optimize performance untuk mobile (lazy loading, compress images)</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="transitions" class="content-section">
+            <h2>Transitions</h2>
+            <p>Transitions membuat perubahan CSS menjadi smooth dan animated.</p>
+
+            <h3>Transition Properties</h3>
+            <div class="code-block">
+                <pre><code>/* Syntax dasar */
+.button {
+    background-color: blue;
+    transition: background-color 0.3s ease;
+}
+
+.button:hover {
+    background-color: red;
+    /* Perubahan warna akan smooth dalam 0.3s */
+}
+
+/* Multiple properties */
+.box {
+    transition: 
+        width 0.3s ease,
+        height 0.3s ease,
+        background-color 0.5s linear;
+}
+
+/* All properties */
+.element {
+    transition: all 0.3s ease;
+}
+
+/* Transition properties detail */
+.element {
+    transition-property: transform;      /* property yang di-transition */
+    transition-duration: 0.3s;           /* durasi */
+    transition-timing-function: ease;    /* timing function */
+    transition-delay: 0.1s;              /* delay sebelum mulai */
+}</code></pre>
+            </div>
+
+            <h3>Timing Functions</h3>
+            <div class="code-block">
+                <pre><code>/* Built-in timing functions */
+transition-timing-function: linear;      /* Kecepatan konstan */
+transition-timing-function: ease;        /* Slow start, fast, slow end (default) */
+transition-timing-function: ease-in;     /* Slow start */
+transition-timing-function: ease-out;    /* Slow end */
+transition-timing-function: ease-in-out; /* Slow start and end */
+
+/* Custom cubic-bezier */
+transition-timing-function: cubic-bezier(0.68, -0.55, 0.265, 1.55);
+
+/* Steps (untuk animasi frame-by-frame) */
+transition-timing-function: steps(4, end);</code></pre>
+            </div>
+
+            <h3>Contoh Praktis</h3>
+            <div class="code-block">
+                <pre><code>/* Button hover effect */
+.button {
+    background-color: #007bff;
+    color: white;
+    padding: 12px 24px;
+    border: none;
+    border-radius: 4px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+}
+
+.button:hover {
+    background-color: #0056b3;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+}
+
+/* Card hover effect */
+.card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.card:hover {
+    transform: scale(1.05);
+    box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* Link underline effect */
+.link {
+    position: relative;
+    text-decoration: none;
+}
+
+.link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: blue;
+    transition: width 0.3s ease;
+}
+
+.link:hover::after {
+    width: 100%;
+}</code></pre>
+            </div>
+        </section>
+
+        <section id="animations" class="content-section">
+            <h2>Animations</h2>
+            <p>Animations memungkinkan Anda membuat animasi kompleks dengan keyframes.</p>
+
+            <h3>Keyframes</h3>
+            <div class="code-block">
+                <pre><code>/* Define keyframes */
+@keyframes fadeIn {
+    from {
+        opacity: 0;
+    }
+    to {
+        opacity: 1;
+    }
+}
+
+/* Atau dengan percentages */
+@keyframes slideIn {
+    0% {
+        transform: translateX(-100%);
+        opacity: 0;
+    }
+    50% {
+        opacity: 0.5;
+    }
+    100% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+/* Apply animation */
+.element {
+    animation: fadeIn 1s ease;
+}</code></pre>
+            </div>
+
+            <h3>Animation Properties</h3>
+            <div class="code-block">
+                <pre><code>.element {
+    /* Shorthand */
+    animation: name duration timing-function delay iteration-count direction fill-mode;
+    
+    /* Contoh */
+    animation: slideIn 1s ease-in-out 0.5s infinite alternate forwards;
+    
+    /* Atau individual properties */
+    animation-name: slideIn;
+    animation-duration: 1s;
+    animation-timing-function: ease-in-out;
+    animation-delay: 0.5s;
+    animation-iteration-count: infinite;  /* atau angka */
+    animation-direction: alternate;       /* normal, reverse, alternate, alternate-reverse */
+    animation-fill-mode: forwards;        /* none, forwards, backwards, both */
+    animation-play-state: running;        /* running, paused */
+}</code></pre>
+            </div>
+
+            <h3>Contoh Animasi Praktis</h3>
+            <div class="code-block">
+                <pre><code>/* Bounce animation */
+@keyframes bounce {
+    0%, 20%, 50%, 80%, 100% {
+        transform: translateY(0);
+    }
+    40% {
+        transform: translateY(-30px);
+    }
+    60% {
+        transform: translateY(-15px);
+    }
+}
+
+.bounce {
+    animation: bounce 2s infinite;
+}
+
+/* Pulse animation */
+@keyframes pulse {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.1);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.pulse {
+    animation: pulse 1s ease-in-out infinite;
+}
+
+/* Rotate animation */
+@keyframes rotate {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.spinner {
+    animation: rotate 1s linear infinite;
+}
+
+/* Fade in up */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.fade-in-up {
+    animation: fadeInUp 0.6s ease-out;
+}
+
+/* Loading dots */
+@keyframes loadingDots {
+    0%, 20% {
+        opacity: 0;
+    }
+    50% {
+        opacity: 1;
+    }
+    100% {
+        opacity: 0;
+    }
+}
+
+.dot {
+    animation: loadingDots 1.4s infinite;
+}
+
+.dot:nth-child(2) {
+    animation-delay: 0.2s;
+}
+
+.dot:nth-child(3) {
+    animation-delay: 0.4s;
+}</code></pre>
+            </div>
+        </section>
+
+        <!-- CSS Advanced -->
+        <section id="variables" class="content-section">
+            <h2>CSS Variables (Custom Properties)</h2>
+            <p>CSS Variables memungkinkan Anda menyimpan dan menggunakan kembali nilai dalam stylesheet.</p>
+
+            <h3>Mendefinisikan Variables</h3>
+            <div class="code-block">
+                <pre><code>/* Define di :root untuk global scope */
+:root {
+    --primary-color: #007bff;
+    --secondary-color: #6c757d;
+    --font-size-base: 16px;
+    --spacing-unit: 8px;
+    --border-radius: 4px;
+    --transition-speed: 0.3s;
+}
+
+/* Define di selector tertentu untuk local scope */
+.card {
+    --card-padding: 20px;
+    --card-shadow: 0 2px 4px rgba(0,0,0,0.1);
+}</code></pre>
+            </div>
+
+            <h3>Menggunakan Variables</h3>
+            <div class="code-block">
+                <pre><code>/* Gunakan dengan var() function */
+.button {
+    background-color: var(--primary-color);
+    padding: var(--spacing-unit);
+    border-radius: var(--border-radius);
+    transition: all var(--transition-speed);
+}
+
+/* Fallback value */
+.element {
+    color: var(--text-color, #333); /* Gunakan #333 jika --text-color tidak ada */
+}
+
+/* Calculations dengan calc() */
+.container {
+    padding: calc(var(--spacing-unit) * 2);
+    margin-bottom: calc(var(--spacing-unit) * 3);
+}</code></pre>
+            </div>
+
+            <h3>Theme Switching dengan Variables</h3>
+            <div class="code-block">
+                <pre><code>/* Light theme (default) */
+:root {
+    --bg-color: #ffffff;
+    --text-color: #333333;
+    --border-color: #dddddd;
+}
+
+/* Dark theme */
+[data-theme="dark"] {
+    --bg-color: #1a1a1a;
+    --text-color: #ffffff;
+    --border-color: #444444;
+}
+
+/* Apply variables */
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+.card {
+    border: 1px solid var(--border-color);
+}
+
+/* Toggle dengan JavaScript */
+// document.documentElement.setAttribute('data-theme', 'dark');</code></pre>
+            </div>
+
+            <h3>Responsive Variables</h3>
+            <div class="code-block">
+                <pre><code>/* Variables dapat berubah di media queries */
+:root {
+    --container-width: 90%;
+    --font-size: 16px;
+}
+
+@media (min-width: 768px) {
+    :root {
+        --container-width: 80%;
+        --font-size: 18px;
+    }
+}
+
+@media (min-width: 1024px) {
+    :root {
+        --container-width: 1200px;
+        --font-size: 20px;
+    }
+}
+
+.container {
+    width: var(--container-width);
+    font-size: var(--font-size);
+}</code></pre>
+            </div>
+
+            <div class="info-box">
+                <h3>Keuntungan CSS Variables</h3>
+                <ul>
+                    <li>Mudah maintain dan update theme/colors</li>
+                    <li>Dapat diubah dengan JavaScript secara dynamic</li>
+                    <li>Mengurangi repetisi kode</li>
+                    <li>Memudahkan responsive design</li>
+                    <li>Perfect untuk theme switching (light/dark mode)</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="advanced-selectors" class="content-section">
+            <h2>Advanced Selectors</h2>
+            <p>Selector lanjutan untuk targeting elemen yang lebih spesifik.</p>
+
+            <h3>Combinator Selectors</h3>
+            <div class="code-block">
+                <pre><code>/* Descendant selector (spasi) */
+/* Semua p di dalam div */
+div p {
+    color: blue;
+}
+
+/* Child selector (>) */
+/* Hanya p yang direct child dari div */
+div > p {
+    color: red;
+}
+
+/* Adjacent sibling selector (+) */
+/* p yang langsung setelah h2 */
+h2 + p {
+    font-weight: bold;
+}
+
+/* General sibling selector (~) */
+/* Semua p yang setelah h2 (tidak harus langsung) */
+h2 ~ p {
+    margin-left: 20px;
+}</code></pre>
+            </div>
+
+            <h3>Pseudo-classes</h3>
+            <div class="code-block">
+                <pre><code>/* User action pseudo-classes */
+a:hover { color: red; }
+a:active { color: green; }
+a:focus { outline: 2px solid blue; }
+input:focus { border-color: blue; }
+
+/* Structural pseudo-classes */
+li:first-child { font-weight: bold; }
+li:last-child { border-bottom: none; }
+li:nth-child(2) { color: red; }           /* 2nd child */
+li:nth-child(odd) { background: #f0f0f0; } /* ganjil */
+li:nth-child(even) { background: white; }  /* genap */
+li:nth-child(3n) { color: blue; }         /* setiap 3 */
+li:nth-child(3n+1) { color: green; }      /* 1, 4, 7, ... */
+
+/* Type-specific */
+p:first-of-type { margin-top: 0; }
+p:last-of-type { margin-bottom: 0; }
+p:nth-of-type(2) { font-style: italic; }
+
+/* State pseudo-classes */
+input:checked { background: green; }
+input:disabled { opacity: 0.5; }
+input:enabled { cursor: pointer; }
+input:required { border-color: red; }
+input:valid { border-color: green; }
+input:invalid { border-color: red; }
+
+/* Other useful pseudo-classes */
+:not(.active) { display: none; }          /* Semua kecuali .active */
+:empty { display: none; }                 /* Elemen kosong */
+:root { /* sama dengan html */ }</code></pre>
+            </div>
+
+            <h3>Pseudo-elements</h3>
+            <div class="code-block">
+                <pre><code>/* ::before dan ::after */
+.quote::before {
+    content: '"';
+    font-size: 2em;
+    color: #999;
+}
+
+.quote::after {
+    content: '"';
+    font-size: 2em;
+    color: #999;
+}
+
+/* Decorative elements */
+.heading::before {
+    content: '';
+    display: inline-block;
+    width: 50px;
+    height: 3px;
+    background: blue;
+    margin-right: 10px;
+}
+
+/* ::first-letter dan ::first-line */
+p::first-letter {
+    font-size: 2em;
+    font-weight: bold;
+    float: left;
+    margin-right: 5px;
+}
+
+p::first-line {
+    font-weight: bold;
+    color: blue;
+}
+
+/* ::selection (text yang di-highlight) */
+::selection {
+    background-color: yellow;
+    color: black;
+}
+
+/* ::placeholder */
+input::placeholder {
+    color: #999;
+    font-style: italic;
+}</code></pre>
+            </div>
+
+            <h3>Attribute Selectors Advanced</h3>
+            <div class="code-block">
+                <pre><code>/* Exact match */
+[type="text"] { border: 1px solid blue; }
+
+/* Contains */
+[class*="btn"] { padding: 10px; }         /* class mengandung "btn" */
+
+/* Starts with */
+[href^="https"] { color: green; }         /* href dimulai dengan "https" */
+[class^="icon-"] { font-size: 20px; }     /* class dimulai dengan "icon-" */
+
+/* Ends with */
+[href$=".pdf"] { color: red; }            /* href diakhiri dengan ".pdf" */
+[src$=".jpg"] { border: 2px solid #ccc; } /* src diakhiri dengan ".jpg" */
+
+/* Contains word */
+[class~="active"] { font-weight: bold; }  /* class mengandung kata "active" */
+
+/* Starts with (dash-separated) */
+[lang|="en"] { font-family: Arial; }      /* lang="en" atau lang="en-US" */
+
+/* Case-insensitive */
+[href*="example" i] { color: blue; }      /* case-insensitive match */</code></pre>
+            </div>
+        </section>
+
+        <section id="transforms" class="content-section">
+            <h2>Transforms</h2>
+            <p>Transform memungkinkan Anda memanipulasi posisi, ukuran, dan orientasi elemen.</p>
+
+            <h3>2D Transforms</h3>
+            <div class="code-block">
+                <pre><code>/* Translate (geser) */
+.element {
+    transform: translate(50px, 100px);     /* x: 50px, y: 100px */
+    transform: translateX(50px);           /* hanya x */
+    transform: translateY(100px);          /* hanya y */
+}
+
+/* Scale (perbesar/perkecil) */
+.element {
+    transform: scale(1.5);                 /* 150% ukuran asli */
+    transform: scale(2, 0.5);              /* x: 200%, y: 50% */
+    transform: scaleX(2);                  /* hanya x */
+    transform: scaleY(0.5);                /* hanya y */
+}
+
+/* Rotate (putar) */
+.element {
+    transform: rotate(45deg);              /* putar 45 derajat */
+    transform: rotate(-90deg);             /* putar -90 derajat */
+}
+
+/* Skew (miring) */
+.element {
+    transform: skew(20deg, 10deg);         /* x: 20deg, y: 10deg */
+    transform: skewX(20deg);               /* hanya x */
+    transform: skewY(10deg);               /* hanya y */
+}
+
+/* Multiple transforms */
+.element {
+    transform: translate(50px, 50px) rotate(45deg) scale(1.2);
+}
+
+/* Transform origin (titik pusat transform) */
+.element {
+    transform-origin: center;              /* default */
+    transform-origin: top left;
+    transform-origin: 50% 50%;
+    transform-origin: 100px 50px;
+}</code></pre>
+            </div>
+
+            <h3>3D Transforms</h3>
+            <div class="code-block">
+                <pre><code>/* 3D Translate */
+.element {
+    transform: translate3d(50px, 100px, 200px);
+    transform: translateZ(200px);          /* depth */
+}
+
+/* 3D Rotate */
+.element {
+    transform: rotateX(45deg);             /* putar di axis X */
+    transform: rotateY(45deg);             /* putar di axis Y */
+    transform: rotateZ(45deg);             /* sama dengan rotate(45deg) */
+    transform: rotate3d(1, 1, 0, 45deg);   /* custom axis */
+}
+
+/* 3D Scale */
+.element {
+    transform: scale3d(1, 1, 2);
+    transform: scaleZ(2);
+}
+
+/* Perspective (untuk 3D effect) */
+.container {
+    perspective: 1000px;                   /* parent container */
+}
+
+.element {
+    transform: rotateY(45deg);
+    transform-style: preserve-3d;          /* preserve 3D untuk children */
+}
+
+/* Backface visibility */
+.card {
+    backface-visibility: hidden;           /* sembunyikan sisi belakang */
+}</code></pre>
+            </div>
+
+            <h3>Contoh Praktis: Card Flip</h3>
+            <div class="code-block">
+                <pre><code>/* 3D Card Flip Effect */
+.card-container {
+    perspective: 1000px;
+    width: 300px;
+    height: 200px;
+}
+
+.card {
+    width: 100%;
+    height: 100%;
+    position: relative;
+    transform-style: preserve-3d;
+    transition: transform 0.6s;
+}
+
+.card-container:hover .card {
+    transform: rotateY(180deg);
+}
+
+.card-front,
+.card-back {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    backface-visibility: hidden;
+}
+
+.card-back {
+    transform: rotateY(180deg);
+}
+
+/* Parallax effect */
+.parallax {
+    transform: translateZ(-1px) scale(2);
+}
+
+/* 3D Button */
+.button-3d {
+    transform: translateZ(0);
+    transition: transform 0.2s;
+}
+
+.button-3d:hover {
+    transform: translateZ(10px);
+}
+
+.button-3d:active {
+    transform: translateZ(5px);
+}</code></pre>
+            </div>
+        </section>
+
+        <section id="media-queries" class="content-section">
+            <h2>Media Queries Kompleks</h2>
+            <p>Media queries lanjutan untuk responsive design yang lebih sophisticated.</p>
+
+            <h3>Media Types dan Features</h3>
+            <div class="code-block">
+                <pre><code>/* Media types */
+@media screen { /* untuk layar */ }
+@media print { /* untuk print */ }
+@media speech { /* untuk screen readers */ }
+
+/* Width dan Height */
+@media (min-width: 768px) { }
+@media (max-width: 767px) { }
+@media (min-height: 600px) { }
+@media (width: 768px) { }                    /* exact width */
+
+/* Orientation */
+@media (orientation: portrait) { }           /* tinggi > lebar */
+@media (orientation: landscape) { }          /* lebar > tinggi */
+
+/* Aspect Ratio */
+@media (aspect-ratio: 16/9) { }
+@media (min-aspect-ratio: 16/9) { }
+
+/* Resolution */
+@media (min-resolution: 2dppx) { }           /* retina displays */
+@media (min-resolution: 192dpi) { }
+
+/* Color */
+@media (color) { }                           /* device mendukung warna */
+@media (min-color: 8) { }                    /* minimal 8-bit color */
+
+/* Hover capability */
+@media (hover: hover) { }                    /* device bisa hover */
+@media (hover: none) { }                     /* touch devices */
+
+/* Pointer */
+@media (pointer: fine) { }                   /* mouse */
+@media (pointer: coarse) { }                 /* touch */
+
+/* Prefers */
+@media (prefers-color-scheme: dark) { }      /* dark mode preference */
+@media (prefers-color-scheme: light) { }
+@media (prefers-reduced-motion: reduce) { }  /* accessibility */
+@media (prefers-contrast: high) { }</code></pre>
+            </div>
+
+            <h3>Logical Operators</h3>
+            <div class="code-block">
+                <pre><code>/* AND operator */
+@media (min-width: 768px) and (max-width: 1023px) {
+    /* Tablet only */
+}
+
+@media screen and (min-width: 768px) and (orientation: landscape) {
+    /* Screen, min 768px, landscape */
+}
+
+/* OR operator (comma) */
+@media (max-width: 767px), (orientation: portrait) {
+    /* Mobile OR portrait */
+}
+
+/* NOT operator */
+@media not screen and (color) {
+    /* Bukan screen dengan warna */
+}
+
+/* ONLY operator */
+@media only screen and (min-width: 768px) {
+    /* Hanya screen, min 768px */
+}</code></pre>
+            </div>
+
+            <h3>Breakpoint Strategy</h3>
+            <div class="code-block">
+                <pre><code>/* Mobile-first breakpoints */
+/* Base: Mobile (&lt; 768px) */
+.container {
+    padding: 1rem;
+    font-size: 14px;
+}
+
+/* Small tablets (&gt;= 768px) */
+@media (min-width: 768px) {
+    .container {
+        padding: 1.5rem;
+        font-size: 16px;
+    }
+}
+
+/* Large tablets / Small desktop (&gt;= 1024px) */
+@media (min-width: 1024px) {
+    .container {
+        padding: 2rem;
+        font-size: 18px;
+        max-width: 1200px;
+        margin: 0 auto;
+    }
+}
+
+/* Large desktop (&gt;= 1440px) */
+@media (min-width: 1440px) {
+    .container {
+        padding: 3rem;
+        max-width: 1400px;
+    }
+}
+
+/* Extra large (&gt;= 1920px) */
+@media (min-width: 1920px) {
+    .container {
+        max-width: 1600px;
+    }
+}</code></pre>
+            </div>
+
+            <h3>Dark Mode Implementation</h3>
+            <div class="code-block">
+                <pre><code>/* Automatic dark mode based on system preference */
+:root {
+    --bg-color: #ffffff;
+    --text-color: #333333;
+    --border-color: #dddddd;
+}
+
+@media (prefers-color-scheme: dark) {
+    :root {
+        --bg-color: #1a1a1a;
+        --text-color: #ffffff;
+        --border-color: #444444;
+    }
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+}
+
+/* Manual dark mode dengan class */
+body.dark-mode {
+    --bg-color: #1a1a1a;
+    --text-color: #ffffff;
+    --border-color: #444444;
+}
+
+/* Respect reduced motion preference */
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}</code></pre>
+            </div>
+
+            <h3>Container Queries (Modern CSS)</h3>
+            <div class="code-block">
+                <pre><code>/* Container queries untuk component-based responsive */
+.card-container {
+    container-type: inline-size;
+    container-name: card;
+}
+
+@container card (min-width: 400px) {
+    .card {
+        display: flex;
+        flex-direction: row;
+    }
+}
+
+@container card (max-width: 399px) {
+    .card {
+        display: flex;
+        flex-direction: column;
+    }
+}</code></pre>
+            </div>
+        </section>
+
+        <section id="best-practices" class="content-section">
+            <h2>Best Practices untuk Proyek Besar</h2>
+            <p>Praktik terbaik dalam menulis dan mengorganisir CSS untuk proyek skala besar.</p>
+
+            <h3>1. CSS Architecture: BEM (Block Element Modifier)</h3>
+            <div class="code-block">
+                <pre><code>/* BEM Naming Convention */
+/* Block: komponen standalone */
+.card { }
+
+/* Element: bagian dari block */
+.card__header { }
+.card__body { }
+.card__footer { }
+
+/* Modifier: variasi dari block atau element */
+.card--featured { }
+.card--large { }
+.card__header--dark { }
+
+/* Contoh lengkap */
+.button { }
+.button--primary { }
+.button--secondary { }
+.button--large { }
+.button__icon { }
+.button__text { }
+
+/* HTML */
+&lt;button class="button button--primary button--large"&gt;
+    &lt;span class="button__icon"&gt;✓&lt;/span&gt;
+    &lt;span class="button__text"&gt;Submit&lt;/span&gt;
+&lt;/button&gt;</code></pre>
+            </div>
+
+            <h3>2. File Organization</h3>
+            <div class="code-block">
+                <pre><code>/* Struktur folder untuk proyek besar */
+styles/
+├── base/
+│   ├── reset.css          /* CSS reset */
+│   ├── typography.css     /* Font, heading styles */
+│   └── variables.css      /* CSS variables */
+├── components/
+│   ├── button.css
+│   ├── card.css
+│   ├── modal.css
+│   └── navbar.css
+├── layout/
+│   ├── header.css
+│   ├── footer.css
+│   ├── sidebar.css
+│   └── grid.css
+├── pages/
+│   ├── home.css
+│   ├── about.css
+│   └── contact.css
+├── utilities/
+│   ├── spacing.css        /* Margin, padding utilities */
+│   ├── colors.css         /* Color utilities */
+│   └── helpers.css        /* Helper classes */
+└── main.css               /* Import semua file */
+
+/* main.css */
+@import 'base/reset.css';
+@import 'base/variables.css';
+@import 'base/typography.css';
+@import 'layout/grid.css';
+@import 'components/button.css';
+/* ... */</code></pre>
+            </div>
+
+            <h3>3. CSS Variables untuk Theming</h3>
+            <div class="code-block">
+                <pre><code>/* variables.css */
+:root {
+    /* Colors */
+    --color-primary: #007bff;
+    --color-secondary: #6c757d;
+    --color-success: #28a745;
+    --color-danger: #dc3545;
+    --color-warning: #ffc107;
+    --color-info: #17a2b8;
+    
+    /* Grayscale */
+    --color-white: #ffffff;
+    --color-gray-100: #f8f9fa;
+    --color-gray-200: #e9ecef;
+    --color-gray-300: #dee2e6;
+    --color-gray-400: #ced4da;
+    --color-gray-500: #adb5bd;
+    --color-gray-600: #6c757d;
+    --color-gray-700: #495057;
+    --color-gray-800: #343a40;
+    --color-gray-900: #212529;
+    --color-black: #000000;
+    
+    /* Typography */
+    --font-family-base: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    --font-family-heading: Georgia, serif;
+    --font-size-base: 16px;
+    --line-height-base: 1.5;
+    
+    /* Spacing */
+    --spacing-xs: 0.25rem;
+    --spacing-sm: 0.5rem;
+    --spacing-md: 1rem;
+    --spacing-lg: 1.5rem;
+    --spacing-xl: 2rem;
+    --spacing-xxl: 3rem;
+    
+    /* Border */
+    --border-radius-sm: 0.25rem;
+    --border-radius-md: 0.5rem;
+    --border-radius-lg: 1rem;
+    --border-width: 1px;
+    
+    /* Shadows */
+    --shadow-sm: 0 1px 2px rgba(0,0,0,0.05);
+    --shadow-md: 0 4px 6px rgba(0,0,0,0.1);
+    --shadow-lg: 0 10px 15px rgba(0,0,0,0.1);
+    --shadow-xl: 0 20px 25px rgba(0,0,0,0.15);
+    
+    /* Transitions */
+    --transition-fast: 0.15s;
+    --transition-base: 0.3s;
+    --transition-slow: 0.5s;
+    
+    /* Z-index */
+    --z-dropdown: 1000;
+    --z-sticky: 1020;
+    --z-fixed: 1030;
+    --z-modal-backdrop: 1040;
+    --z-modal: 1050;
+    --z-popover: 1060;
+    --z-tooltip: 1070;
+}</code></pre>
+            </div>
+
+            <h3>4. Utility Classes</h3>
+            <div class="code-block">
+                <pre><code>/* utilities/spacing.css */
+/* Margin utilities */
+.m-0 { margin: 0; }
+.m-1 { margin: var(--spacing-xs); }
+.m-2 { margin: var(--spacing-sm); }
+.m-3 { margin: var(--spacing-md); }
+.m-4 { margin: var(--spacing-lg); }
+.m-5 { margin: var(--spacing-xl); }
+
+.mt-0 { margin-top: 0; }
+.mt-1 { margin-top: var(--spacing-xs); }
+/* ... */
+
+/* Padding utilities */
+.p-0 { padding: 0; }
+.p-1 { padding: var(--spacing-xs); }
+/* ... */
+
+/* utilities/display.css */
+.d-none { display: none; }
+.d-block { display: block; }
+.d-inline { display: inline; }
+.d-inline-block { display: inline-block; }
+.d-flex { display: flex; }
+.d-grid { display: grid; }
+
+/* utilities/flexbox.css */
+.flex-row { flex-direction: row; }
+.flex-column { flex-direction: column; }
+.justify-start { justify-content: flex-start; }
+.justify-center { justify-content: center; }
+.justify-between { justify-content: space-between; }
+.align-start { align-items: flex-start; }
+.align-center { align-items: center; }
+.gap-1 { gap: var(--spacing-xs); }
+.gap-2 { gap: var(--spacing-sm); }
+
+/* utilities/text.css */
+.text-left { text-align: left; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.text-bold { font-weight: bold; }
+.text-uppercase { text-transform: uppercase; }</code></pre>
+            </div>
+
+            <h3>5. Performance Optimization</h3>
+            <div class="code-block">
+                <pre><code>/* Avoid expensive properties */
+/* ❌ Slow */
+.element {
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+    filter: blur(5px);
+}
+
+/* ✅ Better - use will-change */
+.element {
+    will-change: transform, opacity;
+    box-shadow: 0 0 10px rgba(0,0,0,0.5);
+}
+
+/* Use transform instead of position */
+/* ❌ Slow */
+.element {
+    position: relative;
+    left: 100px;
+    top: 100px;
+}
+
+/* ✅ Fast */
+.element {
+    transform: translate(100px, 100px);
+}
+
+/* Optimize animations */
+/* ❌ Animasi banyak properties */
+.element {
+    transition: all 0.3s;
+}
+
+/* ✅ Animasi specific properties */
+.element {
+    transition: transform 0.3s, opacity 0.3s;
+}
+
+/* Use contain for isolated components */
+.card {
+    contain: layout style paint;
+}
+
+/* Critical CSS - inline di head */
+/* Minimal CSS untuk above-the-fold content */
+
+/* Lazy load non-critical CSS */
+&lt;link rel="preload" href="styles.css" as="style" onload="this.onload=null;this.rel='stylesheet'"&gt;</code></pre>
+            </div>
+
+            <h3>6. Naming Conventions</h3>
+            <div class="code-block">
+                <pre><code>/* Gunakan nama yang descriptive */
+/* ❌ Bad */
+.btn1 { }
+.box { }
+.thing { }
+
+/* ✅ Good */
+.button-primary { }
+.card-container { }
+.user-profile { }
+
+/* Gunakan prefix untuk context */
+.is-active { }      /* state */
+.has-error { }      /* state */
+.js-toggle { }      /* JavaScript hook */
+.u-margin-top { }   /* utility */
+.c-button { }       /* component */
+.l-grid { }         /* layout */
+
+/* Hindari ID selectors untuk styling */
+/* ❌ Bad */
+#header { }
+
+/* ✅ Good */
+.header { }</code></pre>
+            </div>
+
+            <h3>7. Code Comments</h3>
+            <div class="code-block">
+                <pre><code>/* ==========================================================================
+   Section comment block
+   ========================================================================== */
+
+/* Sub-section comment block
+   ========================================================================== */
+
+/**
+ * Short description using Doxygen-style comment format
+ *
+ * Long description first sentence starts here and continues on this line for a
+ * while finally concluding here at the end of this paragraph.
+ */
+
+/* Basic comment */
+
+/* TODO: This is a todo statement */
+/* FIXME: This needs to be fixed */
+/* HACK: This is a temporary solution */</code></pre>
+            </div>
+
+            <div class="info-box">
+                <h3>Checklist Best Practices</h3>
+                <ul>
+                    <li>✅ Gunakan CSS reset atau normalize.css</li>
+                    <li>✅ Organisir CSS dengan struktur folder yang jelas</li>
+                    <li>✅ Gunakan CSS variables untuk values yang sering digunakan</li>
+                    <li>✅ Implementasi naming convention (BEM, SMACSS, atau OOCSS)</li>
+                    <li>✅ Buat utility classes untuk styling yang repetitive</li>
+                    <li>✅ Optimize performance (minimize repaints, use transform)</li>
+                    <li>✅ Mobile-first responsive design</li>
+                    <li>✅ Accessibility (contrast, focus states, screen readers)</li>
+                    <li>✅ Browser compatibility (vendor prefixes jika perlu)</li>
+                    <li>✅ Minify dan compress CSS untuk production</li>
+                    <li>✅ Use CSS linting tools (stylelint)</li>
+                    <li>✅ Document code dengan comments yang jelas</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Practical Examples -->
+        <section id="example1" class="content-section">
+            <h2>Contoh 1: Card Component dengan Flexbox</h2>
+            <p>Card component yang responsif dengan hover effects menggunakan Flexbox.</p>
+
+            <h3>Preview</h3>
+            <div class="example-preview">
+                <div class="demo-card">
+                    <div class="demo-card__image">
+                        <img src="https://via.placeholder.com/400x250/007bff/ffffff?text=Card+Image" alt="Card">
+                    </div>
+                    <div class="demo-card__content">
+                        <h3 class="demo-card__title">Judul Card</h3>
+                        <p class="demo-card__description">Ini adalah deskripsi card yang menjelaskan konten dengan detail. Card ini menggunakan Flexbox untuk layout yang fleksibel dan responsif.</p>
+                        <div class="demo-card__footer">
+                            <span class="demo-card__date">10 Nov 2025</span>
+                            <button class="demo-card__button">Baca Selengkapnya</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>HTML</h3>
+            <div class="code-block">
+                <pre><code>&lt;div class="card"&gt;
+    &lt;div class="card__image"&gt;
+        &lt;img src="/images/Card.jpg" alt="Card"&gt;
+    &lt;/div&gt;
+    &lt;div class="card__content"&gt;
+        &lt;h3 class="card__title"&gt;Judul Card&lt;/h3&gt;
+        &lt;p class="card__description"&gt;
+            Ini adalah deskripsi card yang menjelaskan konten dengan detail.
+        &lt;/p&gt;
+        &lt;div class="card__footer"&gt;
+            &lt;span class="card__date"&gt;10 Nov 2025&lt;/span&gt;
+            &lt;button class="card__button"&gt;Baca Selengkapnya&lt;/button&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+
+            <h3>CSS</h3>
+            <div class="code-block">
+                <pre><code>/* Card Component dengan Flexbox */
+.card {
+    /* Layout */
+    display: flex;
+    flex-direction: column;
+    
+    /* Sizing */
+    max-width: 400px;
+    width: 100%;
+    
+    /* Styling */
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+    overflow: hidden;
+    
+    /* Transition untuk hover effect */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Hover effect */
+.card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 12px 24px rgba(0, 0, 0, 0.15);
+}
+
+/* Image container */
+.card__image {
+    width: 100%;
+    height: 250px;
+    overflow: hidden;
+}
+
+.card__image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.card:hover .card__image img {
+    transform: scale(1.1);
+}
+
+/* Content area */
+.card__content {
+    display: flex;
+    flex-direction: column;
+    padding: 1.5rem;
+    flex: 1;
+}
+
+.card__title {
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin: 0 0 1rem 0;
+    color: #333;
+}
+
+.card__description {
+    font-size: 1rem;
+    line-height: 1.6;
+    color: #666;
+    margin: 0 0 1.5rem 0;
+    flex: 1;
+}
+
+/* Footer dengan Flexbox */
+.card__footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 1rem;
+    border-top: 1px solid #eee;
+}
+
+.card__date {
+    font-size: 0.875rem;
+    color: #999;
+}
+
+.card__button {
+    padding: 0.5rem 1rem;
+    background-color: #007bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 0.875rem;
+    cursor: pointer;
+    transition: background-color 0.3s ease;
+}
+
+.card__button:hover {
+    background-color: #0056b3;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .card {
+        max-width: 100%;
+    }
+    
+    .card__footer {
+        flex-direction: column;
+        gap: 1rem;
+        align-items: flex-start;
+    }
+}</code></pre>
+            </div>
+
+            <h3>Penjelasan Detail</h3>
+            <div class="info-box">
+                <h4>Konsep yang Digunakan:</h4>
+                <ul>
+                    <li><strong>Flexbox Layout:</strong> Card menggunakan <code>display: flex</code> dengan <code>flex-direction: column</code> untuk mengatur elemen secara vertikal</li>
+                    <li><strong>flex: 1:</strong> Pada <code>.card__description</code> membuat deskripsi mengambil ruang tersisa, mendorong footer ke bawah</li>
+                    <li><strong>Hover Effects:</strong> Kombinasi <code>transform: translateY()</code> dan <code>box-shadow</code> untuk efek elevasi saat hover</li>
+                    <li><strong>Image Zoom:</strong> <code>transform: scale(1.1)</code> pada image saat card di-hover untuk efek zoom</li>
+                    <li><strong>Transitions:</strong> Semua perubahan menggunakan transition untuk animasi smooth</li>
+                    <li><strong>Responsive Footer:</strong> Footer menggunakan <code>justify-content: space-between</code> untuk spacing otomatis, berubah menjadi column di mobile</li>
+                    <li><strong>BEM Naming:</strong> Menggunakan konvensi BEM untuk nama class yang jelas dan maintainable</li>
+                </ul>
+                
+                <h4>Best Practices yang Diterapkan:</h4>
+                <ul>
+                    <li>Menggunakan <code>overflow: hidden</code> pada card untuk menjaga border-radius</li>
+                    <li><code>object-fit: cover</code> pada image agar proporsional</li>
+                    <li>Relative units (rem) untuk sizing yang scalable</li>
+                    <li>Semantic HTML structure</li>
+                    <li>Accessible hover states untuk interaktivitas</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="example2" class="content-section">
+            <h2>Contoh 2: Responsive Grid Gallery</h2>
+            <p>Gallery responsif menggunakan CSS Grid yang otomatis menyesuaikan jumlah kolom.</p>
+
+            <h3>Preview</h3>
+            <div class="example-preview">
+                <div class="demo-gallery">
+                    <div class="demo-gallery__item demo-gallery__item--large">
+                        <img src="https://via.placeholder.com/600x400/ff6b6b/ffffff?text=Large+1" alt="Gallery 1">
+                        <div class="demo-gallery__overlay">
+                            <h4>Foto 1</h4>
+                            <p>Deskripsi foto</p>
+                        </div>
+                    </div>
+                    <div class="demo-gallery__item">
+                        <img src="https://via.placeholder.com/400x400/4ecdc4/ffffff?text=2" alt="Gallery 2">
+                        <div class="demo-gallery__overlay">
+                            <h4>Foto 2</h4>
+                        </div>
+                    </div>
+                    <div class="demo-gallery__item">
+                        <img src="https://via.placeholder.com/400x400/45b7d1/ffffff?text=3" alt="Gallery 3">
+                        <div class="demo-gallery__overlay">
+                            <h4>Foto 3</h4>
+                        </div>
+                    </div>
+                    <div class="demo-gallery__item demo-gallery__item--tall">
+                        <img src="https://via.placeholder.com/400x600/f7b731/ffffff?text=Tall" alt="Gallery 4">
+                        <div class="demo-gallery__overlay">
+                            <h4>Foto 4</h4>
+                        </div>
+                    </div>
+                    <div class="demo-gallery__item">
+                        <img src="https://via.placeholder.com/400x400/5f27cd/ffffff?text=5" alt="Gallery 5">
+                        <div class="demo-gallery__overlay">
+                            <h4>Foto 5</h4>
+                        </div>
+                    </div>
+                    <div class="demo-gallery__item">
+                        <img src="https://via.placeholder.com/400x400/00d2d3/ffffff?text=6" alt="Gallery 6">
+                        <div class="demo-gallery__overlay">
+                            <h4>Foto 6</h4>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <h3>HTML</h3>
+            <div class="code-block">
+                <pre><code>&lt;div class="gallery"&gt;
+    &lt;div class="gallery__item gallery__item--large"&gt;
+        &lt;img src="/images/Gallery.jpg" alt="Gallery 1"&gt;
+        &lt;div class="gallery__overlay"&gt;
+            &lt;h4&gt;Foto 1&lt;/h4&gt;
+            &lt;p&gt;Deskripsi foto&lt;/p&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;div class="gallery__item"&gt;
+        &lt;img src="/images/Gallery.jpg" alt="Gallery 2"&gt;
+        &lt;div class="gallery__overlay"&gt;
+            &lt;h4&gt;Foto 2&lt;/h4&gt;
+        &lt;/div&gt;
+    &lt;/div&gt;
+    &lt;!-- More items... --&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+
+            <h3>CSS</h3>
+            <div class="code-block">
+                <pre><code>/* Responsive Grid Gallery */
+.gallery {
+    display: grid;
+    
+    /* Auto-responsive columns */
+    /* Minimal 250px, maksimal 1fr (equal width) */
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    
+    /* Auto-flow untuk row height */
+    grid-auto-rows: 250px;
+    
+    /* Gap antara items */
+    gap: 1rem;
+    
+    /* Padding container */
+    padding: 1rem;
+}
+
+/* Gallery item */
+.gallery__item {
+    position: relative;
+    overflow: hidden;
+    border-radius: 8px;
+    cursor: pointer;
+    
+    /* Default: 1 kolom, 1 row */
+    grid-column: span 1;
+    grid-row: span 1;
+}
+
+/* Modifier: Large item (2x2) */
+.gallery__item--large {
+    grid-column: span 2;
+    grid-row: span 2;
+}
+
+/* Modifier: Wide item (2x1) */
+.gallery__item--wide {
+    grid-column: span 2;
+    grid-row: span 1;
+}
+
+/* Modifier: Tall item (1x2) */
+.gallery__item--tall {
+    grid-column: span 1;
+    grid-row: span 2;
+}
+
+/* Image styling */
+.gallery__item img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.gallery__item:hover img {
+    transform: scale(1.1);
+}
+
+/* Overlay */
+.gallery__overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    
+    /* Gradient background */
+    background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.8) 0%,
+        rgba(0, 0, 0, 0.4) 50%,
+        transparent 100%
+    );
+    
+    /* Flexbox untuk centering */
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-end;
+    padding: 1.5rem;
+    
+    /* Initially hidden */
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.gallery__item:hover .gallery__overlay {
+    opacity: 1;
+}
+
+.gallery__overlay h4 {
+    color: white;
+    font-size: 1.25rem;
+    margin: 0 0 0.5rem 0;
+}
+
+.gallery__overlay p {
+    color: rgba(255, 255, 255, 0.9);
+    font-size: 0.875rem;
+    margin: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .gallery {
+        /* Smaller minimum width untuk mobile */
+        grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+        grid-auto-rows: 150px;
+        gap: 0.5rem;
+    }
+    
+    /* Reset modifiers di mobile */
+    .gallery__item--large,
+    .gallery__item--wide,
+    .gallery__item--tall {
+        grid-column: span 1;
+        grid-row: span 1;
+    }
+}
+
+@media (min-width: 769px) and (max-width: 1024px) {
+    .gallery {
+        grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+        grid-auto-rows: 200px;
+    }
+    
+    /* Large items menjadi 2x1 di tablet */
+    .gallery__item--large {
+        grid-column: span 2;
+        grid-row: span 1;
+    }
+}</code></pre>
+            </div>
+
+            <h3>Penjelasan Detail</h3>
+            <div class="info-box">
+                <h4>Konsep yang Digunakan:</h4>
+                <ul>
+                    <li><strong>Auto-fit Grid:</strong> <code>repeat(auto-fit, minmax(250px, 1fr))</code> membuat grid otomatis menyesuaikan jumlah kolom berdasarkan lebar container</li>
+                    <li><strong>minmax():</strong> Menentukan ukuran minimum (250px) dan maksimum (1fr) untuk setiap kolom</li>
+                    <li><strong>grid-auto-rows:</strong> Mengatur tinggi default untuk setiap row</li>
+                    <li><strong>Grid Spanning:</strong> Menggunakan <code>grid-column: span 2</code> dan <code>grid-row: span 2</code> untuk item yang lebih besar</li>
+                    <li><strong>Overlay Effect:</strong> Absolute positioning dengan gradient background untuk overlay informasi</li>
+                    <li><strong>Image Zoom:</strong> Transform scale pada hover untuk efek zoom</li>
+                    <li><strong>Responsive Modifiers:</strong> Item besar otomatis menjadi normal size di mobile untuk UX yang lebih baik</li>
+                </ul>
+                
+                <h4>Keuntungan CSS Grid untuk Gallery:</h4>
+                <ul>
+                    <li><strong>Auto-responsive:</strong> Tidak perlu media queries untuk jumlah kolom dasar</li>
+                    <li><strong>Flexible Layout:</strong> Mudah membuat item dengan ukuran berbeda</li>
+                    <li><strong>Gap Property:</strong> Spacing konsisten tanpa margin calculations</li>
+                    <li><strong>Implicit Grid:</strong> Grid otomatis membuat row baru saat diperlukan</li>
+                    <li><strong>Object-fit:</strong> Images tetap proporsional dengan <code>object-fit: cover</code></li>
+                </ul>
+                
+                <h4>Tips Implementasi:</h4>
+                <ul>
+                    <li>Gunakan <code>auto-fit</code> untuk collapse empty columns, atau <code>auto-fill</code> untuk mempertahankan empty columns</li>
+                    <li>Set <code>grid-auto-rows</code> untuk kontrol tinggi row</li>
+                    <li>Gunakan modifiers (--large, --wide, --tall) untuk variasi layout</li>
+                    <li>Test dengan berbagai jumlah items untuk memastikan layout tetap bagus</li>
+                    <li>Optimize images untuk web (compress, lazy loading)</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="example3" class="content-section">
+            <h2>Contoh 3: Animated Navigation Menu</h2>
+            <p>Navigation menu dengan hamburger icon, slide-in animation, dan smooth transitions.</p>
+
+            <h3>Preview</h3>
+            <div class="example-preview">
+                <div class="demo-nav">
+                    <div class="demo-nav__header">
+                        <div class="demo-nav__logo">Logo</div>
+                        <button class="demo-nav__toggle" id="demoNavToggle">
+                            <span></span>
+                            <span></span>
+                            <span></span>
+                        </button>
+                    </div>
+                    <nav class="demo-nav__menu" id="demoNavMenu">
+                        <a href="#" class="demo-nav__link">Beranda</a>
+                        <a href="#" class="demo-nav__link">Tentang</a>
+                        <a href="#" class="demo-nav__link">Layanan</a>
+                        <a href="#" class="demo-nav__link">Portfolio</a>
+                        <a href="#" class="demo-nav__link">Kontak</a>
+                    </nav>
+                </div>
+            </div>
+
+            <h3>HTML</h3>
+            <div class="code-block">
+                <pre><code>&lt;div class="nav"&gt;
+    &lt;div class="nav__header"&gt;
+        &lt;div class="nav__logo"&gt;Logo&lt;/div&gt;
+        &lt;button class="nav__toggle" id="navToggle"&gt;
+            &lt;span&gt;&lt;/span&gt;
+            &lt;span&gt;&lt;/span&gt;
+            &lt;span&gt;&lt;/span&gt;
+        &lt;/button&gt;
+    &lt;/div&gt;
+    &lt;nav class="nav__menu" id="navMenu"&gt;
+        &lt;a href="#" class="nav__link"&gt;Beranda&lt;/a&gt;
+        &lt;a href="#" class="nav__link"&gt;Tentang&lt;/a&gt;
+        &lt;a href="#" class="nav__link"&gt;Layanan&lt;/a&gt;
+        &lt;a href="#" class="nav__link"&gt;Portfolio&lt;/a&gt;
+        &lt;a href="#" class="nav__link"&gt;Kontak&lt;/a&gt;
+    &lt;/nav&gt;
+&lt;/div&gt;</code></pre>
+            </div>
+
+            <h3>CSS</h3>
+            <div class="code-block">
+                <pre><code>/* Animated Navigation Menu */
+.nav {
+    background-color: #333;
+    color: white;
+    position: relative;
+}
+
+/* Header dengan logo dan toggle */
+.nav__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 2rem;
+}
+
+.nav__logo {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+/* Hamburger toggle button */
+.nav__toggle {
+    display: none; /* Hidden di desktop */
+    flex-direction: column;
+    justify-content: space-between;
+    width: 30px;
+    height: 24px;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+    padding: 0;
+}
+
+.nav__toggle span {
+    width: 100%;
+    height: 3px;
+    background-color: white;
+    border-radius: 3px;
+    transition: all 0.3s ease;
+    transform-origin: center;
+}
+
+/* Hamburger animation menjadi X */
+.nav__toggle.active span:nth-child(1) {
+    transform: translateY(10.5px) rotate(45deg);
+}
+
+.nav__toggle.active span:nth-child(2) {
+    opacity: 0;
+    transform: translateX(-20px);
+}
+
+.nav__toggle.active span:nth-child(3) {
+    transform: translateY(-10.5px) rotate(-45deg);
+}
+
+/* Navigation menu */
+.nav__menu {
+    display: flex;
+    gap: 2rem;
+    padding: 0 2rem 1rem 2rem;
+}
+
+.nav__link {
+    color: white;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    border-radius: 4px;
+    position: relative;
+    transition: color 0.3s ease;
+}
+
+/* Underline animation */
+.nav__link::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    width: 0;
+    height: 2px;
+    background-color: #007bff;
+    transition: all 0.3s ease;
+    transform: translateX(-50%);
+}
+
+.nav__link:hover {
+    color: #007bff;
+}
+
+.nav__link:hover::after {
+    width: 80%;
+}
+
+/* Mobile styles */
+@media (max-width: 768px) {
+    .nav__toggle {
+        display: flex; /* Show hamburger */
+    }
+    
+    .nav__menu {
+        /* Positioning */
+        position: fixed;
+        top: 0;
+        right: 0;
+        bottom: 0;
+        
+        /* Sizing */
+        width: 280px;
+        max-width: 80%;
+        
+        /* Layout */
+        flex-direction: column;
+        gap: 0;
+        padding: 5rem 0 0 0;
+        
+        /* Styling */
+        background-color: #222;
+        box-shadow: -5px 0 15px rgba(0, 0, 0, 0.3);
+        
+        /* Animation */
+        transform: translateX(100%);
+        transition: transform 0.3s ease;
+        
+        /* Z-index */
+        z-index: 1000;
+    }
+    
+    .nav__menu.active {
+        transform: translateX(0);
+    }
+    
+    .nav__link {
+        padding: 1rem 2rem;
+        border-radius: 0;
+        border-bottom: 1px solid #444;
+    }
+    
+    .nav__link::after {
+        display: none; /* Hide underline di mobile */
+    }
+    
+    /* Staggered animation untuk links */
+    .nav__link {
+        opacity: 0;
+        transform: translateX(20px);
+        transition: all 0.3s ease;
+    }
+    
+    .nav__menu.active .nav__link {
+        opacity: 1;
+        transform: translateX(0);
+    }
+    
+    .nav__menu.active .nav__link:nth-child(1) {
+        transition-delay: 0.1s;
+    }
+    
+    .nav__menu.active .nav__link:nth-child(2) {
+        transition-delay: 0.2s;
+    }
+    
+    .nav__menu.active .nav__link:nth-child(3) {
+        transition-delay: 0.3s;
+    }
+    
+    .nav__menu.active .nav__link:nth-child(4) {
+        transition-delay: 0.4s;
+    }
+    
+    .nav__menu.active .nav__link:nth-child(5) {
+        transition-delay: 0.5s;
+    }
+}
+
+/* Overlay untuk close menu saat click outside */
+.nav__overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+    opacity: 0;
+    transition: opacity 0.3s ease;
+}
+
+.nav__overlay.active {
+    display: block;
+    opacity: 1;
+}</code></pre>
+            </div>
+
+            <h3>JavaScript</h3>
+            <div class="code-block">
+                <pre><code>// Navigation toggle functionality
+const navToggle = document.getElementById('navToggle');
+const navMenu = document.getElementById('navMenu');
+
+// Create overlay element
+const overlay = document.createElement('div');
+overlay.className = 'nav__overlay';
+document.body.appendChild(overlay);
+
+// Toggle menu
+navToggle.addEventListener('click', () => {
+    navToggle.classList.toggle('active');
+    navMenu.classList.toggle('active');
+    overlay.classList.toggle('active');
+    
+    // Prevent body scroll saat menu terbuka
+    document.body.style.overflow = navMenu.classList.contains('active') ? 'hidden' : '';
+});
+
+// Close menu saat click overlay
+overlay.addEventListener('click', () => {
+    navToggle.classList.remove('active');
+    navMenu.classList.remove('active');
+    overlay.classList.remove('active');
+    document.body.style.overflow = '';
+});
+
+// Close menu saat click link
+const navLinks = document.querySelectorAll('.nav__link');
+navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+        navToggle.classList.remove('active');
+        navMenu.classList.remove('active');
+        overlay.classList.remove('active');
+        document.body.style.overflow = '';
+    });
+});</code></pre>
+            </div>
+
+            <h3>Penjelasan Detail</h3>
+            <div class="info-box">
+                <h4>Konsep yang Digunakan:</h4>
+                <ul>
+                    <li><strong>Hamburger Animation:</strong> Menggunakan transform (rotate, translateY) untuk animasi hamburger menjadi X</li>
+                    <li><strong>Slide-in Menu:</strong> <code>transform: translateX(100%)</code> untuk hide, <code>translateX(0)</code> untuk show</li>
+                    <li><strong>Fixed Positioning:</strong> Menu mobile menggunakan <code>position: fixed</code> untuk overlay full screen</li>
+                    <li><strong>Staggered Animation:</strong> Setiap link memiliki <code>transition-delay</code> berbeda untuk efek berurutan</li>
+                    <li><strong>Underline Effect:</strong> Pseudo-element <code>::after</code> dengan width transition untuk underline animation</li>
+                    <li><strong>Overlay:</strong> Background overlay dengan opacity transition untuk visual feedback</li>
+                    <li><strong>Responsive Design:</strong> Desktop horizontal, mobile vertical dengan slide-in</li>
+                </ul>
+                
+                <h4>JavaScript Functionality:</h4>
+                <ul>
+                    <li><strong>Toggle Classes:</strong> Menambah/hapus class 'active' untuk trigger CSS animations</li>
+                    <li><strong>Body Scroll Lock:</strong> Mencegah scroll body saat menu terbuka di mobile</li>
+                    <li><strong>Click Outside:</strong> Overlay memungkinkan user menutup menu dengan click di luar</li>
+                    <li><strong>Auto-close:</strong> Menu otomatis tertutup saat link diklik</li>
+                </ul>
+                
+                <h4>Best Practices yang Diterapkan:</h4>
+                <ul>
+                    <li><strong>Mobile-first Thinking:</strong> Hamburger menu hanya muncul di mobile</li>
+                    <li><strong>Smooth Transitions:</strong> Semua animasi menggunakan transition untuk smooth effect</li>
+                    <li><strong>Transform over Position:</strong> Menggunakan transform untuk animasi (lebih performant)</li>
+                    <li><strong>Accessibility:</strong> Button semantic untuk toggle, keyboard accessible</li>
+                    <li><strong>Z-index Management:</strong> Overlay (999) dan menu (1000) dengan z-index yang jelas</li>
+                    <li><strong>Progressive Enhancement:</strong> Menu tetap berfungsi tanpa JavaScript (bisa ditambahkan :target fallback)</li>
+                </ul>
+                
+                <h4>Variasi yang Bisa Ditambahkan:</h4>
+                <ul>
+                    <li>Dropdown submenu untuk desktop</li>
+                    <li>Search bar di navigation</li>
+                    <li>Sticky navigation saat scroll</li>
+                    <li>Dark/light mode toggle</li>
+                    <li>Active state untuk current page</li>
+                </ul>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <section class="content-section" style="text-align: center; padding: 3rem 0;">
+            <h2>Selamat Belajar CSS! 🎉</h2>
+            <p>Anda telah mempelajari CSS dari dasar hingga lanjutan. Terus berlatih dan eksplorasi untuk menguasai CSS lebih dalam!</p>
+            <div class="info-box" style="margin-top: 2rem;">
+                <h3>Tips Belajar Selanjutnya:</h3>
+                <ul style="text-align: left;">
+                    <li>Praktikkan setiap konsep dengan membuat project sendiri</li>
+                    <li>Pelajari CSS frameworks seperti Tailwind CSS atau Bootstrap</li>
+                    <li>Eksplorasi CSS preprocessors seperti Sass atau Less</li>
+                    <li>Ikuti perkembangan CSS terbaru (CSS Container Queries, CSS Layers, dll)</li>
+                    <li>Bergabung dengan komunitas developer untuk sharing knowledge</li>
+                    <li>Buat portfolio website untuk showcase skill Anda</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <script src="../js/script.js"></script>
+</body>
+
+</html>

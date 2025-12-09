@@ -1,0 +1,308 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://public-frontend-cos.metadl.com/mgx/img/favicon.png" type="image/png">
+    <title>Belajar Deployment - Panduan Lengkap Web Hosting</title>
+    <link rel="stylesheet" href="../css/materi.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-group">
+                <img src="../images/deploy.png" alt="logo deployment" class="logo-icon">
+                <h1 class="logo">Belajar Deployment</h1>
+            </div>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+        </div>
+    </header>
+
+    <nav class="sidebar" id="sidebar">
+        <ul class="nav-list">
+            <li class="nav-section">Menu Utama</li>
+            <li><a href="./materi-html.html" class="nav-link">HTML</a></li>
+            <li><a href="./materi-css.html" class="nav-link">CSS</a></li>
+            <li><a href="./materi-javascript.html" class="nav-link">JavaScript</a></li>
+            <li><a href="./materi-framework.html" class="nav-link">Framework</a></li>
+            <li><a href="./materi-tools.html" class="nav-link">Tools</a></li>
+            <li><a href="./materi-deployment.html" class="nav-link open">Deployment</a></li>
+            <li class="nav-section">Materi</li>
+            <li><a href="#intro" class="nav-link active">Pengenalan</a></li>
+            <li class="nav-section">Dasar-Dasar</li>
+            <li><a href="#apa-itu-deployment" class="nav-link">Apa itu Deployment?</a></li>
+            <li><a href="#server-vs-serverless" class="nav-link">Server vs Serverless</a></li>
+            <li><a href="#domain-dns" class="nav-link">Domain & DNS</a></li>
+            <li class="nav-section">Metode Deployment</li>
+            <li><a href="#manual-ftp" class="nav-link">Manual (FTP/SSH)</a></li>
+            <li><a href="#git-push" class="nav-link">Otomatis (Git Push)</a></li>
+            <li><a href="#ci-cd" class="nav-link">CI/CD</a></li>
+            <li class="nav-section">Platform Deployment</li>
+            <li><a href="#static-hosting" class="nav-link">Static Site Hosting</a></li>
+            <li><a href="#paas" class="nav-link">PaaS (Platform as a Service)</a></li>
+            <li><a href="#iaas" class="nav-link">IaaS (Infrastructure)</a></li>
+            <li class="nav-section">Contoh Praktis</li>
+            <li><a href="#example1" class="nav-link">Contoh 1: GitHub Pages</a></li>
+            <li><a href="#example2" class="nav-link">Contoh 2: Vercel/Netlify</a></li>
+            <li><a href="#example3" class="nav-link">Contoh 3: VPS (Manual)</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <section id="intro" class="content-section">
+            <h2>Selamat Datang di Panduan Deployment</h2>
+            <p>**Deployment** (Penyebaran) adalah langkah terakhir dan paling menarik dalam pengembangan web. Ini adalah proses mengambil aplikasi web yang telah Anda buat di komputer lokal Anda dan **membuatnya dapat diakses oleh seluruh dunia** melalui internet.</p>
+            <p>Anda telah membuat HTML, CSS, dan JavaScript. Sekarang saatnya mempublikasikan karya Anda!</p>
+            <div class="info-box">
+                <h3>Kenapa Deployment Penting?</h3>
+                <ul>
+                    <li><strong>Go Live:</strong> Ini adalah cara "go live" atau "go public".</li>
+                    <li><strong>Portfolio:</strong> Memungkinkan Anda membagikan link proyek Anda (misal: `proyeksaya.com`) ke recruiter atau klien.</li>
+                    <li><strong>Testing di Dunia Nyata:</strong> Menguji bagaimana aplikasi Anda berjalan di lingkungan "produksi" yang sebenarnya.</li>
+                    <li><strong>Kolaborasi:</strong> Memungkinkan orang lain melihat dan berinteraksi dengan aplikasi Anda.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="apa-itu-deployment" class="content-section">
+            <h2>Apa itu Deployment?</h2>
+            <p>Deployment adalah proses memindahkan kode dari lingkungan pengembangan (komputer Anda) ke lingkungan produksi (server publik).</p>
+            <p>Proses ini bisa sesederhana mengunggah file HTML, atau sekompleks orkestrasi puluhan server di *cloud*.</p>
+            
+            <div class="info-box">
+                <h4>Analogi Penerbitan Buku 📚</h4>
+                <p>Bayangkan Anda telah selesai menulis naskah buku di laptop Anda (Lingkungan Pengembangan).</p>
+                <ul>
+                    <li>**Build:** Anda menyimpan naskah sebagai file PDF final (Proses Build).</li>
+                    <li>**Deployment:** Anda mengirim PDF itu ke percetakan, yang kemudian mencetak dan mendistribusikannya ke toko-toko buku (Lingkungan Produksi).</li>
+                </ul>
+                <p>Sekarang, buku Anda dapat dibaca oleh siapa saja, di mana saja. Itulah *deployment*.</p>
+            </div>
+        </section>
+
+        <section id="server-vs-serverless" class="content-section">
+            <h2>Server vs Serverless</h2>
+            <p>Untuk menjalankan website, Anda butuh komputer yang menyala 24/7. Ini disebut **server**. Ada dua cara utama untuk mengelolanya:</p>
+            
+            <h3>Server Tradisional (VPS, Dedicated)</h3>
+            <p>Anda menyewa "komputer" virtual (VPS) di cloud. Anda bertanggung jawab penuh untuk menginstal sistem operasi, keamanan, web server (seperti Nginx/Apache), dan mengelola semuanya.</p>
+            <ul>
+                <li><strong>Pro:</strong> Kontrol penuh, biaya bisa diprediksi.</li>
+                <li><strong>Kontra:</strong> Rumit, butuh manajemen aktif, tidak otomatis *scaling*.</li>
+            </ul>
+
+            <h3>Serverless (Function as a Service)</h3>
+            <p>Ini adalah tren modern. Anda *tidak* mengelola server sama sekali. Anda hanya mengunggah kode Anda (misal: satu fungsi JavaScript).</p>
+            <p>Penyedia layanan (seperti Vercel, Netlify, AWS Lambda) secara otomatis menjalankan kode Anda saat ada permintaan. Jika tidak ada pengunjung, Anda tidak membayar apa-apa. Jika tiba-tiba ada jutaan pengunjung, layanan ini akan *scaling* (memperbanyak diri) secara otomatis.</p>
+            <ul>
+                <li><strong>Pro:</strong> Sangat mudah, otomatis scaling, seringkali ada paket gratis.</li>
+                <li><strong>Kontra:</strong> Kurang kontrol (terkunci pada vendor), biaya bisa tak terduga jika sangat populer.</li>
+            </ul>
+        </section>
+        
+        <section id="domain-dns" class="content-section">
+            <h2>Domain & DNS</h2>
+            <p>Setelah Anda deploy, aplikasi Anda akan mendapat alamat IP (misal: `104.21.5.192`) atau URL bawaan (misal: `proyek-keren-123.netlify.app`). Ini tidak mudah diingat.</p>
+            
+            <h3>1. Domain</h3>
+            <p>Ini adalah alamat yang mudah diingat yang Anda beli, seperti `google.com` atau `namasaya.com`. Anda bisa membelinya dari registrar seperti Namecheap, GoDaddy, atau Rumahweb.</p>
+            
+            <h3>2. DNS (Domain Name System)</h3>
+            <p>DNS adalah "buku telepon" internet. Tugasnya adalah **menerjemahkan** nama domain yang mudah diingat (<code>google.com</code>) menjadi alamat IP server (<code>172.217.174.100</code>).</p>
+            <p>Saat Anda deploy, Anda akan "mengarahkan" (pointing) domain Anda ke server/layanan hosting Anda dengan mengubah catatan DNS.</p>
+            
+        </section>
+
+        <section id="manual-ftp" class="content-section">
+            <h2>Metode 1: Manual (FTP/SSH)</h2>
+            <p>Ini adalah cara "klasik" untuk deploy, sering digunakan di *shared hosting*.</p>
+            
+            <h3>FTP (File Transfer Protocol)</h3>
+            <p>Anda menggunakan aplikasi seperti **FileZilla**. Anda akan melihat dua panel: file di komputer Anda (kiri) dan file di server (kanan). Anda tinggal *drag-and-drop* file Anda dari kiri ke kanan untuk mengunggahnya.</p>
+            <ul>
+                <li><strong>Pro:</strong> Sederhana secara visual.</li>
+                <li><strong>Kontra:</strong> Lambat, rentan error (lupa upload file), tidak ada riwayat versi.</li>
+            </ul>
+            
+            <h3>SSH (Secure Shell)</h3>
+            <p>Anda masuk ke server Anda melalui terminal. Dari sana, Anda bisa menggunakan perintah (seperti `git pull`) untuk menarik kode Anda atau `scp` untuk menyalin file secara aman.</p>
+            <ul>
+                <li><strong>Pro:</strong> Aman, lebih cepat dari FTP.</li>
+                <li><strong>Kontra:</strong> Masih manual, perlu pemahaman command line.</li>
+            </ul>
+        </section>
+
+        <section id="git-push" class="content-section">
+            <h2>Metode 2: Otomatis (via Git Push)</h2>
+            <p>Ini adalah cara modern dan sangat direkomendasikan untuk proyek frontend dan statis. Platform seperti **Vercel**, **Netlify**, atau **GitHub Pages** menggunakan alur kerja ini.</p>
+            
+            <h3>Alur Kerja:</h3>
+            <ol>
+                <li>Anda menghubungkan repositori GitHub Anda ke layanan hosting (misal: Netlify) **satu kali**.</li>
+                <li>Anda bekerja di komputer Anda dan membuat perubahan.</li>
+                <li>Anda `git add .`, `git commit -m "fitur baru"`, dan `git push origin main`.</li>
+                <li>Netlify mendeteksi `push` baru tersebut.</li>
+                <li>Netlify secara otomatis:
+                    <ul>
+                        <li>Meng-clone repo Anda.</li>
+                        <li>Menjalankan *build command* (jika perlu, misal: `npm run build`).</li>
+                        <li>Mempublikasikan hasil build ke jaringannya di seluruh dunia.</li>
+                    </ul>
+                </li>
+            </ol>
+            <p>Dalam 30 detik setelah Anda `push`, website Anda sudah ter-update. Sangat efisien!</p>
+        </section>
+        
+        <section id="ci-cd" class="content-section">
+            <h2>Metode 3: CI/CD (Continuous Integration/Continuous Deployment)</h2>
+            <p>Ini adalah "standar emas" untuk aplikasi profesional yang kompleks. Ini adalah perluasan dari Metode 2 (Git Push).</p>
+            
+            
+            
+            <ul>
+                <li><strong>CI (Continuous Integration):</strong> Setiap kali seorang developer melakukan `push`, sebuah *pipeline* otomatis berjalan. Pipeline ini akan menjalankan **testing** (seperti unit test) untuk memastikan kode baru tidak merusak kode lama.</li>
+                <li><strong>CD (Continuous Deployment):</strong> Jika semua tes lolos, pipeline akan secara otomatis melanjutkan ke proses **deployment** ke server produksi.</li>
+            </ul>
+            <p>Alat yang digunakan: **GitHub Actions**, **Jenkins**, **GitLab CI**.</p>
+            
+            <div class="info-box">
+                <p>Intinya: CI/CD adalah proses otomatis yang memastikan setiap perubahan kode aman (via testing) sebelum dipublikasikan (via deployment).</p>
+            </div>
+        </section>
+
+        <section id="static-hosting" class="content-section">
+            <h2>Platform 1: Static Site Hosting</h2>
+            <p>Sempurna untuk website yang hanya terdiri dari **HTML, CSS, dan JavaScript (frontend)**. Website ini tidak memiliki *backend* atau database.</p>
+            <p>Contohnya: Halaman portfolio, website landing page, dokumentasi, atau aplikasi React/Vue/Svelte yang sudah di-*build*.</p>
+            
+            <h3>Pilihan Populer (Sangat Direkomendasikan):</h3>
+            <ul>
+                <li><strong>GitHub Pages:</strong> Gratis, terintegrasi langsung dengan repo Anda.</li>
+                <li><strong>Vercel:</strong> Sangat cepat, alur kerja Git push, paket gratis yang besar.</li>
+                <li><strong>Netlify:</strong> Sangat mirip Vercel, alur kerja Git push, paket gratis yang besar.</li>
+            </ul>
+        </section>
+        
+        <section id="paas" class="content-section">
+            <h2>Platform 2: PaaS (Platform as a Service)</h2>
+            <p>Pilihan ini untuk aplikasi yang **memiliki backend** (misal: Node.js, Python, PHP) dan mungkin butuh database.</p>
+            <p>PaaS mengelola *infrastruktur* untuk Anda. Anda hanya perlu `push` kode Anda, dan platform akan mencari tahu cara menjalankannya.</p>
+            
+            <h3>Pilihan Populer:</h3>
+            <ul>
+                <li><strong>Vercel/Netlify:</strong> Mereka juga mendukung *serverless functions* (backend ringan).</li>
+                <li><strong>Heroku (sekarang berbayar):</strong> Pelopor PaaS, sangat mudah digunakan.</li>
+                <li><strong>Render:</strong> Alternatif modern untuk Heroku, memiliki paket gratis.</li>
+            </ul>
+        </section>
+        
+        <section id="iaas" class="content-section">
+            <h2>Platform 3: IaaS (Infrastructure as a Service)</h2>
+            <p>Ini adalah level paling *advanced*. Anda menyewa "komputer mentah" (infrastruktur) dan Anda harus mengatur semuanya sendiri.</p>
+            
+            <h3>Pilihan Populer:</h3>
+            <ul>
+                <li><strong>DigitalOcean Droplets:</strong> Dianggap lebih ramah pemula daripada AWS/Google.</li>
+                <li><strong>AWS EC2:</strong> Amazon Web Services. Standar industri, sangat kuat, tapi kurva belajar yang curam.</li>
+                <li><strong>Google Cloud Compute Engine:</strong> Pesaing AWS dari Google.</li>
+            </ul>
+            
+            <div class="info-box">
+                <p>Sebagai pemula, **hindari IaaS** kecuali Anda memang ingin belajar *System Administration*. Mulailah dengan **Static Hosting** atau **PaaS**.</p>
+            </div>
+        </section>
+
+        <section id="example1" class="content-section">
+            <h2>Contoh 1: Deploy ke GitHub Pages (Statis)</h2>
+            <p>Ini adalah cara termudah untuk mendeploy website statis Anda (seperti proyek HTML/CSS/JS yang sudah kita buat).</p>
+
+            <h3>Langkah-langkah</h3>
+            <ol>
+                <li>Pastikan semua file Anda (<code>index.html</code>, <code>style.css</code>, <code>script.js</code>) sudah di-push ke repositori GitHub Anda.</li>
+                <li>Di halaman repositori GitHub Anda, klik tab **Settings**.</li>
+                <li>Di menu samping kiri, klik **Pages**.</li>
+                <li>Di bawah "Build and deployment", di bagian "Source", pilih **"Deploy from a branch"**.</li>
+                <li>Pilih branch yang ingin Anda deploy (biasanya `main`).</li>
+                <li>Biarkan folder di `/(root)`. Klik **Save**.</li>
+            </ol>
+            
+            <h3>Selesai!</h3>
+            <p>Tunggu 1-2 menit, refresh halaman, dan GitHub akan memberi Anda URL publik untuk website Anda, seperti: <code>https://username.github.io/nama-repo/</code>.</p>
+        </section>
+        
+        <section id="example2" class="content-section">
+            <h2>Contoh 2: Deploy ke Vercel/Netlify (Statis/Frontend)</h2>
+            <p>Ini adalah cara yang paling direkomendasikan untuk proyek frontend modern (termasuk React/Vite).</p>
+
+            <h3>Langkah-langkah</h3>
+            <ol>
+                <li>Buat akun di <a href="https://vercel.com" target="_blank">Vercel.com</a> (daftar menggunakan akun GitHub Anda).</li>
+                <li>Di dashboard Vercel, klik **"Add New... > Project"**.</li>
+                <li>Pilih repositori GitHub yang ingin Anda deploy.</li>
+                <li>Vercel akan otomatis mendeteksi framework Anda (misal: Vite, React, atau "Other").</li>
+                <li>Jika ini hanya HTML/CSS/JS biasa, Anda tidak perlu mengubah pengaturan apa pun.</li>
+                <li>Klik tombol **"Deploy"**.</li>
+            </ol>
+            
+            <h3>Selesai!</h3>
+            <p>Dalam 30 detik, proyek Anda akan live di URL acak (seperti `proyek-saya.vercel.app`).</p>
+            
+            <div class="info-box">
+                <h4>Keajaibannya...</h4>
+                <p>Sekarang, setiap kali Anda melakukan `git push` ke branch `main` Anda, Vercel akan **otomatis** men-deploy ulang website Anda dengan perubahan terbaru. Anda tidak perlu melakukan apa-apa lagi!</p>
+            </div>
+        </section>
+
+        <section id="example3" class="content-section">
+            <h2>Contoh 3: Deploy ke VPS (Backend/Full-Stack)</h2>
+            <p>Ini adalah gambaran umum tingkat tinggi untuk mendeploy aplikasi Node.js (backend) ke server IaaS/VPS (misal: DigitalOcean).</p>
+            <p>Ini jauh lebih kompleks dan hanya untuk gambaran.</p>
+
+            <h3>Gambaran Umum Proses (via Terminal SSH)</h3>
+            <div class="code-block">
+                <pre><code># 1. Masuk ke server Anda
+ssh root@ALAMAT_IP_SERVER
+
+# 2. Update server
+apt update && apt upgrade
+
+# 3. Instal Node.js dan Git
+apt install nodejs npm git
+
+# 4. Clone proyek Anda dari GitHub
+git clone https://github.com/username/proyek-backend.git
+cd proyek-backend
+
+# 5. Instal dependensi proyek
+npm install
+
+# 6. (Opsional) Build proyek jika perlu
+npm run build
+
+# 7. Jalankan aplikasi (secara manual, akan mati jika SSH ditutup)
+npm start
+
+# 8. (Cara Profesional) Gunakan manajer proses seperti PM2
+npm install pm2 -g
+pm2 start index.js --name "api-saya"
+pm2 startup
+pm2 save</code></pre>
+            </div>
+            
+            <div class="info-box">
+                <p>Ini belum termasuk konfigurasi **Web Server** (Nginx) untuk menangani domain Anda atau **Firewall** (ufw) untuk keamanan. Ini menunjukkan mengapa PaaS (Contoh 2) jauh lebih mudah untuk pemula.</p>
+            </div>
+        </section>
+        
+        <section class="content-section" style="text-align: center; padding: 3rem 0;">
+            <h2>Selamat! Proyek Anda Sudah "Live"! 🌍</h2>
+            <p>Anda telah menyelesaikan seluruh siklus hidup pengembangan web: dari HTML, CSS, JS, Git, NPM, API, hingga Deployment. Anda sekarang memiliki semua pengetahuan dasar untuk membangun dan mempublikasikan aplikasi web.</p>
+        </section>
+    </main>
+
+    <script src="../js/script.js"></script>
+</body>
+
+</html>

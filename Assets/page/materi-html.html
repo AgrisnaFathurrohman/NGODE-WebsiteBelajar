@@ -1,0 +1,1001 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="icon" href="https://public-frontend-cos.metadl.com/mgx/img/favicon.png" type="image/png">
+    <title>Belajar HTML - Panduan Lengkap dari Dasar hingga Lanjutan</title>
+    <link rel="stylesheet" href="../css/materi.css">
+</head>
+
+<body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-group">
+                <img src="../images/html.png" alt="logo html" class="logo-icon">
+                <h1 class="logo">Belajar HTML</h1>
+            </div>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+        </div>
+    </header>
+
+    <nav class="sidebar" id="sidebar">
+        <ul class="nav-list">
+            <li class="nav-section">Menu Utama</li>
+            <li><a href="./materi-html.html" class="nav-link open">HTML</a></li>
+            <li><a href="./materi-css.html" class="nav-link">CSS</a></li>
+            <li><a href="./materi-javascript.html" class="nav-link">JavaScript</a></li>
+            <li><a href="./materi-framework.html" class="nav-link">Framework</a></li>
+            <li><a href="./materi-tools.html" class="nav-link">Tools</a></li>
+            <li><a href="./materi-deployment.html" class="nav-link">Deployment</a></li>
+            <li class="nav-section">Materi</li>
+            <li><a href="#intro" class="nav-link active">Pengenalan</a></li>
+            <li class="nav-section">HTML Dasar</li>
+            <li><a href="#struktur-dokumen" class="nav-link">Struktur Dokumen</a></li>
+            <li><a href="#elemen-tag" class="nav-link">Elemen & Tag</a></li>
+            <li><a href="#atribut" class="nav-link">Atribut</a></li>
+            <li><a href="#judul-paragraf" class="nav-link">Judul & Paragraf</a></li>
+            <li><a href="#format-teks" class="nav-link">Format Teks</a></li>
+            <li><a href="#link" class="nav-link">Link (Hyperlink)</a></li>
+            <li><a href="#gambar" class="nav-link">Gambar (Images)</a></li>
+            <li><a href="#list" class="nav-link">List (Daftar)</a></li>
+            <li><a href="#tabel" class="nav-link">Tabel</a></li>
+            <li><a href="#komentar" class="nav-link">Komentar</a></li>
+            <li class="nav-section">HTML Menengah</li>
+            <li><a href="#formulir" class="nav-link">Formulir (Forms)</a></li>
+            <li><a href="#input-types" class="nav-link">Input Types</a></li>
+            <li><a href="#elemen-semantik" class="nav-link">Elemen Semantik</a></li>
+            <li><a href="#media" class="nav-link">Audio & Video</a></li>
+            <li><a href="#iframe" class="nav-link">Iframe</a></li>
+            <li class="nav-section">HTML Lanjutan</li>
+            <li><a href="#head-element" class="nav-link">Elemen <head></a></li>
+            <li><a href="#canvas-svg" class="nav-link">Canvas & SVG</a></li>
+            <li><a href="#api" class="nav-link">HTML API</a></li>
+            <li><a href="#best-practices" class="nav-link">Best Practices</a></li>
+            <li class="nav-section">Contoh Praktis</li>
+            <li><a href="#example1" class="nav-link">Contoh 1: Halaman Blog</a></li>
+            <li><a href="#example2" class="nav-link">Contoh 2: Formulir Registrasi</a></li>
+            <li><a href="#example3" class="nav-link">Contoh 3: Halaman Portfolio</a></li>
+        </ul>
+    </nav>
+
+    <main class="main-content">
+        <section id="intro" class="content-section">
+            <h2>Selamat Datang di Panduan Lengkap HTML</h2>
+            <p>HTML (HyperText Markup Language) adalah bahasa markup standar yang digunakan untuk membuat dan menyusun halaman web. HTML adalah **pondasi** dari semua website.</p>
+            <div class="info-box">
+                <h3>Apa yang Akan Anda Pelajari?</h3>
+                <ul>
+                    <li>Dasar-dasar HTML: struktur, elemen, atribut, link, gambar, list, dan tabel</li>
+                    <li>Teknik menengah: formulir, input types, elemen semantik, dan media</li>
+                    <li>Konsep lanjutan: elemen <head> lanjutan, Canvas, SVG, dan API</li>
+                    <li>3 contoh praktis dengan kode lengkap dan penjelasan detail</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="struktur-dokumen" class="content-section">
+            <h2>Struktur Dokumen HTML</h2>
+            <p>Setiap dokumen HTML harus memiliki struktur dasar (boilerplate) seperti di bawah ini. Ini memberitahu browser bahwa ini adalah halaman HTML5.</p>
+
+            <div class="code-block">
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="id"&gt;
+
+&lt;head&gt;
+    &lt;meta charset="UTF-8"&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    &lt;title&gt;Judul Halaman Anda&lt;/title&gt;
+&lt;/head&gt;
+
+&lt;body&gt;
+    &lt;!-- Konten website Anda ada di sini --&gt;
+    &lt;h1&gt;Halo Dunia!&lt;/h1&gt;
+    &lt;p&gt;Ini adalah paragraf pertama saya.&lt;/p&gt;
+&lt;/body&gt;
+
+&lt;/html&gt;</code></pre>
+            </div>
+
+            <div class="info-box">
+                <h3>Penjelasan Struktur:</h3>
+                <ul>
+                    <li><code>&lt;!DOCTYPE html&gt;</code>: Mendefinisikan bahwa dokumen ini adalah HTML5.</li>
+                    <li><code>&lt;html&gt;</code>: Elemen root yang membungkus semua konten halaman.</li>
+                    <li><code>&lt;head&gt;</code>: Berisi meta-informasi tentang dokumen (judul, encoding, dll).</li>
+                    <li><code>&lt;meta charset="UTF-8"&gt;</code>: Menentukan set karakter yang digunakan.</li>
+                    <li><code>&lt;meta name="viewport" ...&gt;</code>: Penting untuk responsive design.</li>
+                    <li><code>&lt;title&gt;</code>: Judul halaman yang muncul di tab browser.</li>
+                    <li><code>&lt;body&gt;</code>: Berisi semua konten yang terlihat oleh pengguna (teks, gambar, link).</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="elemen-tag" class="content-section">
+            <h2>Elemen dan Tag</h2>
+            <p>HTML terdiri dari serangkaian **elemen**, yang Anda definisikan menggunakan **tag**.</p>
+            <ul>
+                <li><strong>Tag Pembuka:</strong> <code>&lt;p&gt;</code></li>
+                <li><strong>Konten:</strong> Teks atau elemen lain di dalamnya.</li>
+                <li><strong>Tag Penutup:</strong> <code>&lt;/p&gt;</code></li>
+            </ul>
+            <p>Gabungan dari tag pembuka, konten, dan tag penutup disebut **elemen**.</p>
+
+            <h3>Empty Elements (Elemen Kosong)</h3>
+            <p>Beberapa elemen tidak memiliki tag penutup karena tidak memiliki konten. Ini disebut elemen kosong.</p>
+            <div class="code-block">
+                <pre><code>&lt;!-- Tag break (pindah baris) --&gt;
+&lt;br&gt;
+
+&lt;!-- Tag horizontal rule (garis horizontal) --&gt;
+&lt;hr&gt;
+
+&lt;!-- Tag gambar (dibahas nanti) --&gt;
+&lt;img src="foto.jpg" alt="foto"&gt;
+
+&lt;!-- Tag input (dibahas nanti) --&gt;
+&lt;input type="text"&gt;</code></pre>
+            </div>
+        </section>
+
+        <section id="atribut" class="content-section">
+            <h2>Atribut HTML</h2>
+            <p>Atribut memberikan informasi tambahan tentang elemen HTML dan selalu ditempatkan di dalam tag pembuka.</p>
+            <p>Struktur atribut adalah <code>nama="nilai"</code>.</p>
+
+            <div class="code-block">
+                <pre><code>&lt;!-- Atribut 'href' menentukan URL tujuan link --&gt;
+&lt;a href="https://www.google.com"&gt;Ini adalah link&lt;/a&gt;
+
+&lt;!-- Atribut 'src' menentukan sumber file gambar --&gt;
+&lt;img src="gambar.png" alt="deskripsi"&gt;
+
+&lt;!-- Atribut 'class' dan 'id' untuk styling (CSS) dan scripting (JS) --&gt;
+&lt;div class="container" id="header"&gt;...&lt;/div&gt;
+
+&lt;!-- Atribut 'style' untuk inline CSS --&gt;
+&lt;p style="color: red; font-size: 20px;"&gt;Paragraf ini berwarna merah.&lt;/p&gt;</code></pre>
+            </div>
+
+            <div class="info-box">
+                <h3>Atribut Global</h3>
+                <p>Atribut ini dapat digunakan pada hampir semua elemen HTML:</p>
+                <ul>
+                    <li><code>id</code>: Memberikan ID unik untuk elemen.</li>
+                    <li><code>class</code>: Memberikan satu atau lebih nama kelas (untuk CSS).</li>
+                    <li><code>style</code>: Menambahkan style CSS inline.</li>
+                    <li><code>title</code>: Menampilkan teks tooltip saat elemen di-hover.</li>
+                    <li><code>lang</code>: Menentukan bahasa konten elemen.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="judul-paragraf" class="content-section">
+            <h2>Judul (Headings) dan Paragraf</h2>
+            <p>Judul digunakan untuk struktur hierarki konten, sementara paragraf untuk teks biasa.</p>
+
+            <h3>Headings (<code>&lt;h1&gt;</code> - <code>&lt;h6&gt;</code>)</h3>
+            <p>HTML menyediakan 6 level judul. <code>&lt;h1&gt;</code> adalah yang paling penting (biasanya untuk judul utama halaman) dan <code>&lt;h6&gt;</code> adalah yang paling tidak penting.</p>
+            <div class="code-block">
+                <pre><code>&lt;h1&gt;Judul Level 1&lt;/h1&gt;
+&lt;h2&gt;Judul Level 2&lt;/h2&gt;
+&lt;h3&gt;Judul Level 3&lt;/h3&gt;
+&lt;h4&gt;Judul Level 4&lt;/h4&gt;
+&lt;h5&gt;Judul Level 5&lt;/h5&gt;
+&lt;h6&gt;Judul Level 6&lt;/h6&gt;</code></pre>
+            </div>
+
+            <h3>Paragraf (<code>&lt;p&gt;</code>)</h3>
+            <p>Elemen <code>&lt;p&gt;</code> digunakan untuk mendefinisikan sebuah paragraf teks.</p>
+            <div class="code-block">
+                <pre><code>&lt;p&gt;Ini adalah paragraf pertama. Browser secara otomatis akan menambahkan spasi (margin) sebelum dan sesudah paragraf.&lt;/p&gt;
+&lt;p&gt;Ini adalah paragraf kedua.&lt;/p&gt;</code></pre>
+            </div>
+        </section>
+
+        <section id="format-teks" class="content-section">
+            <h2>Format Teks</h2>
+            <p>HTML memiliki beberapa elemen untuk memformat tampilan teks.</p>
+            
+            <div class="code-block">
+                <pre><code>&lt;!-- Teks Tebal (Penting) --&gt;
+&lt;strong&gt;Teks ini penting.&lt;/strong&gt;
+
+&lt;!-- Teks Tebal (Visual) --&gt;
+&lt;b&gt;Teks ini tebal.&lt;/b&gt;
+
+&lt;!-- Teks Miring (Ditekankan) --&gt;
+&lt;em&gt;Teks ini ditekankan.&lt;/em&gt;
+
+&lt;!-- Teks Miring (Visual) --&gt;
+&lt;i&gt;Teks ini miring.&lt;/i&gt;
+
+&lt;!-- Teks Ditandai (Highlight) --&gt;
+&lt;mark&gt;Teks ini ditandai.&lt;/mark&gt;
+
+&lt;!-- Teks Kecil --&gt;
+&lt;small&gt;Teks ini kecil.&lt;/small&gt;
+
+&lt;!-- Teks Dicoret (Dihapus) --&gt;
+&lt;del&gt;Teks ini dicoret.&lt;/del&gt;
+
+&lt;!-- Teks Disisipkan --&gt;
+&lt;ins&gt;Teks ini disisipkan.&lt;/ins&gt;
+
+&lt;!-- Subscript --&gt;
+H&lt;sub&gt;2&lt;/sub&gt;O
+
+&lt;!-- Superscript --&gt;
+E = mc&lt;sup&gt;2&lt;/sup&gt;</code></pre>
+            </div>
+            
+            <div class="info-box">
+                <h3><code>&lt;strong&gt;</code> vs <code>&lt;b&gt;</code> dan <code>&lt;em&gt;</code> vs <code>&lt;i&gt;</code></h3>
+                <p>Secara visual, hasilnya sama. Namun secara **semantik** (makna), mereka berbeda:</p>
+                <ul>
+                    <li><code>&lt;strong&gt;</code> dan <code>&lt;em&gt;</code>: Memberitahu browser dan screen reader bahwa teks ini **penting** atau **ditekankan**.</li>
+                    <li><code>&lt;b&gt;</code> dan <code>&lt;i&gt;</code>: Hanya mengubah tampilan visual (tebal/miring) tanpa menambah makna semantik.</li>
+                </ul>
+                <p>Gunakan <code>&lt;strong&gt;</code> dan <code>&lt;em&gt;</code> jika teks tersebut memang penting.</p>
+            </div>
+        </section>
+
+        <section id="link" class="content-section">
+            <h2>Link (Hyperlink)</h2>
+            <p>Link (tag <code>&lt;a&gt;</code> atau "anchor") adalah salah satu bagian terpenting dari HTML. Link memungkinkan kita untuk bernavigasi dari satu halaman ke halaman lain.</p>
+
+            <h3>Link Eksternal</h3>
+            <p>Link ke website lain. Gunakan URL lengkap (termasuk <code>https://</code>).</p>
+            <div class="code-block">
+                <pre><code>&lt;a href="https://www.google.com"&gt;Kunjungi Google&lt;/a&gt;</code></pre>
+            </div>
+
+            <h3>Link Internal</h3>
+            <p>Link ke halaman lain di dalam website yang sama. Gunakan path relatif.</p>
+            <div class="code-block">
+                <pre><code>&lt;a href="/halaman-tentang-kami.html"&gt;Tentang Kami&lt;/a&gt;</code></pre>
+            </div>
+
+            <h3>Atribut <code>target="_blank"</code></h3>
+            <p>Gunakan atribut ini untuk membuka link di tab browser baru.</p>
+            <div class="code-block">
+                <pre><code>&lt;a href="https://www.google.com" target="_blank"&gt;Buka Google di Tab Baru&lt;/a&gt;</code></pre>
+            </div>
+            
+            <h3>Link Internal Halaman (Anchor Link)</h3>
+            <p>Link ke bagian lain di halaman yang sama. Gunakan <code>#</code> diikuti dengan <code>id</code> elemen tujuan. (Inilah yang digunakan sidebar di halaman ini!)</p>
+            <div class="code-block">
+                <pre><code>&lt;!-- Link --&gt;
+&lt;a href="#tabel"&gt;Lihat bagian Tabel&lt;/a&gt;
+
+&lt;!-- Elemen Tujuan --&gt;
+&lt;section id="tabel"&gt;
+    &lt;h2&gt;Tabel&lt;/h2&gt;
+    ...
+&lt;/section&gt;</code></pre>
+            </div>
+        </section>
+
+        <section id="gambar" class="content-section">
+            <h2>Gambar (Images)</h2>
+            <p>Gambar disisipkan menggunakan elemen kosong <code>&lt;img&gt;</code>.</p>
+            
+            <div class="code-block">
+                <pre><code>&lt;img src="path/ke/gambar.jpg" alt="Deskripsi gambar" width="500" height="300"&gt;</code></pre>
+            </div>
+
+            <div class="info-box">
+                <h3>Atribut <code>&lt;img&gt;</code> yang Wajib:</h3>
+                <ul>
+                    <li><code>src</code> (Source): Menentukan path atau URL ke file gambar.</li>
+                    <li><code>alt</code> (Alternative Text): Deskripsi teks dari gambar. Ini **sangat penting** untuk:
+                        <ol>
+                            <li>**Aksesibilitas:** Screen reader akan membacakan teks ini untuk pengguna tunanetra.</li>
+                            <li>**Error:** Akan ditampilkan jika gambar gagal dimuat.</li>
+                            <li>**SEO:** Membantu mesin pencari memahami konten gambar.</li>
+                        </ol>
+                    </li>
+                </ul>
+                <h3>Atribut Opsional:</h3>
+                <ul>
+                    <li><code>width</code> dan <code>height</code>: Menentukan ukuran gambar. Sebaiknya diatur melalui CSS, tetapi menambahkannya di HTML membantu browser memesan tempat untuk gambar sebelum dimuat (mencegah layout shift).</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="list" class="content-section">
+            <h2>List (Daftar)</h2>
+            <p>HTML mendukung tiga jenis list.</p>
+
+            <h3>1. Unordered List (<code>&lt;ul&gt;</code>)</h3>
+            <p>Daftar yang tidak berurutan, biasanya ditampilkan sebagai bullet points.</p>
+            <div class="code-block">
+                <pre><code>&lt;ul&gt;
+    &lt;li&gt;Kopi&lt;/li&gt;
+    &lt;li&gt;Teh&lt;/li&gt;
+    &lt;li&gt;Susu&lt;/li&gt;
+&lt;/ul&gt;</code></pre>
+            </div>
+
+            <h3>2. Ordered List (<code>&lt;ol&gt;</code>)</h3>
+            <p>Daftar yang berurutan, biasanya ditampilkan sebagai angka (1, 2, 3).</p>
+            <div class="code-block">
+                <pre><code>&lt;ol&gt;
+    &lt;li&gt;Bangun tidur&lt;/li&gt;
+    &lt;li&gt;Mandi&lt;/li&gt;
+    &lt;li&gt;Sarapan&lt;/li&gt;
+&lt;/ol&gt;</code></pre>
+            </div>
+
+            <h3>3. Description List (<code>&lt;dl&gt;</code>)</h3>
+            <p>Daftar istilah (term) dan deskripsinya.</p>
+            <div class="code-block">
+                <pre><code>&lt;dl&gt;
+    &lt;dt&gt;HTML&lt;/dt&gt;
+    &lt;dd&gt;HyperText Markup Language&lt;/dd&gt;
+    &lt;dt&gt;CSS&lt;/dt&gt;
+    &lt;dd&gt;Cascading Style Sheets&lt;/dd&gt;
+&lt;/dl&gt;</code></pre>
+            </div>
+        </section>
+
+        <section id="tabel" class="content-section">
+            <h2>Tabel</h2>
+            <p>Tabel digunakan untuk menampilkan data tabular.</p>
+
+            <div class="code-block">
+                <pre><code>&lt;table&gt;
+    &lt;thead&gt;
+        &lt;tr&gt;
+            &lt;th&gt;Nama Depan&lt;/th&gt;
+            &lt;th&gt;Nama Belakang&lt;/th&gt;
+            &lt;th&gt;Email&lt;/th&gt;
+        &lt;/tr&gt;
+    &lt;/thead&gt;
+    &lt;tbody&gt;
+        &lt;tr&gt;
+            &lt;td&gt;John&lt;/td&gt;
+            &lt;td&gt;Doe&lt;/td&gt;
+            &lt;td&gt;john@example.com&lt;/td&gt;
+        &lt;/tr&gt;
+        &lt;tr&gt;
+            &lt;td&gt;Jane&lt;/td&gt;
+            &lt;td&gt;Doe&lt;/td&gt;
+            &lt;td&gt;jane@example.com&lt;/td&gt;
+        &lt;/tr&gt;
+    &lt;/tbody&gt;
+&lt;/table&gt;</code></pre>
+            </div>
+
+            <div class="info-box">
+                <h3>Elemen Tabel:</h3>
+                <ul>
+                    <li><code>&lt;table&gt;</code>: Pembungkus utama tabel.</li>
+                    <li><code>&lt;thead&gt;</code>: (Opsional) Mengelompokkan konten header tabel.</li>
+                    <li><code>&lt;tbody&gt;</code>: (Opsional) Mengelompokkan konten isi tabel.</li>
+                    <li><code>&lt;tfoot&gt;</code>: (Opsional) Mengelompokkan konten footer tabel.</li>
+                    <li><code>&lt;tr&gt;</code> (Table Row): Mendefinisikan baris.</li>
+                    <li><code>&lt;th&gt;</code> (Table Header): Sel header (teks tebal dan terpusat secara default).</li>
+                    <li><code>&lt;td&gt;</code> (Table Data): Sel data.</li>
+                    <li><code>colspan</code> / <code>rowspan</code>: Atribut untuk menggabungkan sel secara horizontal/vertikal.</li>
+                </ul>
+            </div>
+        </section>
+        
+        <section id="komentar" class="content-section">
+            <h2>Komentar HTML</h2>
+            <p>Komentar tidak ditampilkan di browser, tetapi dapat membantu mendokumentasikan kode HTML Anda.</p>
+            
+            <div class="code-block">
+                <pre><code>&lt;!-- Ini adalah komentar satu baris --&gt;
+
+&lt;p&gt;Ini adalah paragraf yang terlihat.&lt;/p&gt;
+
+&lt;!-- 
+    Ini adalah komentar multi-baris.
+    Semua yang ada di sini akan diabaikan oleh browser.
+    Sangat berguna untuk meninggalkan catatan.
+--&gt;
+
+&lt;!-- &lt;p&gt;Paragraf ini tidak akan muncul.&lt;/p&gt; --&gt;</code></pre>
+            </div>
+        </section>
+        
+        <section id="formulir" class="content-section">
+            <h2>Formulir (Forms)</h2>
+            <p>Formulir digunakan untuk mengumpulkan input dari pengguna. Elemen <code>&lt;form&gt;</code> adalah pembungkus untuk berbagai jenis input.</p>
+
+            <h3>Atribut <code>&lt;form&gt;</code></h3>
+            <ul>
+                <li><code>action</code>: URL ke mana data formulir akan dikirim saat di-submit.</li>
+                <li><code>method</code>: Metode HTTP yang digunakan untuk mengirim data (<code>GET</code> atau <code>POST</code>).
+                    <ul>
+                        <li><code>GET</code>: Menambahkan data formulir ke URL (terlihat, terbatas).</li>
+                        <li><code>POST</code>: Mengirim data formulir di dalam body request (tersembunyi, tidak terbatas).</li>
+                    </ul>
+                </li>
+            </ul>
+
+            <h3>Elemen Form Penting</h3>
+            <div class="code-block">
+                <pre><code>&lt;form action="/proses-data" method="POST"&gt;
+    
+    &lt;!-- Label: Penting untuk aksesibilitas --&gt;
+    &lt;label for="nama"&gt;Nama:&lt;/label&gt;
+    &lt;br&gt;
+    &lt;input type="text" id="nama" name="nama_pengguna"&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;label for="pesan"&gt;Pesan:&lt;/label&gt;
+    &lt;br&gt;
+    &lt;textarea id="pesan" name="pesan_pengguna" rows="5" cols="30"&gt;&lt;/textarea&gt;
+    &lt;br&gt;&lt;br&gt;
+
+    &lt;button type="submit"&gt;Kirim&lt;/button&gt;
+    &lt;button type="reset"&gt;Reset&lt;/button&gt;
+
+&lt;/form&gt;</code></pre>
+            </div>
+            
+            <div class="info-box">
+                <h3><code>&lt;label&gt;</code> dan Atribut <code>for</code></h3>
+                <p>Selalu gunakan elemen <code>&lt;label&gt;</code> untuk setiap input formulir.</p>
+                <p>Atribut <code>for</code> pada <code>&lt;label&gt;</code> harus cocok dengan <code>id</code> pada <code>&lt;input&gt;</code>. Ini memiliki dua keuntungan:</p>
+                <ol>
+                    <li>Meningkatkan aksesibilitas untuk screen reader.</li>
+                    <li>Pengguna dapat mengklik label untuk memfokuskan input.</li>
+                </ol>
+                <h3>Atribut <code>name</code></h3>
+                <p>Atribut <code>name</code> **wajib** ada pada input. Nilai inilah yang digunakan sebagai "kunci" (key) saat data dikirim ke server. Contoh: <code>nama_pengguna=JohnDoe</code>.</p>
+            </div>
+        </section>
+
+        <section id="input-types" class="content-section">
+            <h2>Jenis-Jenis Input (Input Types)</h2>
+            <p>HTML5 menyediakan banyak jenis input untuk berbagai tipe data.</p>
+            
+            <div class="code-block">
+                <pre><code>&lt;!-- Teks Biasa --&gt;
+&lt;input type="text" name="username"&gt;
+
+&lt;!-- Password (menyembunyikan input) --&gt;
+&lt;input type="password" name="pwd"&gt;
+
+&lt;!-- Email (validasi email di browser) --&gt;
+&lt;input type="email" name="email"&gt;
+
+&lt;!-- Angka (dengan tombol +/-) --&gt;
+&lt;input type="number" name="kuantitas" min="1" max="10"&gt;
+
+&lt;!-- Tanggal (menampilkan date picker) --&gt;
+&lt;input type="date" name="tgl_lahir"&gt;
+
+&lt;!-- Upload File --&gt;
+&lt;input type="file" name="dokumen"&gt;
+
+&lt;!-- Tombol Submit --&gt;
+&lt;input type="submit" value="Kirim Data"&gt;</code></pre>
+            </div>
+            
+            <h3>Checkbox</h3>
+            <p>Memungkinkan pengguna memilih nol atau lebih opsi. Gunakan <code>name</code> yang sama untuk grup checkbox.</p>
+            <div class="code-block">
+                <pre><code>&lt;input type="checkbox" id="sepeda" name="kendaraan1" value="Sepeda"&gt;
+&lt;label for="sepeda"&gt; Saya punya sepeda&lt;/label&gt;&lt;br&gt;
+&lt;input type="checkbox" id="mobil" name="kendaraan2" value="Mobil"&gt;
+&lt;label for="mobil"&gt; Saya punya mobil&lt;/label&gt;</code></pre>
+            </div>
+
+            <h3>Radio Button</h3>
+            <p>Memungkinkan pengguna memilih **satu** opsi dari grup. Gunakan <code>name</code> yang sama untuk semua opsi dalam grup.</p>
+            <div class="code-block">
+                <pre><code>&lt;input type="radio" id="pria" name="jenis_kelamin" value="Pria"&gt;
+&lt;label for="pria"&gt;Pria&lt;/label&gt;&lt;br&gt;
+&lt;input type="radio" id="wanita" name="jenis_kelamin" value="Wanita"&gt;
+&lt;label for="wanita"&gt;Wanita&lt;/label&gt;</code></pre>
+            </div>
+            
+            <h3>Dropdown (<code>&lt;select&gt;</code>)</h3>
+            <div class="code-block">
+                <pre><code>&lt;label for="kota"&gt;Pilih Kota:&lt;/label&gt;
+&lt;select id="kota" name="kota"&gt;
+    &lt;option value="jakarta"&gt;Jakarta&lt;/option&gt;
+    &lt;option value="bandung"&gt;Bandung&lt;/option&gt;
+    &lt;option value="surabaya" selected&gt;Surabaya&lt;/option&gt;
+&lt;/select&gt;</code></pre>
+            </div>
+        </section>
+
+        <section id="elemen-semantik" class="content-section">
+            <h2>Elemen Semantik</h2>
+            <p>Elemen semantik adalah elemen HTML yang memiliki **makna** yang jelas, baik untuk browser maupun untuk developer. Elemen ini mendeskripsikan jenis konten yang ada di dalamnya.</p>
+            
+            
+            <h3>Non-Semantik vs Semantik</h3>
+            <p>Sebelum HTML5, kita menggunakan <code>&lt;div&gt;</code> untuk semuanya:</p>
+            <div class="code-block">
+                <pre><code>&lt;!-- Non-Semantik --&gt;
+&lt;div id="header"&gt;...&lt;/div&gt;
+&lt;div id="nav"&gt;...&lt;/div&gt;
+&lt;div id="main"&gt;...&lt;/div&gt;
+&lt;div id="footer"&gt;...&lt;/div&gt;</code></pre>
+            </div>
+            
+            <p>Dengan HTML5, kita menggunakan tag yang lebih deskriptif:</p>
+            <div class="code-block">
+                <pre><code>&lt;!-- Semantik --&gt;
+&lt;header&gt;...&lt;/header&gt;
+&lt;nav&gt;...&lt;/nav&gt;
+&lt;main&gt;...&lt;/main&gt;
+&lt;footer&gt;...&lt;/footer&gt;</code></pre>
+            </div>
+
+            <div class="info-box">
+                <h3>Elemen Semantik Umum:</h3>
+                <ul>
+                    <li><code>&lt;header&gt;</code>: Untuk header halaman atau bagian (logo, nav, dll).</li>
+                    <li><code>&lt;nav&gt;</code>: Untuk link navigasi utama.</li>
+                    <li><code>&lt;main&gt;</code>: Untuk konten utama dan unik dari halaman.</li>
+                    <li><code>&lt;section&gt;</code>: Untuk mengelompokkan konten tematik.</li>
+                    <li><code>&lt;article&gt;</code>: Untuk konten mandiri (postingan blog, artikel berita).</li>
+                    <li><code>&lt;aside&gt;</code>: Untuk konten sampingan (sidebar, iklan).</li>
+                    <li><code>&lt;footer&gt;</code>: Untuk footer halaman atau bagian (copyright, info kontak).</li>
+                    <li><code>&lt;figure&gt;</code> dan <code>&lt;figcaption&gt;</code>: Untuk gambar/diagram dengan caption.</li>
+                </ul>
+                <p><strong>Mengapa Semantik Penting?</strong> SEO (Search Engine Optimization) dan Aksesibilitas (Screen Readers) sangat bergantung pada HTML semantik untuk memahami struktur halaman.</p>
+            </div>
+        </section>
+
+        <section id="media" class="content-section">
+            <h2>Audio dan Video</h2>
+            <p>HTML5 memudahkan penyisipan file media langsung ke halaman web.</p>
+            
+            <h3>Audio</h3>
+            <p>Gunakan elemen <code>&lt;audio&gt;</code>. Atribut <code>controls</code> akan menampilkan pemutar audio default browser.</p>
+            <div class="code-block">
+                <pre><code>&lt;audio controls&gt;
+    &lt;source src="musik.mp3" type="audio/mpeg"&gt;
+    &lt;source src="musik.ogg" type="audio/ogg"&gt;
+    Browser Anda tidak mendukung elemen audio.
+&lt;/audio&gt;</code></pre>
+            </div>
+            
+            <h3>Video</h3>
+            <p>Gunakan elemen <code>&lt;video&gt;</code>. Atribut <code>width</code> dan <code>height</code> disarankan.</p>
+            <div class="code-block">
+                <pre><code>&lt;video width="640" height="360" controls autoplay muted&gt;
+    &lt;source src="film.mp4" type="video/mp4"&gt;
+    &lt;source src="film.webm" type="video/webm"&gt;
+    Browser Anda tidak mendukung elemen video.
+&lt;/video&gt;</code></pre>
+            </div>
+            
+            <div class="info-box">
+                <h3>Atribut Media Umum:</h3>
+                <ul>
+                    <li><code>controls</code>: Menampilkan kontrol (play, pause, volume).</li>
+                    <li><code>autoplay</code>: Memutar media secara otomatis (sering diblokir browser, gunakan dengan <code>muted</code>).</li>
+                    <li><code>muted</code>: Mematikan suara media secara default.</li>
+                    <li><code>loop</code>: Mengulangi media setelah selesai.</li>
+                    <li><code>&lt;source&gt;</code>: Menyediakan format file alternatif. Browser akan memilih format pertama yang didukungnya.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="iframe" class="content-section">
+            <h2>Iframe</h2>
+            <p>Elemen <code>&lt;iframe&gt;</code> (Inline Frame) digunakan untuk menyematkan dokumen HTML lain di dalam halaman saat ini. Ini sering digunakan untuk menyematkan video YouTube atau Google Maps.</p>
+            
+            <h3>Menyematkan YouTube</h3>
+            <div class="code-block">
+                <pre><code>&lt;iframe 
+    width="560" 
+    height="315" 
+    src="https://www.youtube.com/embed/VIDEO_ID" 
+    title="Deskripsi video" 
+    frameborder="0" 
+    allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+    allowfullscreen&gt;
+&lt;/iframe&gt;</code></pre>
+            </div>
+            
+            <h3>Menyematkan Google Maps</h3>
+            <div class="code-block">
+                <pre><code>&lt;iframe 
+    src="https://www.google.com/maps/embed?pb=..." 
+    width="600" 
+    height="450" 
+    style="border:0;" 
+    allowfullscreen="" 
+    loading="lazy" 
+    referrerpolicy="no-referrer-when-downgrade"&gt;
+&lt;/iframe&gt;</code></pre>
+            </div>
+        </section>
+
+        <section id="head-element" class="content-section">
+            <h2>Elemen <code>&lt;head&gt;</code> Lanjutan</h2>
+            <p>Elemen <code>&lt;head&gt;</code> berisi "data tentang data" (metadata). Ini tidak terlihat di halaman, tetapi sangat penting.</p>
+            
+            <div class="code-block">
+                <pre><code>&lt;head&gt;
+    &lt;!-- Set karakter --&gt;
+    &lt;meta charset="UTF-8"&gt;
+    
+    &lt;!-- Untuk Responsive Design --&gt;
+    &lt;meta name="viewport" content="width=device-width, initial-scale=1.0"&gt;
+    
+    &lt;!-- Judul Halaman (Wajib) --&gt;
+    &lt;title&gt;Judul Halaman&lt;/title&gt;
+    
+    &lt;!-- Meta SEO --&gt;
+    &lt;meta name="description" content="Deskripsi singkat halaman (penting untuk SEO)"&gt;
+    &lt;meta name="keywords" content="kata, kunci, halaman, ini"&gt;
+    &lt;meta name="author" content="Nama Anda"&gt;
+    
+    &lt;!-- Menautkan CSS --&gt;
+    &lt;link rel="stylesheet" href="style.css"&gt;
+    
+    &lt;!-- Menautkan Favicon --&gt;
+    &lt;link rel="icon" href="favicon.ico" type="image/x-icon"&gt;
+    
+    &lt;!-- Menautkan JavaScript --&gt;
+    &lt;script src="script.js" defer&gt;&lt;/script&gt;
+    
+    &lt;!-- Open Graph (untuk media sosial) --&gt;
+    &lt;meta property="og:title" content="Judul Saat Dibagikan" /&gt;
+    &lt;meta property="og:description" content="Deskripsi saat dibagikan" /&gt;
+    &lt;meta property="og:image" content="url/gambar/preview.jpg" /&gt;
+&lt;/head&gt;</code></pre>
+            </div>
+        </section>
+
+        <section id="canvas-svg" class="content-section">
+            <h2>Canvas & SVG</h2>
+            <p>HTML menyediakan dua cara untuk menggambar grafis di web.</p>
+
+            <h3>Canvas</h3>
+            <p>Elemen <code>&lt;canvas&gt;</code> digunakan untuk menggambar grafis "on the fly" menggunakan JavaScript. Ini adalah **bitmap** (berbasis piksel), sehingga bisa menjadi buram jika diperbesar.</p>
+            <div class="code-block">
+                <pre><code>&lt;!-- HTML --&gt;
+&lt;canvas id="myCanvas" width="200" height="100" style="border:1px solid #000;"&gt;&lt;/canvas&gt;
+
+&lt;!-- JavaScript (Contoh) --&gt;
+&lt;script&gt;
+    const canvas = document.getElementById('myCanvas');
+    const ctx = canvas.getContext('2d');
+    ctx.fillStyle = 'red';
+    ctx.fillRect(10, 10, 150, 80);
+&lt;/script&gt;</code></pre>
+            </div>
+
+            <h3>SVG (Scalable Vector Graphics)</h3>
+            <p>SVG adalah bahasa berbasis XML untuk mendefinisikan grafis **vektor**. Grafis vektor tidak akan buram saat diperbesar. SVG didefinisikan langsung dalam HTML.</p>
+            <div class="code-block">
+                <pre><code>&lt;svg width="100" height="100"&gt;
+    &lt;circle 
+        cx="50" 
+        cy="50" 
+        r="40" 
+        stroke="green" 
+        stroke-width="4" 
+        fill="yellow" 
+    /&gt;
+    Maaf, browser Anda tidak mendukung SVG.
+&lt;/svg&gt;</code></pre>
+            </div>
+        </section>
+
+        <section id="api" class="content-section">
+            <h2>HTML API</h2>
+            <p>HTML5 memperkenalkan banyak API (Application Programming Interfaces) yang memungkinkan fungsionalitas canggih melalui JavaScript.</p>
+            
+            <h3>Geolocation API</h3>
+            <p>Untuk mendapatkan lokasi geografis pengguna (memerlukan izin).</p>
+            <div class="code-block">
+                <pre><code>&lt;!-- JavaScript --&gt;
+&lt;script&gt;
+    if (navigator.geolocation) {
+        navigator.geolocation.getCurrentPosition(showPosition);
+    } else {
+        alert("Geolocation tidak didukung oleh browser ini.");
+    }
+
+    function showPosition(position) {
+        alert("Latitude: " + position.coords.latitude + 
+        "\nLongitude: " + position.coords.longitude);
+    }
+&lt;/script&gt;</code></pre>
+            </div>
+            
+            <h3>Web Storage API</h3>
+            <p>Untuk menyimpan data di browser pengguna, menggantikan cookies untuk penyimpanan sederhana.</p>
+            <ul>
+                <li><code>localStorage</code>: Menyimpan data tanpa batas waktu kedaluwarsa.</li>
+                <li><code>sessionStorage</code>: Menyimpan data hanya untuk satu sesi (data terhapus saat tab ditutup).</li>
+            </ul>
+            <div class="code-block">
+                <pre><code>&lt;!-- JavaScript --&gt;
+&lt;script&gt;
+    // Menyimpan data
+    localStorage.setItem("username", "JohnDoe");
+
+    // Mengambil data
+    const user = localStorage.getItem("username");
+    console.log(user); // "JohnDoe"
+
+    // Menghapus data
+    localStorage.removeItem("username");
+&lt;/script&gt;</code></pre>
+            </div>
+        </section>
+
+        <section id="best-practices" class="content-section">
+            <h2>Best Practices HTML</h2>
+            <p>Praktik terbaik dalam menulis HTML yang bersih, mudah dipelihara, dan dapat diakses.</p>
+
+            <div class="info-box">
+                <h3>Checklist Best Practices</h3>
+                <ul>
+                    <li>✅ <strong>Gunakan HTML Semantik:</strong> Selalu pilih tag yang paling mendeskripsikan kontennya (<code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;article&gt;</code>, bukan hanya <code>&lt;div&gt;</code>).</li>
+                    <li>✅ <strong>Validasi Kode Anda:</strong> Gunakan validator (seperti W3C Validator) untuk memeriksa kesalahan.</li>
+                    <li>✅ <strong>Gunakan Atribut <code>alt</code>:</strong> Jangan pernah lupa atribut <code>alt</code> pada <code>&lt;img&gt;</code>.</li>
+                    <li>✅ <strong>Gunakan <code>&lt;label&gt;</code> untuk Form:</strong> Selalu tautkan <code>&lt;label&gt;</code> ke <code>&lt;input&gt;</code> dengan <code>for</code> dan <code>id</code>.</li>
+                    <li>✅ <strong>Struktur Judul yang Logis:</strong> Gunakan <code>&lt;h1&gt;</code>-<code>&lt;h6&gt;</code> secara hierarkis (jangan melompat dari <code>&lt;h1&gt;</code> ke <code>&lt;h3&gt;</code>).</li>
+                    <li>✅ <strong>Gunakan Komentar:</strong> Tinggalkan komentar untuk bagian kode yang kompleks.</li>
+                    <li>✅ <strong>Tautkan CSS & JS Secara Eksternal:</strong> Hindari inline <code>&lt;style&gt;</code> dan <code>&lt;script&gt;</code> sebisa mungkin.</li>
+                    <li>✅ <strong>Tutup Semua Tag:</strong> Pastikan semua elemen non-kosong memiliki tag penutup.</li>
+                    <li>✅ <strong>Gunakan Huruf Kecil:</strong> Tulis semua nama tag dan atribut dalam huruf kecil untuk konsistensi.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="example1" class="content-section">
+            <h2>Contoh 1: Struktur Halaman Blog</h2>
+            <p>Contoh ini menunjukkan penggunaan elemen semantik untuk halaman posting blog.</p>
+            
+            <h3>HTML</h3>
+            <div class="code-block">
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="id"&gt;
+&lt;head&gt;
+    &lt;title&gt;Judul Postingan Blog Saya&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;header&gt;
+        &lt;h1&gt;Blog Teknologi Saya&lt;/h1&gt;
+        &lt;nav&gt;
+            &lt;ul&gt;
+                &lt;li&gt;&lt;a href="/"&gt;Beranda&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="/tentang"&gt;Tentang&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/nav&gt;
+    &lt;/header&gt;
+
+    &lt;main&gt;
+        &lt;article&gt;
+            &lt;header&gt;
+                &lt;h2&gt;Judul Postingan Blog Saya&lt;/h2&gt;
+                &lt;p&gt;Ditulis oleh &lt;a href="#"&gt;Nama Saya&lt;/a&gt; pada 10 November 2025&lt;/p&gt;
+            &lt;/header&gt;
+            
+            &lt;p&gt;Ini adalah paragraf pengantar. Lorem ipsum dolor sit amet...&lt;/p&gt;
+            
+            &lt;figure&gt;
+                &lt;img src="gambar-artikel.jpg" alt="Deskripsi gambar"&gt;
+                &lt;figcaption&gt;Keterangan untuk gambar ini.&lt;/figcaption&gt;
+            &lt;/figure&gt;
+            
+            &lt;p&gt;Ini adalah paragraf isi. Lorem ipsum dolor sit amet...&lt;/p&gt;
+            
+            &lt;section&gt;
+                &lt;h3&gt;Komentar&lt;/h3&gt;
+                &lt;!-- Bagian komentar --&gt;
+            &lt;/section&gt;
+        &lt;/article&gt;
+    &lt;/main&gt;
+
+    &lt;aside&gt;
+        &lt;h3&gt;Artikel Terkait&lt;/h3&gt;
+        &lt;ul&gt;
+            &lt;li&gt;&lt;a href="#"&gt;Artikel Terkait 1&lt;/a&gt;&lt;/li&gt;
+            &lt;li&gt;&lt;a href="#"&gt;Artikel Terkait 2&lt;/a&gt;&lt;/li&gt;
+        &lt;/ul&gt;
+    &lt;/aside&gt;
+
+    &lt;footer&gt;
+        &lt;p&gt;&copy; 2025 Blog Teknologi Saya. All rights reserved.&lt;/p&gt;
+    &lt;/footer&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            </div>
+
+            <h3>Penjelasan Detail</h3>
+            <div class="info-box">
+                <h4>Konsep yang Digunakan:</h4>
+                <ul>
+                    <li><code>&lt;header&gt;</code>: Digunakan di dua tempat, untuk header situs utama dan header artikel.</li>
+                    <li><code>&lt;nav&gt;</code>: Membungkus navigasi utama.</li>
+                    <li><code>&lt;main&gt;</code>: Membungkus konten utama (artikel).</li>
+                    <li><code>&lt;article&gt;</code>: Membungkus postingan blog sebagai satu unit konten mandiri.</li>
+                    <li><code>&lt;figure&gt;</code> & <code>&lt;figcaption&gt;</code>: Mengelompokkan gambar dengan caption-nya.</li>
+                    <li><code>&lt;aside&gt;</code>: Digunakan untuk sidebar "Artikel Terkait" yang tidak terkait langsung dengan konten utama.</li>
+                    <li><code>&lt;footer&gt;</code>: Untuk informasi copyright di bagian bawah.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="example2" class="content-section">
+            <h2>Contoh 2: Formulir Registrasi Lengkap</h2>
+            <p>Contoh ini menunjukkan formulir registrasi yang kompleks dengan berbagai jenis input dan pengelompokan.</p>
+            
+            <h3>HTML</h3>
+            <div class="code-block">
+                <pre><code>&lt;form action="/daftar" method="POST"&gt;
+    &lt;fieldset&gt;
+        &lt;legend&gt;Informasi Akun&lt;/legend&gt;
+        
+        &lt;label for="username"&gt;Username:&lt;/label&gt;&lt;br&gt;
+        &lt;input type="text" id="username" name="username" required minlength="5"&gt;&lt;br&gt;&lt;br&gt;
+        
+        &lt;label for="email"&gt;Email:&lt;/label&gt;&lt;br&gt;
+        &lt;input type="email" id="email" name="email" required&gt;&lt;br&gt;&lt;br&gt;
+        
+        &lt;label for="password"&gt;Password:&lt;/label&gt;&lt;br&gt;
+        &lt;input type="password" id="password" name="password" required&gt;&lt;br&gt;
+    &lt;/fieldset&gt;
+    
+    &lt;fieldset&gt;
+        &lt;legend&gt;Informasi Pribadi&lt;/legend&gt;
+        
+        &lt;label for="nama_lengkap"&gt;Nama Lengkap:&lt;/label&gt;&lt;br&gt;
+        &lt;input type="text" id="nama_lengkap" name="nama_lengkap"&gt;&lt;br&gt;&lt;br&gt;
+        
+        &lt;label&gt;Jenis Kelamin:&lt;/label&gt;&lt;br&gt;
+        &lt;input type="radio" id="pria" name="gender" value="pria"&gt;
+        &lt;label for="pria"&gt;Pria&lt;/label&gt;
+        &lt;input type="radio" id="wanita" name="gender" value="wanita"&gt;
+        &lt;label for="wanita"&gt;Wanita&lt;/label&gt;&lt;br&gt;&lt;br&gt;
+        
+        &lt;label for="minat"&gt;Minat:&lt;/label&gt;&lt;br&gt;
+        &lt;select id="minat" name="minat"&gt;
+            &lt;option value=""&gt;--Pilih Minat--&lt;/option&gt;
+            &lt;option value="teknologi"&gt;Teknologi&lt;/option&gt;
+            &lt;option value="olahraga"&gt;Olahraga&lt;/option&gt;
+            &lt;option value="seni"&gt;Seni&lt;/option&gt;
+        &lt;/select&gt;&lt;br&gt;
+    &lt;/fieldset&gt;
+    
+    &lt;fieldset&gt;
+        &lt;legend&gt;Persetujuan&lt;/legend&gt;
+        
+        &lt;input type="checkbox" id="terms" name="terms" required&gt;
+        &lt;label for="terms"&gt;Saya setuju dengan Syarat & Ketentuan.&lt;/label&gt;&lt;br&gt;&lt;br&gt;
+        
+        &lt;input type="checkbox" id="newsletter" name="newsletter" value="true" checked&gt;
+        &lt;label for="newsletter"&gt;Saya ingin berlangganan newsletter.&lt;/label&gt;&lt;br&gt;
+    &lt;/fieldset&gt;
+    
+    &lt;br&gt;
+    &lt;button type="submit"&gt;Daftar Sekarang&lt;/button&gt;
+&lt;/form&gt;</code></pre>
+            </div>
+
+            <h3>Penjelasan Detail</h3>
+            <div class="info-box">
+                <h4>Konsep yang Digunakan:</h4>
+                <ul>
+                    <li><code>&lt;fieldset&gt;</code>: Mengelompokkan input yang terkait secara logis.</li>
+                    <li><code>&lt;legend&gt;</code>: Memberikan judul untuk <code>&lt;fieldset&gt;</code>.</li>
+                    <li>Atribut Validasi:
+                        <ul>
+                            <li><code>required</code>: Input wajib diisi.</li>
+                            <li><code>minlength="5"</code>: Minimal 5 karakter.</li>
+                            <li><code>type="email"</code>: Validasi format email.</li>
+                        </ul>
+                    </li>
+                    <li>Input Types: Menggunakan <code>text</code>, <code>email</code>, <code>password</code>, <code>radio</code>, <code>checkbox</code>, dan <code>&lt;select&gt;</code>.</li>
+                    <li>Atribut <code>name</code>: Setiap input memiliki <code>name</code> unik untuk pengiriman data.</li>
+                    <li>Atribut <code>checked</code>: Membuat checkbox "newsletter" tercentang secara default.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section id="example3" class="content-section">
+            <h2>Contoh 3: Struktur Halaman Portfolio</h2>
+            <p>Contoh ini menunjukkan struktur halaman portfolio "one-page" yang menggunakan anchor link untuk navigasi.</p>
+            
+            <h3>HTML</h3>
+            <div class="code-block">
+                <pre><code>&lt;!DOCTYPE html&gt;
+&lt;html lang="id"&gt;
+&lt;head&gt;
+    &lt;title&gt;Portfolio Saya&lt;/title&gt;
+&lt;/head&gt;
+&lt;body&gt;
+
+    &lt;header&gt;
+        &lt;h1&gt;Portfolio John Doe&lt;/h1&gt;
+        &lt;nav&gt;
+            &lt;ul&gt;
+                &lt;li&gt;&lt;a href="#beranda"&gt;Beranda&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#tentang"&gt;Tentang&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#portfolio"&gt;Portfolio&lt;/a&gt;&lt;/li&gt;
+                &lt;li&gt;&lt;a href="#kontak"&gt;Kontak&lt;/a&gt;&lt;/li&gt;
+            &lt;/ul&gt;
+        &lt;/nav&gt;
+    &lt;/header&gt;
+
+    &lt;main&gt;
+        &lt;section id="beranda"&gt;
+            &lt;h2&gt;Selamat Datang di Portfolio Saya&lt;/h2&gt;
+            &lt;p&gt;Saya seorang Web Developer.&lt;/p&gt;
+        &lt;/section&gt;
+
+        &lt;section id="tentang"&gt;
+            &lt;h2&gt;Tentang Saya&lt;/h2&gt;
+            &lt;p&gt;Deskripsi tentang diri saya...&lt;/p&gt;
+        &lt;/section&gt;
+
+        &lt;section id="portfolio"&gt;
+            &lt;h2&gt;Karya Saya&lt;/h2&gt;
+            &lt;article class="project"&gt;
+                &lt;h3&gt;Proyek 1&lt;/h3&gt;
+                &lt;p&gt;Deskripsi proyek 1.&lt;/p&gt;
+            &lt;/article&gt;
+            &lt;article class="project"&gt;
+                &lt;h3&gt;Proyek 2&lt;/h3&gt;
+                &lt;p&gt;Deskripsi proyek 2.&lt;/p&gt;
+            &lt;/article&gt;
+        &lt;/section&gt;
+
+        &lt;section id="kontak"&gt;
+            &lt;h2&gt;Hubungi Saya&lt;/h2&gt;
+            &lt;form action="/kirim-pesan" method="POST"&gt;
+                &lt;!-- Formulir kontak --&gt;
+            &lt;/form&gt;
+        &lt;/section&gt;
+    &lt;/main&gt;
+
+    &lt;footer&gt;
+        &lt;p&gt;&copy; 2025 John Doe.&lt;/p&gt;
+    &lt;/footer&gt;
+
+&lt;/body&gt;
+&lt;/html&gt;</code></pre>
+            </div>
+
+            <h3>Penjelasan Detail</h3>
+            <div class="info-box">
+                <h4>Konsep yang Digunakan:</h4>
+                <ul>
+                    <li><strong>One-Page Layout:</strong> Semua konten ada di satu halaman.</li>
+                    <li><strong>Anchor Links:</strong> Navigasi (<code>&lt;nav&gt;</code>) menggunakan link <code>href="#id_section"</code> untuk melompat ke bagian yang sesuai.</li>
+                    <li><strong>Elemen Semantik:</strong> Menggunakan <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;section&gt;</code>, <code>&lt;article&gt;</code>, dan <code>&lt;footer&gt;</code> untuk struktur yang jelas.</li>
+                    <li><strong>Struktur <code>&lt;section&gt;</code>:</strong> Setiap bagian utama halaman dibungkus dalam <code>&lt;section&gt;</code> dengan <code>id</code> yang unik.</li>
+                </ul>
+            </div>
+        </section>
+
+        <section class="content-section" style="text-align: center; padding: 3rem 0;">
+            <h2>Selamat Belajar HTML! 🎉</h2>
+            <p>Anda telah mempelajari HTML dari dasar hingga lanjutan. HTML adalah pondasi, langkah selanjutnya adalah mempelajari CSS untuk membuatnya terlihat indah!</p>
+            <div class="info-box" style="margin-top: 2rem;">
+                <h3>Tips Belajar Selanjutnya:</h3>
+                <ul style="text-align: left;">
+                    <li>Praktikkan setiap elemen dengan membuat project sendiri</li>
+                    <li>Sekarang, pelajari **CSS** (mungkin dari panduan sebelumnya!) untuk menata halaman HTML Anda</li>
+                    <li>Pelajari **JavaScript** untuk membuat halaman Anda interaktif</li>
+                    <li>Buat portfolio website untuk showcase skill Anda</li>
+                </ul>
+            </div>
+        </section>
+    </main>
+
+    <script src="../js/script.js"></script>
+</body>
+
+</html>

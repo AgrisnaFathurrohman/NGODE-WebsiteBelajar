@@ -1,0 +1,298 @@
+:root {
+    --primary-color: #0077ff; 
+    --primary-dark: #0056b3;
+    --success-color: #28a745;
+    --danger-color: #dc3545;
+    --info-color: #17a2b8;
+    --warning-color: #ffc107;
+    
+    --bg-color: #f8f9fa;
+    --bg-light-gradient: linear-gradient(170deg, #f5f7fa 0%, #ffffff 100%);
+    
+    --text-color: #212529;
+    --text-light: #6c757d;
+    --border-color: #dee2e6;
+    
+    --header-height: 70px;
+    
+    --spacing-xs: 0.5rem;
+    --spacing-sm: 1rem;
+    --spacing-md: 1.5rem;
+    --spacing-lg: 2rem;
+    --spacing-xl: 3rem;
+    
+    --border-radius: 12px;
+    --box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+    --box-shadow-hover: 0 8px 24px rgba(0, 0, 0, 0.1);
+    --transition: 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* Reset & Base Styles */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+@keyframes morph {
+    0% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; transform: rotate(0deg); }
+    50% { border-radius: 30% 60% 70% 40% / 50% 60% 30% 60%; transform: rotate(180deg); }
+    100% { border-radius: 60% 40% 30% 70% / 60% 30% 70% 40%; transform: rotate(360deg); }
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+    line-height: 1.6;
+    color: var(--text-color);
+    background: var(--bg-light-gradient);
+    position: relative;
+    overflow-x: hidden;
+}
+
+body::before {
+    content: '';
+    position: fixed;
+    top: -10vh;
+    left: -15vw;
+    width: 60vw;
+    height: 60vw;
+    max-width: 500px;
+    max-height: 500px;
+    background: linear-gradient(135deg, var(--primary-color), var(--info-color));
+    opacity: 0.15;
+    filter: blur(100px);
+    z-index: -1;
+    animation: morph 20s infinite linear;
+    will-change: transform, border-radius;
+}
+
+body::after {
+    content: '';
+    position: fixed;
+    bottom: -20vh;
+    right: -20vw;
+    width: 70vw;
+    height: 70vw;
+    max-width: 600px;
+    max-height: 600px;
+    background: linear-gradient(135deg, var(--success-color), var(--warning-color));
+    opacity: 0.15;
+    filter: blur(100px);
+    z-index: -1;
+    animation: morph 25s infinite linear reverse;
+    will-change: transform, border-radius;
+}
+
+/* Header */
+.header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: var(--header-height);
+    background-color: #ffffff;
+    backdrop-filter: none;
+    box-shadow: var(--box-shadow);
+    border-bottom: 1px solid var(--border-color);
+    z-index: 1000;
+}
+
+.header-content {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    height: 100%;
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: 0 var(--spacing-lg);
+}
+
+/* Style untuk logo gambar */
+.logo-img-container {
+    display: flex; 
+    align-items: center;
+    height: 100%;
+    text-decoration: none;
+}
+
+.logo-img {
+    height: 40px; 
+    width: auto; 
+    max-width: 150px; 
+    object-fit: contain;
+}
+
+.header-nav {
+    display: block;
+}
+
+.header-nav ul {
+    display: flex;
+    gap: var(--spacing-sm);
+    list-style: none;
+}
+
+.header-nav a {
+    text-decoration: none;
+    color: var(--text-light);
+    font-weight: 500;
+    padding: var(--spacing-xs) var(--spacing-sm);
+    border-radius: 8px;
+    transition: all var(--transition);
+}
+
+.header-nav a:hover {
+    color: var(--text-color);
+    background-color: var(--bg-color);
+}
+
+.header-nav a.active {
+    color: var(--primary-color);
+    background-color: rgba(0, 123, 255, 0.1);
+}
+
+/* Main Content */
+.main-content {
+    max-width: 1280px;
+    margin: 0 auto;
+    padding: var(--spacing-xl);
+    margin-top: calc(var(--header-height) + var(--spacing-lg));
+}
+
+/* Hero Section */
+.hero-section {
+    text-align: center;
+    padding: var(--spacing-lg) 0;
+    margin-bottom: var(--spacing-xl);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.hero-section h2 {
+    font-size: 3rem;
+    font-weight: 700;
+    margin-bottom: var(--spacing-sm);
+    
+    /* Gradient Teks untuk Judul */
+    background: linear-gradient(90deg, var(--primary-dark), var(--primary-color));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero-section p {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    max-width: 600px;
+    margin: 0 auto;
+}
+
+/* Grid Menu Materi */
+.materi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+    gap: var(--spacing-lg);
+}
+
+.materi-card {
+    display: block;
+    text-decoration: none;
+    color: var(--text-color);
+    background-color: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(5px);
+    padding: var(--spacing-md);
+    border-radius: var(--border-radius);
+    box-shadow: var(--box-shadow);
+    transition: all var(--transition);
+    border: 1px solid var(--border-color);
+    perspective: 1000px;
+}
+
+.materi-card:hover {
+    transform: translateY(-8px) rotateX(3deg);
+    box-shadow: var(--box-shadow-hover);
+    border-color: var(--primary-color); 
+}
+
+.materi-icon {
+    width: 60px;
+    height: 60px;
+    margin-bottom: var(--spacing-md);
+    transition: transform var(--transition);
+}
+
+.materi-card:hover .materi-icon {
+    transform: scale(1.1) rotate(-5deg);
+}
+
+.materi-card h3 {
+    color: var(--text-color);
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-top: 0;
+    margin-bottom: var(--spacing-xs);
+    transition: color var(--transition);
+}
+
+.materi-card:hover h3 {
+    color: var(--primary-color);
+}
+
+.materi-card p {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    line-height: 1.6;
+    margin-bottom: 0;
+}
+
+/* Footer */
+.footer {
+    text-align: center;
+    padding: var(--spacing-lg) var(--spacing-md);
+    margin-top: var(--spacing-xl);
+    border-top: 1px solid var(--border-color);
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .header-nav {
+        display: none; 
+    }
+    
+    .menu-toggle {
+        display: block;
+    }
+    
+    body:has(.materi-grid) .menu-toggle {
+        display: none;
+    }
+    
+    body:has(.materi-grid) .header-content {
+        justify-content: flex-start;
+    }
+
+    .main-content {
+        padding: var(--spacing-lg);
+        margin-top: var(--header-height);
+    }
+
+    .hero-section h2 {
+        font-size: 2rem;
+    }
+    
+    .materi-grid {
+        grid-template-columns: 1fr;
+    }
+    body::before,
+    body::after {
+        display: none;
+    }
+}
+
+/* Smooth Scrolling */
+html {
+    scroll-behavior: smooth;
+}

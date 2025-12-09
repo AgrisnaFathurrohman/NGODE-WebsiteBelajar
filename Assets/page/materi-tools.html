@@ -1,0 +1,676 @@
+<!DOCTYPE html>
+<html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link
+      rel="icon"
+      href="https://public-frontend-cos.metadl.com/mgx/img/favicon.png"
+      type="image/png"
+    />
+
+    <title>Belajar Tools - Panduan Lengkap Developer</title>
+
+    <link rel="stylesheet" href="../css/materi.css" />
+  </head>
+
+  <body>
+    <header class="header">
+        <div class="header-content">
+            <div class="logo-group">
+                <img src="../images/tools.png" alt="logo tools" class="logo-icon">
+                <h1 class="logo">Belajar Tools</h1>
+            </div>
+            <button class="menu-toggle" id="menuToggle">☰</button>
+        </div>
+    </header>
+
+    <nav class="sidebar" id="sidebar">
+      <ul class="nav-list">
+            <li class="nav-section">Menu Utama</li>
+            <li><a href="./materi-html.html" class="nav-link">HTML</a></li>
+            <li><a href="./materi-css.html" class="nav-link">CSS</a></li>
+            <li><a href="./materi-javascript.html" class="nav-link">JavaScript</a></li>
+            <li><a href="./materi-framework.html" class="nav-link">Framework</a></li>
+            <li><a href="./materi-tools.html" class="nav-link open">Tools</a></li>
+            <li><a href="./materi-deployment.html" class="nav-link">Deployment</a></li>
+            <li class="nav-section">Materi</li>
+        <li><a href="#intro" class="nav-link active">Pengenalan</a></li>
+        <li class="nav-section">Alat Esensial</li>
+        <li>
+          <a href="#code-editor" class="nav-link">Code Editor (VS Code)</a>
+        </li>
+        <li><a href="#terminal" class="nav-link">Terminal (CLI)</a></li>
+        <li><a href="#devtools" class="nav-link">Browser DevTools</a></li>
+
+        <li class="nav-section">Manajemen Kode (Git)</li>
+        <li><a href="#git" class="nav-link">Apa itu Git?</a></li>
+        <li><a href="#git-konsep" class="nav-link">Konsep Kunci Git</a></li>
+        <li>
+          <a href="#git-workflow" class="nav-link">Workflow Harian Git</a>
+        </li>
+        <li>
+          <a href="#git-branching" class="nav-link">Branching & Merging</a>
+        </li>
+        <li><a href="#github" class="nav-link">GitHub</a></li>
+        <li>
+          <a href="#github-workflow" class="nav-link"
+            >Workflow Kolaborasi (PR)</a
+          >
+        </li>
+
+        <li class="nav-section">Ekosistem JavaScript</li>
+        <li><a href="#npm" class="nav-link">Package Manager (NPM)</a></li>
+        <li>
+          <a href="#npm-packagejson" class="nav-link">package.json vs lock</a>
+        </li>
+        <li><a href="#npm-workflow" class="nav-link">Workflow NPM</a></li>
+        <li><a href="#npm-npx" class="nav-link">Perintah NPX</a></li>
+        <li><a href="#build-tools" class="nav-link">Build Tools (Vite)</a></li>
+
+        <li class="nav-section">Kualitas & Testing</li>
+        <li>
+          <a href="#linter-formatter" class="nav-link">Linter & Formatter</a>
+        </li>
+        <li><a href="#api-tools" class="nav-link">API Tools (Postman)</a></li>
+      </ul>
+    </nav>
+
+    <main class="main-content">
+      <section id="intro" class="content-section">
+        <h2>Selamat Datang di Panduan Tools Developer</h2>
+        <p>
+          Menulis kode (HTML, CSS, JS) hanyalah sebagian dari pekerjaan seorang
+          developer. Untuk bekerja secara efisien, berkolaborasi, dan membangun
+          aplikasi yang kompleks, Anda memerlukan serangkaian alat bantu
+          (tools).
+        </p>
+        <p>
+          Materi ini akan memperkenalkan Anda pada alat-alat paling penting yang
+          digunakan oleh developer profesional setiap hari.
+        </p>
+        <div class="info-box">
+          <h3>Kenapa Belajar Tools?</h3>
+          <ul>
+            <li>
+              <strong>Efisiensi:</strong> Menulis dan memformat kode jauh lebih
+              cepat.
+            </li>
+            <li>
+              <strong>Kolaborasi:</strong> Memungkinkan Anda bekerja dalam tim
+              menggunakan Git & GitHub.
+            </li>
+            <li>
+              <strong>Manajemen Proyek:</strong> Mengelola ratusan "paket" atau
+              library eksternal dengan NPM.
+            </li>
+            <li>
+              <strong>Kualitas Kode:</strong> Menemukan error dan menjaga
+              konsistensi kode secara otomatis.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="code-editor" class="content-section">
+        <h2>Code Editor (VS Code)</h2>
+        <p>
+          Code Editor adalah "ruang kerja" utama Anda. Alat paling populer saat
+          ini adalah **Visual Studio Code (VS Code)**. Ini gratis, cepat, dan
+          memiliki ribuan ekstensi.
+        </p>
+
+        <h3>Cara Penggunaan</h3>
+        <ul>
+          <li>
+            <strong>Unduh & Instal:</strong> Dapatkan dari
+            <a href="https://code.visualstudio.com/" target="_blank"
+              >situs resminya</a
+            >.
+          </li>
+          <li>
+            <strong>Buka Folder:</strong> Jangan buka file satu per satu. Buka
+            seluruh folder proyek Anda (`File > Open Folder...`).
+          </li>
+          <li>
+            <strong>Terminal Terintegrasi:</strong> Buka terminal langsung di
+            dalam VS Code (`Terminal > New Terminal` atau `Ctrl + \``). Ini
+            sangat penting untuk menjalankan Git dan NPM.
+          </li>
+          <li>
+            <strong>Command Palette:</strong> Tekan `Ctrl+Shift+P`
+            (Windows/Linux) atau `Cmd+Shift+P` (Mac) untuk membuka kotak
+            pencarian yang bisa melakukan *apapun*, seperti "Install extensions"
+            atau "Format Document".
+          </li>
+        </ul>
+
+        <div class="info-box">
+          <h4>Ekstensi VS Code Wajib Install</h4>
+          <p>
+            Ekstensi adalah "add-on" yang memberi VS Code kekuatan super. Buka
+            tab Ekstensi (ikon kotak) dan cari:
+          </p>
+          <ul>
+            <li>
+              <strong>Live Server:</strong> Menjalankan server lokal yang
+              me-refresh browser secara otomatis saat Anda menyimpan file
+              HTML/CSS. Sangat wajib untuk development frontend statis.
+            </li>
+            <li>
+              <strong>Prettier - Code formatter:</strong> Merapikan kode Anda
+              secara otomatis saat disimpan.
+            </li>
+            <li>
+              <strong>ESLint:</strong> Menemukan kesalahan dan inkonsistensi
+              gaya dalam JavaScript Anda.
+            </li>
+            <li>
+              <strong>Auto Rename Tag:</strong> Mengubah tag penutup HTML secara
+              otomatis saat Anda mengubah tag pembuka.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="terminal" class="content-section">
+        <h2>Terminal (Command Line Interface)</h2>
+        <p>
+          Terminal (atau CLI) adalah antarmuka berbasis teks untuk berinteraksi
+          dengan komputer Anda. Awalnya mungkin menakutkan, tetapi ini adalah
+          alat **tercepat** dan **terkuat** yang dimiliki developer.
+        </p>
+        <p>
+          Anda akan menggunakannya untuk menjalankan Git, menginstal paket NPM,
+          menjalankan server development, dan mendeploy aplikasi Anda.
+        </p>
+
+        <div class="info-box">
+          <h4>Terminal vs Shell</h4>
+          <p>
+            <strong>Terminal</strong> adalah aplikasi jendelanya (tempat Anda
+            mengetik).<br />
+            <strong>Shell</strong> adalah program yang menjalankan perintah Anda
+            (Contoh: **Bash**, **Zsh** di Mac/Linux, atau **PowerShell** di
+            Windows). Saat Anda menginstal Git di Windows, Anda juga mendapatkan
+            **Git Bash**, yang merupakan shell yang sangat populer.
+          </p>
+        </div>
+
+        <h3>Perintah Dasar yang Wajib Diketahui</h3>
+        <div class="code-block">
+          <pre><code># pwd (Print Working Directory) - Menampilkan Anda ada di folder mana
+pwd
+
+# ls (List) - Melihat isi folder saat ini
+ls
+
+# cd (Change Directory) - Pindah ke folder lain
+cd Projects/website-saya
+
+# cd .. - Kembali satu folder
+cd ..
+
+# mkdir (Make Directory) - Membuat folder baru
+mkdir proyek-baru
+
+# touch - Membuat file baru
+touch index.html
+
+# cp (Copy) - Menyalin file
+cp index.html index_backup.html
+
+# mv (Move) - Memindahkan atau Mengganti nama file
+mv index_backup.html halaman-backup.html
+
+# rm (Remove) - Menghapus file
+rm halaman-backup.html
+
+# rm -r (Remove Recursive) - Menghapus folder dan isinya
+rm -r proyek-baru
+
+# clear - Membersihkan layar terminal
+clear</code></pre>
+        </div>
+      </section>
+
+      <section id="devtools" class="content-section">
+        <h2>Browser DevTools</h2>
+        <p>
+          Setiap browser modern memiliki "Developer Tools" (DevTools) bawaan.
+          Ini adalah alat bantu *debugging* utama Anda untuk *frontend*. Tekan
+          **F12** (atau Klik Kanan > Inspect) untuk membukanya.
+        </p>
+
+        <h3>Cara Penggunaan (Tab Paling Penting)</h3>
+        <ul>
+          <li>
+            <strong>Elements:</strong> Melihat HTML dan CSS yang sedang berjalan
+            di halaman. <br /><strong>Cara Pakai:</strong> Klik kanan pada
+            elemen di halaman dan pilih "Inspect". Di panel "Styles", Anda bisa
+            mencentang/menghapus centang atau mengubah nilai CSS (misal: `color:
+            red`) dan melihat perubahannya *live* di browser.
+          </li>
+          <li>
+            <strong>Console:</strong> Tempat pesan `console.log()` Anda muncul.
+            Semua error JavaScript akan ditampilkan di sini. <br /><strong
+              >Cara Pakai:</strong
+            >
+            Tulis `console.log('Nilai variabel:', namaVariabel)` di kode JS Anda
+            untuk melihat nilainya di sini saat kode berjalan.
+          </li>
+          <li>
+            <strong>Network:</strong> Mengawasi semua file (gambar, CSS) dan
+            permintaan API. <br /><strong>Cara Pakai:</strong> Buka tab ini dan
+            refresh halaman. Anda bisa melihat berapa lama gambar dimuat. Saat
+            Anda klik tombol yang mengambil data API, Anda bisa melihat status
+            (misal: 404 Not Found) dan data apa yang dikirim/diterima.
+          </li>
+          <li>
+            <strong>Application:</strong> Melihat penyimpanan lokal browser.
+            <br /><strong>Cara Pakai:</strong> Pergi ke `Local Storage` atau
+            `Cookies` untuk melihat data apa yang disimpan website Anda di
+            browser Anda.
+          </li>
+        </ul>
+      </section>
+
+      <section id="git" class="content-section">
+        <h2>Version Control (Git)</h2>
+        <p>
+          **Git** adalah *sistem pelacak versi* (Version Control System)
+          terdistribusi. Anggap saja ini sebagai fitur "Save" super canggih
+          untuk proyek Anda. Git melacak *setiap perubahan* yang Anda buat pada
+          kode Anda.
+        </p>
+        <p>
+          Ini memungkinkan Anda untuk kembali ke versi sebelumnya jika terjadi
+          kesalahan, melihat siapa yang mengubah apa, dan bekerja dalam tim
+          tanpa saling menimpa pekerjaan.
+        </p>
+      </section>
+
+      <section id="git-konsep" class="content-section">
+        <h2>Konsep Kunci Git</h2>
+        <ul>
+          <li>
+            <strong>Repository (Repo):</strong> Folder proyek Anda yang "dijaga"
+            oleh Git (folder `.git` tersembunyi).
+          </li>
+          <li>
+            <strong>Staging Area:</strong> Tempat Anda mengumpulkan file-file
+            yang siap untuk di-*commit*. Ini seperti "keranjang belanja" sebelum
+            ke kasir.
+          </li>
+          <li>
+            <strong>Commit:</strong> Sebuah "rekaman" atau "snapshot" permanen
+            dari perubahan yang ada di Staging Area.
+          </li>
+          <li>
+            <strong>Branch:</strong> Versi independen dari repositori. Anda
+            membuat *branch* baru (misal: `fitur-login`) untuk mengerjakan fitur
+            baru.
+          </li>
+          <li>
+            <strong>Main (atau Master):</strong> Nama *default* untuk branch
+            utama Anda. Ini adalah sumber kebenaran (source of truth) dari
+            proyek Anda.
+          </li>
+          <li>
+            <strong>HEAD:</strong> Penanda yang menunjuk ke *commit* terakhir di
+            *branch* Anda saat ini.
+          </li>
+          <li>
+            <strong>Remote:</strong> Koneksi ke repositori lain (seperti di
+            GitHub).
+          </li>
+          <li>
+            <strong>Origin:</strong> Nama *default* untuk *remote* utama Anda
+            (biasanya GitHub).
+          </li>
+        </ul>
+      </section>
+
+      <section id="git-workflow" class="content-section">
+        <h2>Workflow Harian Git</h2>
+        <p>
+          Ini adalah siklus perintah yang akan Anda gunakan 90% setiap saat:
+        </p>
+        <div class="code-block">
+          <pre><code># 1. Pastikan Anda memiliki kode terbaru dari server
+# (Ambil perubahan dari rekan tim Anda)
+git pull origin main
+
+# 2. (Anda mulai bekerja dan mengubah file...)
+
+# 3. Periksa file apa saja yang Anda ubah
+git status
+
+# 4. Tambahkan file yang ingin Anda simpan ke Staging Area
+git add .
+
+# 5. Simpan perubahan Anda ke 'commit'
+git commit -m "Menambahkan fitur login dan memperbaiki bug di header"
+
+# 6. Kirim 'commit' Anda ke server (GitHub)
+git push origin main</code></pre>
+        </div>
+      </section>
+
+      <section id="git-branching" class="content-section">
+        <h2>Branching & Merging</h2>
+        <p>
+          Bekerja langsung di branch `main` sangat berisiko. *Best practice*
+          adalah membuat *branch* baru untuk setiap fitur atau perbaikan.
+        </p>
+        <h3>Cara Penggunaan</h3>
+        <div class="code-block">
+          <pre><code># 1. Buat branch baru dan langsung pindah ke sana
+git checkout -b fitur-navbar
+
+# 2. (Anda bekerja, lalu 'add' dan 'commit' di branch ini)
+git add .
+git commit -m "Membuat navbar baru yang responsif"
+
+# 3. Pindah kembali ke branch utama
+git checkout main
+
+# 4. Gabungkan (merge) pekerjaan Anda dari 'fitur-navbar' ke 'main'
+git merge fitur-navbar
+
+# 5. (Opsional) Hapus branch fitur setelah selesai digabung
+git branch -d fitur-navbar</code></pre>
+        </div>
+      </section>
+
+      <section id="github" class="content-section">
+        <h2>GitHub</h2>
+        <p>
+          Jika **Git** adalah software-nya, **GitHub** (dan saingannya seperti
+          GitLab/Bitbucket) adalah *layanan hosting* online untuk proyek Git
+          Anda. Ini adalah tempat Anda menyimpan kode Anda di cloud.
+        </p>
+        <h3>Kenapa Pakai GitHub?</h3>
+        <ul>
+          <li>
+            <strong>Backup:</strong> Kode Anda aman di cloud jika laptop Anda
+            rusak.
+          </li>
+          <li>
+            <strong>Kolaborasi:</strong> Tempat tim Anda melakukan `push` dan
+            `pull` kode.
+          </li>
+          <li>
+            <strong>Portfolio:</strong> GitHub adalah "resume" modern untuk
+            developer. Perusahaan akan melihat proyek Anda di sini.
+          </li>
+        </ul>
+      </section>
+
+      <section id="github-workflow" class="content-section">
+        <h2>Workflow Kolaborasi (Fork & Pull Request)</h2>
+        <p>
+          Saat bekerja di tim atau proyek *open source*, Anda biasanya tidak
+          langsung `merge` di komputer Anda. Anda menggunakan **Pull Request
+          (PR)**.
+        </p>
+        <ol>
+          <li>
+            <strong>Fork:</strong> (Hanya untuk open source) Membuat salinan
+            pribadi dari repositori utama ke akun Anda.
+          </li>
+          <li>
+            <strong>Clone:</strong> Mengunduh repo ke komputer lokal (`git clone
+            [url]`).
+          </li>
+          <li>
+            <strong>Create Branch:</strong> Membuat branch baru (`git checkout
+            -b perbaikan-bug-typo`).
+          </li>
+          <li>
+            <strong>Commit & Push:</strong> Lakukan `add`, `commit`, dan `push`
+            perubahan Anda ke *branch* Anda di GitHub (`git push origin
+            perbaikan-bug-typo`).
+          </li>
+          <li>
+            <strong>Pull Request (PR):</strong> Buka GitHub. Anda akan melihat
+            tombol untuk membuat "Pull Request". Ini adalah permintaan resmi
+            agar kode Anda di-review oleh rekan tim.
+          </li>
+          <li>
+            <strong>Code Review:</strong> Tim Anda akan memberi komentar pada
+            kode Anda.
+          </li>
+          <li>
+            <strong>Merge:</strong> Setelah disetujui, seorang maintainer akan
+            menekan tombol "Merge" di website GitHub untuk menggabungkan kode
+            Anda ke branch `main`.
+          </li>
+        </ol>
+      </section>
+
+      <section id="npm" class="content-section">
+        <h2>Package Manager (NPM)</h2>
+        <p>
+          **NPM** (Node Package Manager) adalah manajer paket untuk ekosistem
+          JavaScript. Saat Anda butuh fungsionalitas (misal: *carousel* gambar
+          atau *library* animasi), Anda tidak perlu membuatnya dari nol.
+        </p>
+        <p>
+          Anda cukup meng-instal "paket" buatan orang lain menggunakan NPM. NPM
+          terinstal secara otomatis saat Anda menginstal **Node.js**.
+        </p>
+      </section>
+
+      <section id="npm-packagejson" class="content-section">
+        <h2>`package.json` vs `package-lock.json`</h2>
+        <p>Dua file ini sangat penting dalam proyek NPM.</p>
+        <ul>
+          <li>
+            <strong>`package.json`</strong>: Manifes proyek Anda. Mencatat nama
+            proyek, versi, skrip, dan daftar paket yang Anda *butuhkan* (misal:
+            `react: ^18.0.0`). Tanda `^` berarti "versi 18.0.0 atau yang lebih
+            baru yang kompatibel".
+          </li>
+          <li>
+            <strong>`package-lock.json`</strong>: "Kunci" yang mencatat *versi
+            persis* dari *setiap* paket (dan sub-paket) yang **sebenarnya**
+            terinstal (misal: `react: 18.2.0`). Ini memastikan setiap developer
+            di tim Anda memiliki versi yang 100% identik.
+          </li>
+        </ul>
+        <div class="info-box">
+          <h4>Dependencies vs DevDependencies</h4>
+          <p>
+            Di dalam `package.json`, Anda akan melihat dua jenis dependensi:
+          </p>
+          <ul>
+            <li>
+              `dependencies`: Paket yang dibutuhkan agar aplikasi Anda berjalan
+              di produksi (Contoh: `react`, `lodash`).
+            </li>
+            <li>
+              `devDependencies`: Paket yang hanya dibutuhkan saat development
+              (Contoh: `jest` (testing), `prettier` (formatting)).
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="npm-workflow" class="content-section">
+        <h2>Workflow NPM</h2>
+        <p>Ini adalah perintah NPM yang paling umum digunakan:</p>
+        <div class="code-block">
+          <pre><code># 1. Membuat file package.json di proyek Anda
+npm init -y
+
+# 2. Menginstal paket untuk produksi (misal: 'axios' untuk API)
+npm install axios
+
+# 3. Menginstal paket untuk development (misal: 'prettier')
+npm install -D prettier
+# atau
+npm install --save-dev prettier
+
+# 4. Menghapus paket
+npm uninstall axios
+
+# 5. Menginstal semua paket dari package.json (setelah clone repo)
+npm install
+
+# 6. Menjalankan skrip (didefinisikan di 'scripts' dalam package.json)
+npm run dev
+npm run test
+npm run build</code></pre>
+        </div>
+      </section>
+
+      <section id="npm-npx" class="content-section">
+        <h2>Perintah NPX</h2>
+        <p>
+          **NPX** (Node Package Executer) adalah alat yang sangat berguna yang
+          terinstal bersama NPM.
+        </p>
+        <p>
+          NPX memungkinkan Anda **menjalankan** sebuah paket *tanpa* harus
+          menginstalnya secara permanen di proyek Anda. Ini sangat berguna untuk
+          alat-alat "satu kali pakai" seperti pembuat proyek.
+        </p>
+        <h3>Cara Penggunaan</h3>
+        <div class="code-block">
+          <pre><code># Dulu, Anda harus menginstal create-react-app secara global
+# npm install -g create-react-app
+# create-react-app my-app
+
+# Sekarang, cukup gunakan NPX
+npx create-react-app my-app
+
+# Contoh lain: Membuat proyek Vite baru
+npx create-vite@latest</code></pre>
+        </div>
+      </section>
+
+      <section id="build-tools" class="content-section">
+        <h2>Build Tools (Vite)</h2>
+        <p>
+          di HTML. Kita menggunakan **Build Tool** seperti **Vite** (atau
+          Webpack).
+        </p>
+        <p>Build tool adalah alat yang secara otomatis:</p>
+        <ul>
+          <li>
+            Menyediakan server development yang me-refresh instan (Hot Module
+            Replacement).
+          </li>
+          <li>Mengoptimalkan kode Anda (JavaScript, CSS) untuk produksi.</li>
+          <li>
+            Menggabungkan (bundle) puluhan file JS Anda menjadi satu file kecil.
+          </li>
+          <li>
+            Memungkinkan Anda menggunakan fitur modern seperti TypeScript atau
+            React JSX.
+          </li>
+        </ul>
+        <h3>Cara Penggunaan (Contoh Vite)</h3>
+        <div class="code-block">
+          <pre><code># 1. Membuat proyek React baru menggunakan template Vite
+npx create-vite@latest nama-proyek -- --template react
+
+# 2. Masuk ke folder & instal dependensi
+cd nama-proyek
+npm install
+
+# 3. Jalankan server development (biasanya di http://localhost:5173)
+npm run dev
+
+# 4. Buat file final untuk di-deploy
+npm run build</code></pre>
+        </div>
+        <p>
+          Perintah akan membuat folder baru yang berisi semua file HTML, CSS,
+          dan JS Anda yang sudah dioptimalkan dan siap untuk di-deploy.
+        </p>
+      </section>
+
+      <section id="linter-formatter" class="content-section">
+        <h2>Linter & Formatter (ESLint & Prettier)</h2>
+        <p>
+          Ini adalah alat bantu untuk menjaga *kualitas* dan *konsistensi* kode.
+        </p>
+        <ul>
+          <li>
+            <strong>Formatter (Prettier):</strong> Secara otomatis merapikan
+            seluruh kode Anda setiap kali Anda menyimpan file.
+          </li>
+          <li>
+            <strong>Linter (ESLint):</strong> Menganalisis kode Anda saat Anda
+            mengetik dan memberi tahu Anda jika ada potensi *bug* atau
+            pelanggaran *best practice*.
+          </li>
+        </ul>
+        <h3>Contoh (Prettier)</h3>
+        <p>Kode yang Anda tulis mungkin berantakan seperti ini:</p>
+        <div class="code-block">
+          <pre><code>// Sebelum disimpan (berantakan)
+function      hello(  name   ) {
+    console.log( "Halo, " + name+ "!"  );
+}</code></pre>
+        </div>
+        <p>
+          Saat Anda menekan (dengan ekstensi Prettier aktif), kode itu otomatis
+          menjadi:
+        </p>
+        <div class="code-block">
+          <pre><code>// Setelah disimpan (rapi)
+function hello(name) {
+  console.log("Halo, " + name + "!");
+}</code></pre>
+        </div>
+      </section>
+
+      <section id="api-tools" class="content-section">
+        <h2>API Tools (Postman / Insomnia)</h2>
+        <p>
+          Saat bekerja dengan API (seperti di materi sebelumnya), seringkali
+          sulit untuk menguji apakah API berfungsi dengan benar langsung dari
+          kode JavaScript Anda.
+        </p>
+        <p>
+          Alat seperti **Postman** atau **Insomnia** adalah aplikasi desktop
+          yang memungkinkan Anda mengirim permintaan (GET, POST, PUT, DELETE) ke
+          URL API dan melihat responnya secara langsung.
+        </p>
+
+        <h3>Cara Penggunaan</h3>
+        <ol>
+          <li>Unduh dan instal Postman atau Insomnia.</li>
+          <li>Masukkan URL API yang ingin Anda uji</li>
+          <li>Pilih metode</li>
+          <li>Tekan "Send".</li>
+          <li>
+            Anda akan melihat respon JSON lengkap di bagian bawah, lengkap
+            dengan status code
+          </li>
+        </ol>
+        <p>
+          Ini sangat mempercepat proses *debugging* API sebelum Anda mulai
+          menuliskannya di JavaScript.
+        </p>
+      </section>
+
+      <section
+        class="content-section"
+        style="text-align: center; padding: 3rem 0"
+      >
+        <h2>Selamat Belajar Tools! 🚀</h2>
+        <p>
+          Menguasai alat-alat ini sama pentingnya dengan belajar bahasa
+          pemrogramannya sendiri. Mereka adalah fondasi untuk menjadi developer
+          yang efisien dan profesional.
+        </p>
+      </section>
+    </main>
+
+    <script src="../js/script.js"></script>
+  </body>
+</html>
