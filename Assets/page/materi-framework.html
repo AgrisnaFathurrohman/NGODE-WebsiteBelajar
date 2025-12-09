@@ -1,173 +1,323 @@
 <!DOCTYPE html>
 <html lang="id">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="icon" href="../images/logo.png" type="image/png">
+    <title>Ngode - Platform Belajar Web</title>
+    <link rel="stylesheet" href="../css/materi.css" />
+  </head>
 
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <link rel="icon" href="https://public-frontend-cos.metadl.com/mgx/img/favicon.png" type="image/png">
-    <title>Belajar Framework - Panduan Lengkap dari Dasar hingga Lanjutan</title>
-    <link rel="stylesheet" href="../css/materi.css">
-</head>
-
-<body>
+  <body>
     <header class="header">
-        <div class="header-content">
-            <div class="logo-group">
-                <img src="../images/framework.png" alt="logo" class="logo-icon"> 
-                <h1 class="logo">Belajar Framework</h1>
-            </div>
-            <button class="menu-toggle" id="menuToggle">☰</button>
+      <div class="header-content">
+        <div class="logo-group">
+          <img src="../images/framework.png" alt="logo" class="logo-icon" />
+          <h1 class="logo">Belajar Framework</h1>
         </div>
+        <button class="menu-toggle" id="menuToggle">☰</button>
+      </div>
     </header>
 
     <nav class="sidebar" id="sidebar">
-        <ul class="nav-list">
-            <li class="nav-section">Menu Utama</li>
-            <li><a href="./materi-html.html" class="nav-link">HTML</a></li>
-            <li><a href="./materi-css.html" class="nav-link">CSS</a></li>
-            <li><a href="./materi-javascript.html" class="nav-link">JavaScript</a></li>
-            <li><a href="./materi-framework.html" class="nav-link open">Framework</a></li>
-            <li><a href="./materi-tools.html" class="nav-link">Tools</a></li>
-            <li><a href="./materi-deployment.html" class="nav-link">Deployment</a></li>
-            <li class="nav-section">Materi</li>
-            <li><a href="#intro" class="nav-link active">Pengenalan</a></li>
-            <li class="nav-section">Konsep Inti</li>
-            <li><a href="#konsep-dasar" class="nav-link">Framework vs Library</a></li>
-            <li><a href="#arsitektur" class="nav-link">Arsitektur (MVC/MVVM)</a></li>
-            <li><a href="#ioc" class="nav-link">Inversion of Control (IoC)</a></li>
-            <li class="nav-section">Front-End Framework</li>
-            <li><a href="#fe-intro" class="nav-link">Pengenalan Front-End</a></li>
-            <li><a href="#react" class="nav-link">React</a></li>
-            <li><a href="#vue" class="nav-link">Vue.js</a></li>
-            <li><a href="#angular" class="nav-link">Angular</a></li>
-            <li class="nav-section">Back-End Framework</li>
-            <li><a href="#be-intro" class="nav-link">Pengenalan Back-End</a></li>
-            <li><a href="#laravel" class="nav-link">Laravel (PHP)</a></li>
-            <li><a href="#express" class="nav-link">Express.js (Node.js)</a></li>
-            <li><a href="#django" class="nav-link">Django (Python)</a></li>
-            <li class="nav-section">CSS Framework</li>
-            <li><a href="#css-intro" class="nav-link">Pengenalan CSS</a></li>
-            <li><a href="#tailwind" class="nav-link">Tailwind CSS</a></li>
-            <li><a href="#bootstrap" class="nav-link">Bootstrap</a></li>
-            <li class="nav-section">Kesimpulan</li>
-            <li><a href="#memilih" class="nav-link">Cara Memilih</a></li>
-            <li><a href="#next-steps" class="nav-link">Langkah Selanjutnya</a></li>
-        </ul>
+      <ul class="nav-list">
+        <li class="nav-section">Menu Utama</li>
+        <li><a href="./materi-html.html" class="nav-link">HTML</a></li>
+        <li><a href="./materi-css.html" class="nav-link">CSS</a></li>
+        <li>
+          <a href="./materi-javascript.html" class="nav-link">JavaScript</a>
+        </li>
+        <li>
+          <a href="./materi-framework.html" class="nav-link open">Framework</a>
+        </li>
+        <li><a href="./materi-tools.html" class="nav-link">Tools</a></li>
+        <li>
+          <a href="./materi-deployment.html" class="nav-link">Deployment</a>
+        </li>
+        <li class="nav-section">Materi</li>
+        <li><a href="#intro" class="nav-link active">Pengenalan</a></li>
+        <li class="nav-section">Konsep Inti</li>
+        <li>
+          <a href="#konsep-dasar" class="nav-link">Framework vs Library</a>
+        </li>
+        <li>
+          <a href="#arsitektur" class="nav-link">Arsitektur (MVC/MVVM)</a>
+        </li>
+        <li><a href="#ioc" class="nav-link">Inversion of Control (IoC)</a></li>
+        <li class="nav-section">Front-End Framework</li>
+        <li><a href="#fe-intro" class="nav-link">Pengenalan Front-End</a></li>
+        <li><a href="#react" class="nav-link">React</a></li>
+        <li><a href="#vue" class="nav-link">Vue.js</a></li>
+        <li><a href="#angular" class="nav-link">Angular</a></li>
+        <li class="nav-section">Back-End Framework</li>
+        <li><a href="#be-intro" class="nav-link">Pengenalan Back-End</a></li>
+        <li><a href="#laravel" class="nav-link">Laravel (PHP)</a></li>
+        <li><a href="#express" class="nav-link">Express.js (Node.js)</a></li>
+        <li><a href="#django" class="nav-link">Django (Python)</a></li>
+        <li class="nav-section">CSS Framework</li>
+        <li><a href="#css-intro" class="nav-link">Pengenalan CSS</a></li>
+        <li><a href="#tailwind" class="nav-link">Tailwind CSS</a></li>
+        <li><a href="#bootstrap" class="nav-link">Bootstrap</a></li>
+        <li class="nav-section">Kesimpulan</li>
+        <li><a href="#memilih" class="nav-link">Cara Memilih</a></li>
+        <li><a href="#next-steps" class="nav-link">Langkah Selanjutnya</a></li>
+      </ul>
     </nav>
 
     <main class="main-content">
-        <section id="intro" class="content-section">
-            <h2>Selamat Datang di Panduan Lengkap Framework</h2>
-            <p>Framework (Kerangka Kerja) adalah kumpulan kode, pustaka (libraries), dan alat bantu yang telah ditulis sebelumnya untuk menyediakan struktur dasar bagi pengembangan perangkat lunak. Tujuannya adalah untuk **mempercepat dan menyederhanakan** proses pengembangan.</p>
-            <p>Alih-alih membangun semuanya dari nol (seperti otentikasi, routing, atau manajemen state), framework menyediakan "cetakan" atau "pondasi" yang sudah teruji sehingga Anda bisa fokus pada logika bisnis unik dari aplikasi Anda.</p>
-            <div class="info-box">
-                <h3>Apa yang Akan Anda Pelajari?</h3>
-                <ul>
-                    <li>Konsep inti: Perbedaan Framework vs Library, Arsitektur MVC/MVVM, dan Inversion of Control (IoC).</li>
-                    <li>Studi kasus Framework Front-End populer (React, Vue, Angular).</li>
-                    <li>Studi kasus Framework Back-End populer (Laravel, Express, Django).</li>
-                    <li>Pengenalan Framework CSS (Tailwind, Bootstrap).</li>
-                    <li>Tips memilih framework yang tepat untuk proyek Anda.</li>
-                </ul>
-            </div>
-        </section>
+      <section id="intro" class="content-section">
+        <h2>Selamat Datang di Panduan Lengkap Framework</h2>
+        <p>
+          Framework (Kerangka Kerja) adalah kumpulan kode, pustaka (libraries),
+          dan alat bantu yang telah ditulis sebelumnya untuk menyediakan
+          struktur dasar bagi pengembangan perangkat lunak. Tujuannya adalah
+          untuk **mempercepat dan menyederhanakan** proses pengembangan.
+        </p>
+        <p>
+          Alih-alih membangun semuanya dari nol (seperti otentikasi, routing,
+          atau manajemen state), framework menyediakan "cetakan" atau "pondasi"
+          yang sudah teruji sehingga Anda bisa fokus pada logika bisnis unik
+          dari aplikasi Anda.
+        </p>
+        <div class="info-box">
+          <h3>Apa yang Akan Anda Pelajari?</h3>
+          <ul>
+            <li>
+              Konsep inti: Perbedaan Framework vs Library, Arsitektur MVC/MVVM,
+              dan Inversion of Control (IoC).
+            </li>
+            <li>
+              Studi kasus Framework Front-End populer (React, Vue, Angular).
+            </li>
+            <li>
+              Studi kasus Framework Back-End populer (Laravel, Express, Django).
+            </li>
+            <li>Pengenalan Framework CSS (Tailwind, Bootstrap).</li>
+            <li>Tips memilih framework yang tepat untuk proyek Anda.</li>
+          </ul>
+        </div>
+      </section>
 
-        <section id="konsep-dasar" class="content-section">
-            <h2>Konsep Dasar: Framework vs Library</h2>
-            <p>Ini adalah kebingungan paling umum bagi pemula. Keduanya adalah kode yang ditulis orang lain untuk membantu Anda, tetapi cara penggunaannya sangat berbeda.</p>
-            
-            <div class="info-box">
-                <h3>Perbedaan Utama: Alur Kontrol</h3>
-                <ul>
-                    <li><strong>Library (Pustaka): Anda yang Memanggil Kode.</strong>
-                        <p>Contoh: jQuery, Axios, Chart.js.</p>
-                        <p>Anda memiliki alur aplikasi Anda sendiri, dan Anda "memanggil" fungsi dari library saat Anda membutuhkannya. Ibarat Anda pergi ke perpustakaan (library) untuk meminjam buku (fungsi) kapanpun Anda mau.</p>
-                    </li>
-                    <li><strong>Framework (Kerangka Kerja): Kode yang Memanggil Anda.</strong>
-                        <p>Contoh: Laravel, Angular, Vue.</p>
-                        <p>Framework menyediakan struktur dan alur hidup (lifecycle) aplikasi. Anda "mengisi" bagian-bagian kosong dari kerangka tersebut dengan kode Anda. Ini dikenal sebagai <strong>Inversion of Control (IoC)</strong>.</p>
-                    </li>
-                </ul>
-                <p><strong>Analogi Sederhana:</strong><br>
-                - <strong>Library</strong> adalah seperti membeli bahan-bahan di supermarket untuk memasak resep Anda sendiri.<br>
-                - <strong>Framework</strong> adalah seperti memesan layanan katering kotak makanan; mereka menyediakan resep dan sebagian besar bahan, Anda hanya perlu merakit dan memasaknya sesuai aturan mereka.</p>
-            </div>
-        </section>
-        
-        <section id="arsitektur" class="content-section">
-            <h2>Pola Arsitektur Umum (MVC & MVVM)</h2>
-            <p>Framework seringkali "memaksa" kita menggunakan pola arsitektur tertentu untuk menjaga kode tetap terorganisir, mudah dipelihara, dan skalabel.</p>
+      <section id="konsep-dasar" class="content-section">
+        <h2>Konsep Dasar: Framework vs Library</h2>
+        <p>
+          Ini adalah kebingungan paling umum bagi pemula. Keduanya adalah kode
+          yang ditulis orang lain untuk membantu Anda, tetapi cara penggunaannya
+          sangat berbeda.
+        </p>
 
-            <h3>MVC (Model-View-Controller)</h3>
-            <p>Sangat umum di framework back-end seperti Laravel dan Django.</p>
-                        <ul>
-                <li><strong>Model:</strong> Bertanggung jawab atas data dan logika bisnis. Ini adalah bagian yang berinteraksi dengan database (mengambil, menyimpan, memperbarui data).</li>
-                <li><strong>View:</strong> Bertanggung jawab atas antarmuka pengguna (UI). Ini adalah apa yang dilihat pengguna (halaman HTML, data yang ditampilkan).</li>
-                <li><strong>Controller:</strong> Bertindak sebagai perantara. Menerima input dari pengguna (misalnya, klik tombol), memprosesnya (mungkin dengan memanggil Model), dan kemudian memutuskan View mana yang akan ditampilkan.</li>
-            </ul>
+        <div class="info-box">
+          <h3>Perbedaan Utama: Alur Kontrol</h3>
+          <ul>
+            <li>
+              <strong>Library (Pustaka): Anda yang Memanggil Kode.</strong>
+              <p>Contoh: jQuery, Axios, Chart.js.</p>
+              <p>
+                Anda memiliki alur aplikasi Anda sendiri, dan Anda "memanggil"
+                fungsi dari library saat Anda membutuhkannya. Ibarat Anda pergi
+                ke perpustakaan (library) untuk meminjam buku (fungsi) kapanpun
+                Anda mau.
+              </p>
+            </li>
+            <li>
+              <strong
+                >Framework (Kerangka Kerja): Kode yang Memanggil Anda.</strong
+              >
+              <p>Contoh: Laravel, Angular, Vue.</p>
+              <p>
+                Framework menyediakan struktur dan alur hidup (lifecycle)
+                aplikasi. Anda "mengisi" bagian-bagian kosong dari kerangka
+                tersebut dengan kode Anda. Ini dikenal sebagai
+                <strong>Inversion of Control (IoC)</strong>.
+              </p>
+            </li>
+          </ul>
+          <p>
+            <strong>Analogi Sederhana:</strong><br />
+            - <strong>Library</strong> adalah seperti membeli bahan-bahan di
+            supermarket untuk memasak resep Anda sendiri.<br />
+            - <strong>Framework</strong> adalah seperti memesan layanan katering
+            kotak makanan; mereka menyediakan resep dan sebagian besar bahan,
+            Anda hanya perlu merakit dan memasaknya sesuai aturan mereka.
+          </p>
+        </div>
+      </section>
 
-            <h3>MVVM (Model-View-ViewModel)</h3>
-            <p>Sangat umum di framework front-end modern seperti Vue dan Angular.</p>
-                        <ul>
-                <li><strong>Model:</strong> Sama seperti MVC, mewakili data aplikasi.</li>
-                <li><strong>View:</strong> Adalah UI (HTML). Di MVVM, View biasanya "terikat" (bound) ke ViewModel.</li>
-                <li><strong>ViewModel:</strong> Penghubung antara Model dan View. Ia mengambil data dari Model dan "menyajikannya" (exposes) ke View. Ketika data di ViewModel berubah, View secara otomatis diperbarui (dan sebaliknya). Ini disebut **data binding**.</li>
-            </ul>
-        </section>
+      <section id="arsitektur" class="content-section">
+        <h2>Pola Arsitektur Umum (MVC & MVVM)</h2>
+        <p>
+          Framework seringkali "memaksa" kita menggunakan pola arsitektur
+          tertentu untuk menjaga kode tetap terorganisir, mudah dipelihara, dan
+          skalabel.
+        </p>
 
-        <section id="ioc" class="content-section">
-            <h2>Konsep Inti: Inversion of Control (IoC)</h2>
-            <p>Seperti yang disebutkan sebelumnya, IoC adalah konsep inti yang mendefinisikan sebuah framework. Ini sering disebut sebagai "The Hollywood Principle": <strong>"Don't call us, we'll call you."</strong></p>
-            
-            <p>Dalam pemrograman tradisional (tanpa framework), kode Anda memegang kendali penuh. Anda memutuskan kapan harus memanggil fungsi, kapan membuat objek, dan bagaimana alur program berjalan.</p>
-            
-            <p>Dalam framework (dengan IoC), framework-lah yang memegang kendali. Framework menjalankan alur utama aplikasi dan "memanggil" kode Anda pada waktu yang tepat. Contohnya:</p>
-            <ul>
-                <li>Framework Front-End (React): Anda tidak memberi tahu React kapan harus memperbarui DOM. Anda hanya mengubah 'state', dan React (framework) memutuskan kapan dan bagaimana memperbarui DOM secara efisien.</li>
-                <li>Framework Back-End (Laravel): Anda tidak mengelola request HTTP secara manual. Anda hanya mendaftarkan 'route' dan 'controller', dan Laravel (framework) akan memanggil controller yang tepat saat request masuk.</li>
-            </ul>
-            
-            <div class="info-box">
-                <h3>Dependency Injection (DI)</h3>
-                <p>DI adalah salah satu cara paling umum untuk menerapkan IoC. Alih-alih kode Anda membuat "dependensi" (objek lain yang dibutuhkannya), framework "menyuntikkan" (inject) dependensi tersebut untuk Anda.</p>
-                <p>Ini membuat kode lebih modular, lebih mudah diuji (testing), dan tidak saling terikat erat.</p>
-            </div>
-        </section>
+        <h3>MVC (Model-View-Controller)</h3>
+        <p>Sangat umum di framework back-end seperti Laravel dan Django.</p>
+        <ul>
+          <li>
+            <strong>Model:</strong> Bertanggung jawab atas data dan logika
+            bisnis. Ini adalah bagian yang berinteraksi dengan database
+            (mengambil, menyimpan, memperbarui data).
+          </li>
+          <li>
+            <strong>View:</strong> Bertanggung jawab atas antarmuka pengguna
+            (UI). Ini adalah apa yang dilihat pengguna (halaman HTML, data yang
+            ditampilkan).
+          </li>
+          <li>
+            <strong>Controller:</strong> Bertindak sebagai perantara. Menerima
+            input dari pengguna (misalnya, klik tombol), memprosesnya (mungkin
+            dengan memanggil Model), dan kemudian memutuskan View mana yang akan
+            ditampilkan.
+          </li>
+        </ul>
 
-        <section id="fe-intro" class="content-section">
-            <h2>Framework Front-End</h2>
-            <p>Fokus utama framework front-end adalah untuk membangun Antarmuka Pengguna (User Interfaces) yang interaktif dan dinamis. Mereka membantu mengelola "state" aplikasi (data yang berubah seiring waktu) dan memperbarui tampilan (View) secara efisien.</p>
-            <div class="info-box">
-                <h3>Konsep Umum Front-End Framework:</h3>
-                <ul>
-                    <li><strong>Component-Based:</strong> Memecah UI menjadi bagian-bagian kecil yang dapat digunakan kembali (reusable) yang disebut komponen (misalnya: Tombol, Navbar, Card).</li>
-                    <li><strong>State Management:</strong> Cara terpusat untuk mengelola data aplikasi.</li>
-                    <li><strong>Routing:</strong> Mengatur perpindahan antar halaman dalam satu aplikasi (Single Page Application/SPA) tanpa me-refresh seluruh halaman.</li>
-                    <li><strong>Virtual DOM (pada React):</strong> Representasi DOM dalam memori untuk pembaruan UI yang lebih cepat.</li>
-                </ul>
-            </div>
-        </section>
+        <h3>MVVM (Model-View-ViewModel)</h3>
+        <p>
+          Sangat umum di framework front-end modern seperti Vue dan Angular.
+        </p>
+        <ul>
+          <li>
+            <strong>Model:</strong> Sama seperti MVC, mewakili data aplikasi.
+          </li>
+          <li>
+            <strong>View:</strong> Adalah UI (HTML). Di MVVM, View biasanya
+            "terikat" (bound) ke ViewModel.
+          </li>
+          <li>
+            <strong>ViewModel:</strong> Penghubung antara Model dan View. Ia
+            mengambil data dari Model dan "menyajikannya" (exposes) ke View.
+            Ketika data di ViewModel berubah, View secara otomatis diperbarui
+            (dan sebaliknya). Ini disebut **data binding**.
+          </li>
+        </ul>
+      </section>
 
-        <section id="react" class="content-section">
-            <h2>Studi Kasus: React</h2>
-            <p>Secara teknis, React adalah sebuah <strong>library</strong> untuk membangun UI, tetapi sering disebut sebagai framework karena ekosistemnya yang luas (React Router, Redux) membuatnya berfungsi penuh sebagai kerangka kerja.</p>
-            <p>React menggunakan <strong>JSX</strong>, sebuah sintaks yang memungkinkan Anda menulis HTML di dalam JavaScript.</p>            
-            <div class="info-box">
-                <h3>Kelebihan & Kekurangan React</h3>
-                <ul>
-                    <li><strong>Kelebihan:</strong> Sangat populer (banyak lowongan kerja), ekosistem besar, Virtual DOM cepat, fleksibel.</li>
-                    <li><strong>Kekurangan:</strong> Bukan framework "all-in-one" (perlu tambahan untuk routing/state management), JSX butuh pembiasaan.</li>
-                </ul>
-            </div>
-        </section>
-        
-        <section id="vue" class="content-section">
-            <h2>Studi Kasus: Vue.js</h2>
-            <p>Vue dikenal sebagai "Framework Progresif". Anda bisa menggunakannya sedikit saja untuk bagian kecil dari halaman, atau menggunakannya untuk membangun Single Page Application (SPA) yang kompleks.</p>
-            <p>Vue menggunakan sintaks template HTML yang lebih familiar dan memisahkan HTML, JS, dan CSS dalam file <code>.vue</code> (Single File Components).</p>
+      <section id="ioc" class="content-section">
+        <h2>Konsep Inti: Inversion of Control (IoC)</h2>
+        <p>
+          Seperti yang disebutkan sebelumnya, IoC adalah konsep inti yang
+          mendefinisikan sebuah framework. Ini sering disebut sebagai "The
+          Hollywood Principle":
+          <strong>"Don't call us, we'll call you."</strong>
+        </p>
 
-            <div class="code-block">
-                <pre><code><template>
+        <p>
+          Dalam pemrograman tradisional (tanpa framework), kode Anda memegang
+          kendali penuh. Anda memutuskan kapan harus memanggil fungsi, kapan
+          membuat objek, dan bagaimana alur program berjalan.
+        </p>
+
+        <p>
+          Dalam framework (dengan IoC), framework-lah yang memegang kendali.
+          Framework menjalankan alur utama aplikasi dan "memanggil" kode Anda
+          pada waktu yang tepat. Contohnya:
+        </p>
+        <ul>
+          <li>
+            Framework Front-End (React): Anda tidak memberi tahu React kapan
+            harus memperbarui DOM. Anda hanya mengubah 'state', dan React
+            (framework) memutuskan kapan dan bagaimana memperbarui DOM secara
+            efisien.
+          </li>
+          <li>
+            Framework Back-End (Laravel): Anda tidak mengelola request HTTP
+            secara manual. Anda hanya mendaftarkan 'route' dan 'controller', dan
+            Laravel (framework) akan memanggil controller yang tepat saat
+            request masuk.
+          </li>
+        </ul>
+
+        <div class="info-box">
+          <h3>Dependency Injection (DI)</h3>
+          <p>
+            DI adalah salah satu cara paling umum untuk menerapkan IoC.
+            Alih-alih kode Anda membuat "dependensi" (objek lain yang
+            dibutuhkannya), framework "menyuntikkan" (inject) dependensi
+            tersebut untuk Anda.
+          </p>
+          <p>
+            Ini membuat kode lebih modular, lebih mudah diuji (testing), dan
+            tidak saling terikat erat.
+          </p>
+        </div>
+      </section>
+
+      <section id="fe-intro" class="content-section">
+        <h2>Framework Front-End</h2>
+        <p>
+          Fokus utama framework front-end adalah untuk membangun Antarmuka
+          Pengguna (User Interfaces) yang interaktif dan dinamis. Mereka
+          membantu mengelola "state" aplikasi (data yang berubah seiring waktu)
+          dan memperbarui tampilan (View) secara efisien.
+        </p>
+        <div class="info-box">
+          <h3>Konsep Umum Front-End Framework:</h3>
+          <ul>
+            <li>
+              <strong>Component-Based:</strong> Memecah UI menjadi bagian-bagian
+              kecil yang dapat digunakan kembali (reusable) yang disebut
+              komponen (misalnya: Tombol, Navbar, Card).
+            </li>
+            <li>
+              <strong>State Management:</strong> Cara terpusat untuk mengelola
+              data aplikasi.
+            </li>
+            <li>
+              <strong>Routing:</strong> Mengatur perpindahan antar halaman dalam
+              satu aplikasi (Single Page Application/SPA) tanpa me-refresh
+              seluruh halaman.
+            </li>
+            <li>
+              <strong>Virtual DOM (pada React):</strong> Representasi DOM dalam
+              memori untuk pembaruan UI yang lebih cepat.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="react" class="content-section">
+        <h2>Studi Kasus: React</h2>
+        <p>
+          Secara teknis, React adalah sebuah <strong>library</strong> untuk
+          membangun UI, tetapi sering disebut sebagai framework karena
+          ekosistemnya yang luas (React Router, Redux) membuatnya berfungsi
+          penuh sebagai kerangka kerja.
+        </p>
+        <p>
+          React menggunakan <strong>JSX</strong>, sebuah sintaks yang
+          memungkinkan Anda menulis HTML di dalam JavaScript.
+        </p>
+        <div class="info-box">
+          <h3>Kelebihan & Kekurangan React</h3>
+          <ul>
+            <li>
+              <strong>Kelebihan:</strong> Sangat populer (banyak lowongan
+              kerja), ekosistem besar, Virtual DOM cepat, fleksibel.
+            </li>
+            <li>
+              <strong>Kekurangan:</strong> Bukan framework "all-in-one" (perlu
+              tambahan untuk routing/state management), JSX butuh pembiasaan.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="vue" class="content-section">
+        <h2>Studi Kasus: Vue.js</h2>
+        <p>
+          Vue dikenal sebagai "Framework Progresif". Anda bisa menggunakannya
+          sedikit saja untuk bagian kecil dari halaman, atau menggunakannya
+          untuk membangun Single Page Application (SPA) yang kompleks.
+        </p>
+        <p>
+          Vue menggunakan sintaks template HTML yang lebih familiar dan
+          memisahkan HTML, JS, dan CSS dalam file <code>.vue</code> (Single File
+          Components).
+        </p>
+
+        <div class="code-block">
+          <pre><code><template>
   <div>
     <p>{{ message }}</p>
     <button @click="changeMessage">Ubah Pesan</button>
@@ -194,24 +344,37 @@ p {
   color: green;
 }
 </style></code></pre>
-            </div>
+        </div>
 
-            <div class="info-box">
-                <h3>Kelebihan & Kekurangan Vue.js</h3>
-                <ul>
-                    <li><strong>Kelebihan:</strong> Sangat mudah dipelajari (dokumentasi terbaik), reaktif (data binding dua arah), fleksibel (progresif).</li>
-                    <li><strong>Kekurangan:</strong> Ekosistem lebih kecil dibanding React, popularitas di luar Asia sedikit di bawah React/Angular.</li>
-                </ul>
-            </div>
-        </section>
+        <div class="info-box">
+          <h3>Kelebihan & Kekurangan Vue.js</h3>
+          <ul>
+            <li>
+              <strong>Kelebihan:</strong> Sangat mudah dipelajari (dokumentasi
+              terbaik), reaktif (data binding dua arah), fleksibel (progresif).
+            </li>
+            <li>
+              <strong>Kekurangan:</strong> Ekosistem lebih kecil dibanding
+              React, popularitas di luar Asia sedikit di bawah React/Angular.
+            </li>
+          </ul>
+        </div>
+      </section>
 
-        <section id="angular" class="content-section">
-            <h2>Studi Kasus: Angular</h2>
-            <p>Angular (dikelola oleh Google) adalah framework "all-in-one" atau "batteries-included". Ia menyediakan solusi bawaan untuk hampir semua hal: routing, state management, HTTP client, dll.</p>
-            <p>Angular menggunakan <strong>TypeScript</strong> secara default dan arsitektur MVVM yang kuat.</p>
+      <section id="angular" class="content-section">
+        <h2>Studi Kasus: Angular</h2>
+        <p>
+          Angular (dikelola oleh Google) adalah framework "all-in-one" atau
+          "batteries-included". Ia menyediakan solusi bawaan untuk hampir semua
+          hal: routing, state management, HTTP client, dll.
+        </p>
+        <p>
+          Angular menggunakan <strong>TypeScript</strong> secara default dan
+          arsitektur MVVM yang kuat.
+        </p>
 
-            <div class="code-block">
-                <pre><code>// Contoh Komponen Angular (TypeScript)
+        <div class="code-block">
+          <pre><code>// Contoh Komponen Angular (TypeScript)
 import { Component } from '@angular/core';
 
 @Component({
@@ -228,37 +391,67 @@ export class CounterComponent {
     this.count++;
   }
 }</code></pre>
-            </div>
+        </div>
 
-            <div class="info-box">
-                <h3>Kelebihan & Kekurangan Angular</h3>
-                <ul>
-                    <li><strong>Kelebihan:</strong> Solusi lengkap (all-in-one), sangat terstruktur (cocok untuk proyek besar/enterprise), didukung Google, TypeScript.</li>
-                    <li><strong>Kekurangan:</strong> Kurva belajar yang curam (sulit dipelajari), dianggap "berat" (verbose) untuk proyek kecil.</li>
-                </ul>
-            </div>
-        </section>
-        
-        <section id="be-intro" class="content-section">
-            <h2>Framework Back-End</h2>
-            <p>Framework back-end (atau sisi server) berjalan di server, bukan di browser pengguna. Tugas utamanya adalah menangani permintaan (request) HTTP, memproses logika bisnis, berinteraksi dengan database, dan mengirimkan respons (bisa berupa HTML, JSON, dll.)</p>
-            <div class="info-box">
-                <h3>Konsep Umum Back-End Framework:</h3>
-                <ul>
-                    <li><strong>Routing:</strong> Memetakan URL (misal: <code>/users/1</code>) ke fungsi/controller yang tepat.</li>
-                    <li><strong>ORM (Object-Relational Mapping):</strong> Alat untuk berinteraksi dengan database menggunakan objek (class) alih-alih menulis query SQL manual.</li>
-                    <li><strong>Authentication & Authorization:</strong> Mengelola login pengguna dan hak akses.</li>
-                    <li><strong>Templating Engine:</strong> Alat untuk menghasilkan HTML secara dinamis di server (misal: Blade di Laravel, EJS di Express).</li>
-                </ul>
-            </div>
-        </section>
-        
-        <section id="laravel" class="content-section">
-            <h2>Studi Kasus: Laravel (PHP)</h2>
-            <p>Laravel adalah framework PHP yang paling populer, dikenal karena "sintaksnya yang elegan" dan ekosistemnya yang sangat kaya (disebut "framework untuk artisan web"). Menggunakan arsitektur MVC.</p>
-            
-            <div class="code-block">
-                <pre><code>// Contoh Route di Laravel (web.php)
+        <div class="info-box">
+          <h3>Kelebihan & Kekurangan Angular</h3>
+          <ul>
+            <li>
+              <strong>Kelebihan:</strong> Solusi lengkap (all-in-one), sangat
+              terstruktur (cocok untuk proyek besar/enterprise), didukung
+              Google, TypeScript.
+            </li>
+            <li>
+              <strong>Kekurangan:</strong> Kurva belajar yang curam (sulit
+              dipelajari), dianggap "berat" (verbose) untuk proyek kecil.
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="be-intro" class="content-section">
+        <h2>Framework Back-End</h2>
+        <p>
+          Framework back-end (atau sisi server) berjalan di server, bukan di
+          browser pengguna. Tugas utamanya adalah menangani permintaan (request)
+          HTTP, memproses logika bisnis, berinteraksi dengan database, dan
+          mengirimkan respons (bisa berupa HTML, JSON, dll.)
+        </p>
+        <div class="info-box">
+          <h3>Konsep Umum Back-End Framework:</h3>
+          <ul>
+            <li>
+              <strong>Routing:</strong> Memetakan URL (misal:
+              <code>/users/1</code>) ke fungsi/controller yang tepat.
+            </li>
+            <li>
+              <strong>ORM (Object-Relational Mapping):</strong> Alat untuk
+              berinteraksi dengan database menggunakan objek (class) alih-alih
+              menulis query SQL manual.
+            </li>
+            <li>
+              <strong>Authentication & Authorization:</strong> Mengelola login
+              pengguna dan hak akses.
+            </li>
+            <li>
+              <strong>Templating Engine:</strong> Alat untuk menghasilkan HTML
+              secara dinamis di server (misal: Blade di Laravel, EJS di
+              Express).
+            </li>
+          </ul>
+        </div>
+      </section>
+
+      <section id="laravel" class="content-section">
+        <h2>Studi Kasus: Laravel (PHP)</h2>
+        <p>
+          Laravel adalah framework PHP yang paling populer, dikenal karena
+          "sintaksnya yang elegan" dan ekosistemnya yang sangat kaya (disebut
+          "framework untuk artisan web"). Menggunakan arsitektur MVC.
+        </p>
+
+        <div class="code-block">
+          <pre><code>// Contoh Route di Laravel (web.php)
 use App\Http\Controllers\UserController;
 
 // Saat pengguna mengakses /users, panggil method 'index' di UserController
@@ -270,24 +463,38 @@ $users = User::all();
 
 // Mengambil user dengan ID 1
 $user = User::find(1);</code></pre>
-            </div>
-            
-            <div class="info-box">
-                <h3>Kelebihan & Kekurangan Laravel</h3>
-                <ul>
-                    <li><strong>Kelebihan:</strong> Pengembangan sangat cepat, ekosistem luar biasa (Eloquent ORM, Blade, Auth), komunitas besar.</li>
-                    <li><strong>Kekurangan:</strong> Berbasis PHP (dianggap 'kuno' oleh sebagian orang), bisa jadi 'overkill' untuk proyek sangat kecil.</li>
-                </ul>
-            </div>
-        </section>
+        </div>
 
-        <section id="express" class="content-section">
-            <h2>Studi Kasus: Express.js (Node.js)</h2>
-            <p>Express adalah framework back-end yang minimalis dan fleksibel untuk Node.js (JavaScript di server). Express sangat "unopinionated", artinya ia tidak memaksakan struktur tertentu; Anda bebas membangun aplikasi sesuai keinginan Anda.</p>
-            <p>Express sering menjadi bagian dari stack populer seperti <strong>MERN</strong> (MongoDB, Express, React, Node).</p>
+        <div class="info-box">
+          <h3>Kelebihan & Kekurangan Laravel</h3>
+          <ul>
+            <li>
+              <strong>Kelebihan:</strong> Pengembangan sangat cepat, ekosistem
+              luar biasa (Eloquent ORM, Blade, Auth), komunitas besar.
+            </li>
+            <li>
+              <strong>Kekurangan:</strong> Berbasis PHP (dianggap 'kuno' oleh
+              sebagian orang), bisa jadi 'overkill' untuk proyek sangat kecil.
+            </li>
+          </ul>
+        </div>
+      </section>
 
-            <div class="code-block">
-                <pre><code>// Contoh server Express.js sederhana
+      <section id="express" class="content-section">
+        <h2>Studi Kasus: Express.js (Node.js)</h2>
+        <p>
+          Express adalah framework back-end yang minimalis dan fleksibel untuk
+          Node.js (JavaScript di server). Express sangat "unopinionated",
+          artinya ia tidak memaksakan struktur tertentu; Anda bebas membangun
+          aplikasi sesuai keinginan Anda.
+        </p>
+        <p>
+          Express sering menjadi bagian dari stack populer seperti
+          <strong>MERN</strong> (MongoDB, Express, React, Node).
+        </p>
+
+        <div class="code-block">
+          <pre><code>// Contoh server Express.js sederhana
 const express = require('express');
 const app = express();
 const port = 3000;
@@ -300,23 +507,35 @@ app.get('/', (req, res) => {
 app.listen(port, () => {
   console.log(`Server berjalan di http://localhost:${port}`);
 });</code></pre>
-            </div>
+        </div>
 
-            <div class="info-box">
-                <h3>Kelebihan & Kekurangan Express.js</h3>
-                <ul>
-                    <li><strong>Kelebihan:</strong> Sangat ringan, fleksibel, memungkinkan full-stack JavaScript (front-end & back-end JS), mudah dipelajari.</li>
-                    <li><strong>Kekurangan:</strong> Terlalu minimalis (perlu banyak setup manual untuk ORM, validasi, dll), "Callback Hell" jika tidak dikelola dengan baik.</li>
-                </ul>
-            </div>
-        </section>
+        <div class="info-box">
+          <h3>Kelebihan & Kekurangan Express.js</h3>
+          <ul>
+            <li>
+              <strong>Kelebihan:</strong> Sangat ringan, fleksibel, memungkinkan
+              full-stack JavaScript (front-end & back-end JS), mudah dipelajari.
+            </li>
+            <li>
+              <strong>Kekurangan:</strong> Terlalu minimalis (perlu banyak setup
+              manual untuk ORM, validasi, dll), "Callback Hell" jika tidak
+              dikelola dengan baik.
+            </li>
+          </ul>
+        </div>
+      </section>
 
-        <section id="django" class="content-section">
-            <h2>Studi Kasus: Django (Python)</h2>
-            <p>Django adalah framework Python level atas yang "batteries-included". Seperti Angular di front-end, Django menyediakan hampir semua yang Anda butuhkan secara bawaan, termasuk ORM, sistem migrasi, dan panel Admin otomatis.</p>
-            
-            <div class="code-block">
-                <pre><code># Contoh Route di Django (urls.py)
+      <section id="django" class="content-section">
+        <h2>Studi Kasus: Django (Python)</h2>
+        <p>
+          Django adalah framework Python level atas yang "batteries-included".
+          Seperti Angular di front-end, Django menyediakan hampir semua yang
+          Anda butuhkan secara bawaan, termasuk ORM, sistem migrasi, dan panel
+          Admin otomatis.
+        </p>
+
+        <div class="code-block">
+          <pre><code># Contoh Route di Django (urls.py)
 from django.urls import path
 from . import views
 
@@ -333,29 +552,51 @@ class Article(models.Model):
 
     def __str__(self):
         return self.title</code></pre>
-            </div>
+        </div>
 
-            <div class="info-box">
-                <h3>Kelebihan & Kekurangan Django</h3>
-                <ul>
-                    <li><strong>Kelebihan:</strong> "Batteries-included" (lengkap), Panel Admin otomatis (hemat waktu), keamanan bawaan yang kuat, sangat skalabel.</li>
-                    <li><strong>Kekurangan:</strong> Monolitik (terstruktur kaku), kurva belajar lumayan, kurang fleksibel dibanding Express.</li>
-                </ul>
-            </div>
-        </section>
-        
-        <section id="css-intro" class="content-section">
-            <h2>Framework CSS</h2>
-            <p>Framework CSS menyediakan kumpulan kelas (class) CSS dan (kadang-kadang) komponen JavaScript untuk membantu Anda menata tampilan website dengan cepat dan konsisten, terutama untuk membuat desain yang responsif (tampil baik di desktop dan mobile).</p>
-            <p>Ada dua pendekatan utama: <strong>Component-based</strong> dan <strong>Utility-first</strong>.</p>
-        </section>
-        
-        <section id="tailwind" class="content-section">
-            <h2>Studi Kasus: Tailwind CSS (Utility-first)</h2>
-            <p>Tailwind adalah framework <strong>utility-first</strong>. Ia tidak menyediakan komponen jadi (seperti <code>.btn</code> atau <code>.card</code>). Sebaliknya, ia menyediakan kelas-kelas "utilitas" tingkat rendah yang sangat spesifik (misalnya <code>flex</code>, <code>pt-4</code>, <code>text-center</code>) yang Anda gabungkan langsung di HTML.</p>
+        <div class="info-box">
+          <h3>Kelebihan & Kekurangan Django</h3>
+          <ul>
+            <li>
+              <strong>Kelebihan:</strong> "Batteries-included" (lengkap), Panel
+              Admin otomatis (hemat waktu), keamanan bawaan yang kuat, sangat
+              skalabel.
+            </li>
+            <li>
+              <strong>Kekurangan:</strong> Monolitik (terstruktur kaku), kurva
+              belajar lumayan, kurang fleksibel dibanding Express.
+            </li>
+          </ul>
+        </div>
+      </section>
 
-            <div class="code-block">
-                <pre><code><div class="max-w-sm rounded overflow-hidden shadow-lg bg-white">
+      <section id="css-intro" class="content-section">
+        <h2>Framework CSS</h2>
+        <p>
+          Framework CSS menyediakan kumpulan kelas (class) CSS dan
+          (kadang-kadang) komponen JavaScript untuk membantu Anda menata
+          tampilan website dengan cepat dan konsisten, terutama untuk membuat
+          desain yang responsif (tampil baik di desktop dan mobile).
+        </p>
+        <p>
+          Ada dua pendekatan utama: <strong>Component-based</strong> dan
+          <strong>Utility-first</strong>.
+        </p>
+      </section>
+
+      <section id="tailwind" class="content-section">
+        <h2>Studi Kasus: Tailwind CSS (Utility-first)</h2>
+        <p>
+          Tailwind adalah framework <strong>utility-first</strong>. Ia tidak
+          menyediakan komponen jadi (seperti <code>.btn</code> atau
+          <code>.card</code>). Sebaliknya, ia menyediakan kelas-kelas "utilitas"
+          tingkat rendah yang sangat spesifik (misalnya <code>flex</code>,
+          <code>pt-4</code>, <code>text-center</code>) yang Anda gabungkan
+          langsung di HTML.
+        </p>
+
+        <div class="code-block">
+          <pre><code><div class="max-w-sm rounded overflow-hidden shadow-lg bg-white">
   <div class="px-6 py-4">
     <div class="font-bold text-xl mb-2">Judul Card</div>
     <p class="text-gray-700 text-base">
@@ -366,23 +607,35 @@ class Article(models.Model):
     <span class="inline-block bg-gray-200 rounded-full px-3 py-1 text-sm font-semibold text-gray-700 mr-2 mb-2">#tag1</span>
   </div>
 </div></code></pre>
-            </div>
+        </div>
 
-            <div class="info-box">
-                <h3>Kelebihan & Kekurangan Tailwind</h3>
-                <ul>
-                    <li><strong>Kelebihan:</strong> Desain sangat kustom, tidak ada tampilan "default", mudah untuk responsif, tidak perlu menulis CSS kustom.</li>
-                    <li><strong>Kekurangan:</strong> HTML menjadi sangat "penuh" dan ramai oleh kelas, butuh waktu untuk menghafal nama kelas.</li>
-                </ul>
-            </div>
-        </section>
-        
-        <section id="bootstrap" class="content-section">
-            <h2>Studi Kasus: Bootstrap (Component-based)</h2>
-            <p>Bootstrap adalah framework CSS paling populer, dikenal karena pendekatan <strong>component-based</strong>. Ia menyediakan komponen UI yang sudah jadi (seperti Navbar, Card, Modal, Button) yang bisa Anda gunakan dengan menambahkan kelas (class) yang sudah ditentukan.</p>
+        <div class="info-box">
+          <h3>Kelebihan & Kekurangan Tailwind</h3>
+          <ul>
+            <li>
+              <strong>Kelebihan:</strong> Desain sangat kustom, tidak ada
+              tampilan "default", mudah untuk responsif, tidak perlu menulis CSS
+              kustom.
+            </li>
+            <li>
+              <strong>Kekurangan:</strong> HTML menjadi sangat "penuh" dan ramai
+              oleh kelas, butuh waktu untuk menghafal nama kelas.
+            </li>
+          </ul>
+        </div>
+      </section>
 
-            <div class="code-block">
-                <pre><code><div class="card" style="width: 18rem;">
+      <section id="bootstrap" class="content-section">
+        <h2>Studi Kasus: Bootstrap (Component-based)</h2>
+        <p>
+          Bootstrap adalah framework CSS paling populer, dikenal karena
+          pendekatan <strong>component-based</strong>. Ia menyediakan komponen
+          UI yang sudah jadi (seperti Navbar, Card, Modal, Button) yang bisa
+          Anda gunakan dengan menambahkan kelas (class) yang sudah ditentukan.
+        </p>
+
+        <div class="code-block">
+          <pre><code><div class="card" style="width: 18rem;">
   <div class="card-body">
     <h5 class="card-title">Judul Card</h5>
     <p class="card-text">Ini adalah deskripsi card menggunakan Bootstrap.</p>
@@ -391,56 +644,95 @@ class Article(models.Model):
 </div>
 
 <button type="button" class="btn btn-success">Tombol Sukses</button></code></pre>
-            </div>
+        </div>
 
-            <div class="info-box">
-                <h3>Kelebihan & Kekurangan Bootstrap</h3>
-                <ul>
-                    <li><strong>Kelebihan:</strong> Prototyping sangat cepat, banyak komponen siap pakai, dokumentasi bagus, sistem grid yang matang.</li>
-                    <li><strong>Kekurangan:</strong> Semua website yang memakai Bootstrap cenderung terlihat mirip, kustomisasi bisa jadi sulit.</li>
-                </ul>
-            </div>
-        </section>
+        <div class="info-box">
+          <h3>Kelebihan & Kekurangan Bootstrap</h3>
+          <ul>
+            <li>
+              <strong>Kelebihan:</strong> Prototyping sangat cepat, banyak
+              komponen siap pakai, dokumentasi bagus, sistem grid yang matang.
+            </li>
+            <li>
+              <strong>Kekurangan:</strong> Semua website yang memakai Bootstrap
+              cenderung terlihat mirip, kustomisasi bisa jadi sulit.
+            </li>
+          </ul>
+        </div>
+      </section>
 
-        <section id="memilih" class="content-section">
-            <h2>Bagaimana Cara Memilih Framework?</h2>
-            <p>Tidak ada jawaban "framework terbaik". Pilihan yang tepat tergantung pada banyak faktor.</p>
+      <section id="memilih" class="content-section">
+        <h2>Bagaimana Cara Memilih Framework?</h2>
+        <p>
+          Tidak ada jawaban "framework terbaik". Pilihan yang tepat tergantung
+          pada banyak faktor.
+        </p>
 
-            <div class="info-box">
-                <h3>Pertanyaan untuk Diri Sendiri:</h3>
-                <ul>
-                    <li><strong>1. Apa Kebutuhan Proyek?</strong>
-                        <br>Proyek kecil atau blog sederhana? Mungkin Express atau Vue sudah cukup. Aplikasi enterprise besar? Angular atau Django mungkin lebih cocok.
-                    </li>
-                    <li><strong>2. Bahasa Apa yang Saya Kuasai?</strong>
-                        <br>Jika Anda kuat di PHP, pelajari Laravel. Jika Anda kuat di JavaScript, pelajari React/Vue/Express. Jika Anda kuat di Python, pelajari Django.
-                    </li>
-                    <li><strong>3. Bagaimana Kurva Belajarnya (Learning Curve)?</strong>
-                        <br>Vue dan Express umumnya dianggap mudah dipelajari. React sedikit di tengah. Angular dan Django memiliki kurva belajar yang lebih curam.
-                    </li>
-                    <li><strong>4. Bagaimana Komunitas dan Ekosistemnya?</strong>
-                        <br>Framework dengan komunitas besar (seperti React dan Laravel) berarti lebih banyak tutorial, jawaban di Stack Overflow, dan lowongan pekerjaan.
-                    </li>
-                </ul>
-            </div>
-        </section>
+        <div class="info-box">
+          <h3>Pertanyaan untuk Diri Sendiri:</h3>
+          <ul>
+            <li>
+              <strong>1. Apa Kebutuhan Proyek?</strong> <br />Proyek kecil atau
+              blog sederhana? Mungkin Express atau Vue sudah cukup. Aplikasi
+              enterprise besar? Angular atau Django mungkin lebih cocok.
+            </li>
+            <li>
+              <strong>2. Bahasa Apa yang Saya Kuasai?</strong> <br />Jika Anda
+              kuat di PHP, pelajari Laravel. Jika Anda kuat di JavaScript,
+              pelajari React/Vue/Express. Jika Anda kuat di Python, pelajari
+              Django.
+            </li>
+            <li>
+              <strong>3. Bagaimana Kurva Belajarnya (Learning Curve)?</strong>
+              <br />Vue dan Express umumnya dianggap mudah dipelajari. React
+              sedikit di tengah. Angular dan Django memiliki kurva belajar yang
+              lebih curam.
+            </li>
+            <li>
+              <strong>4. Bagaimana Komunitas dan Ekosistemnya?</strong>
+              <br />Framework dengan komunitas besar (seperti React dan Laravel)
+              berarti lebih banyak tutorial, jawaban di Stack Overflow, dan
+              lowongan pekerjaan.
+            </li>
+          </ul>
+        </div>
+      </section>
 
-        <section id="next-steps" class="content-section" style="text-align: center; padding: 3rem 0;">
-            <h2>Selamat Belajar Framework! 🎉</h2>
-            <p>Anda telah mempelajari gambaran besar tentang apa itu framework. Kunci untuk benar-benar menguasainya adalah dengan memilih satu dan mulai membangun sesuatu!</p>
-            <div class="info-box" style="margin-top: 2rem;">
-                <h3>Tips Belajar Selanjutnya:</h3>
-                <ul style="text-align: left;">
-                    <li><strong>Pilih SATU framework</strong> berdasarkan minat dan bahasa yang Anda sukai (misal: React untuk front-end atau Laravel untuk back-end).</li>
-                    <li><strong>Fokus:</strong> Jangan melompat-lompat antar framework.</li>
-                    <li><strong>Baca Dokumentasi Resmi:</strong> Dokumentasi adalah sumber belajar terbaik.</li>
-                    <li><strong>Bangun Proyek:</strong> Buatlah proyek nyata (bukan hanya tutorial) untuk menerapkan apa yang Anda pelajari.</li>
-                </ul>
-            </div>
-        </section>
+      <section
+        id="next-steps"
+        class="content-section"
+        style="text-align: center; padding: 3rem 0"
+      >
+        <h2>Selamat Belajar Framework! 🎉</h2>
+        <p>
+          Anda telah mempelajari gambaran besar tentang apa itu framework. Kunci
+          untuk benar-benar menguasainya adalah dengan memilih satu dan mulai
+          membangun sesuatu!
+        </p>
+        <div class="info-box" style="margin-top: 2rem">
+          <h3>Tips Belajar Selanjutnya:</h3>
+          <ul style="text-align: left">
+            <li>
+              <strong>Pilih SATU framework</strong> berdasarkan minat dan bahasa
+              yang Anda sukai (misal: React untuk front-end atau Laravel untuk
+              back-end).
+            </li>
+            <li>
+              <strong>Fokus:</strong> Jangan melompat-lompat antar framework.
+            </li>
+            <li>
+              <strong>Baca Dokumentasi Resmi:</strong> Dokumentasi adalah sumber
+              belajar terbaik.
+            </li>
+            <li>
+              <strong>Bangun Proyek:</strong> Buatlah proyek nyata (bukan hanya
+              tutorial) untuk menerapkan apa yang Anda pelajari.
+            </li>
+          </ul>
+        </div>
+      </section>
     </main>
 
     <script src="../js/script.js"></script>
-</body>
-
+  </body>
 </html>
